@@ -25,15 +25,15 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 2: Pricing engine
 
-- [ ] Prices as integer cents in one versioned PLACEHOLDER config; calculator and pricing table read it (ARCH)
-- [ ] `calculateEstimate(input, config)` is pure: no browser state, text or network (ARCH)
-- [ ] m² bands → suggested hours, editable, minimum 2 h (UX)
-- [ ] Frequency field (weekly, every 2 weeks, monthly, one-off), discounts 0% for now (UX)
-- [ ] Add-ons as time × hourly rate (UX, DES)
-- [ ] Tax credit: 40% of VAT-inclusive labour, €150 annual omavastuu, €2,100 cap, labour only (all)
-- [ ] Output says a single small job may give no credit because of the €150 omavastuu (COMP, UX)
-- [ ] Config validated at build time: no overlapping bands, duplicate IDs or negative prices (ARCH)
-- [ ] Tests: minimums, band edges, rounding, invalid values, deterministic output (ARCH)
+- [x] Prices as integer cents in one versioned PLACEHOLDER config; calculator and pricing table read it (ARCH)
+- [x] `calculateEstimate(input, config)` is pure: no browser state, text or network (ARCH)
+- [x] m² bands → suggested hours, editable, minimum 2 h (UX)
+- [x] Frequency field (weekly, every 2 weeks, monthly, one-off), discounts 0% for now (UX)
+- [x] Add-ons as time × hourly rate (UX, DES)
+- [x] Tax credit: 40% of VAT-inclusive labour, €150 annual omavastuu, €2,100 cap, labour only (all)
+- [ ] Output says a single small job may give no credit because of the €150 omavastuu (COMP, UX). The engine flags it (`noCreditFromThisAlone`); the calculator UI shows it in phase 4.
+- [x] Config validated at build time: no overlapping bands, duplicate IDs or negative prices (ARCH)
+- [x] Tests: minimums, band edges, rounding, invalid values, deterministic output (ARCH)
 
 ## Phase 3: Content sections
 

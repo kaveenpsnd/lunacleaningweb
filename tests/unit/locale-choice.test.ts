@@ -9,6 +9,7 @@ describe("pickLocale", () => {
 
   it("ignores an unknown saved value", () => {
     expect(pickLocale({ cookie: "lang=sv", acceptLanguage: "fi" })).toBe("fi");
+    expect(pickLocale({ cookie: "theme=dark", acceptLanguage: "fi" })).toBe("fi");
   });
 
   it("sends Finnish browsers to Finnish", () => {

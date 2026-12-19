@@ -1,0 +1,88 @@
+// PLACEHOLDER PRICE LIST. Hourly rates come from the client's text; the m² bands, minutes per
+// window and add-on minutes are estimates until the client confirms them (CLAUDE.md, "Missing
+// client content"). Change the version whenever anything here changes: quote requests carry it.
+// All money is in integer cents incl. 25.5% VAT. A broken list throws and fails the build.
+import { assertValidPricingConfig } from "@/lib/pricing/validate";
+import type { PricingConfig } from "@/lib/pricing/types";
+
+export const pricing: PricingConfig = assertValidPricingConfig({
+  version: "2026-12-placeholder-1",
+  placeholder: true,
+  vatRateBp: 2550,
+  minHours: 2,
+  maxHours: 20,
+  hourStep: 0.5,
+  frequencies: {
+    weekly: { visitsPerYear: 52, discountBp: 0 },
+    biweekly: { visitsPerYear: 26, discountBp: 0 },
+    monthly: { visitsPerYear: 12, discountBp: 0 },
+    oneoff: { visitsPerYear: 1, discountBp: 0 },
+  },
+  // Kotitalousvähennys for work paid in 2026–2027 (vero.fi).
+  taxCredit: {
+    years: "2026–2027",
+    rateBp: 4000,
+    annualDeductibleCents: 15000,
+    annualMaxCents: 210000,
+  },
+  services: {
+    regular: {
+      id: "regular",
+      hourlyRateCents: 3350,
+      sizing: {
+        kind: "area",
+        minM2: 15,
+        maxM2: 200,
+        bands: [
+          { maxM2: 40, hours: 2 },
+          { maxM2: 60, hours: 2.5 },
+          { maxM2: 80, hours: 3 },
+          { maxM2: 100, hours: 3.5 },
+          { maxM2: 130, hours: 4 },
+          { maxM2: 160, hours: 5 },
+          { maxM2: 200, hours: 6 },
+        ],
+      },
+      addons: [
+        { id: "oven", kind: "fixed", minutes: 60 },
+        { id: "fridge", kind: "fixed", minutes: 60 },
+        { id: "microwave", kind: "fixed", minutes: 15 },
+        { id: "sauna", kind: "fixed", minutes: 60 },
+      ],
+      frequencies: ["weekly", "biweekly", "monthly", "oneoff"],
+    },
+    moving: {
+      id: "moving",
+      hourlyRateCents: 4350,
+      sizing: {
+        kind: "area",
+        minM2: 15,
+        maxM2: 200,
+        bands: [
+          { maxM2: 30, hours: 4 },
+          { maxM2: 45, hours: 5 },
+          { maxM2: 60, hours: 6 },
+          { maxM2: 80, hours: 7.5 },
+          { maxM2: 100, hours: 9 },
+          { maxM2: 130, hours: 11 },
+          { maxM2: 160, hours: 13 },
+          { maxM2: 200, hours: 16 },
+        ],
+      },
+      // The fridge is included in moving cleaning, so it is not an add-on here.
+      addons: [
+        { id: "oven", kind: "fixed", minutes: 60 },
+        { id: "sauna", kind: "fixed", minutes: 60 },
+        { id: "windows", kind: "perUnit", minutesPerUnit: 15, maxUnits: 60 },
+      ],
+      frequencies: ["oneoff"],
+    },
+    windows: {
+      id: "windows",
+      hourlyRateCents: 3950,
+      sizing: { kind: "windows", minWindows: 1, maxWindows: 60, minutesPerWindow: 15 },
+      addons: [],
+      frequencies: ["oneoff"],
+    },
+  },
+});

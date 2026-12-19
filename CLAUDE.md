@@ -56,7 +56,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 - None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
 - The user still has to add the Cloudflare secrets so PRs get preview links.
 
-## Build plan (approved 2026-12-19; phase 1 in progress)
+## Build plan (approved 2026-12-19; phases 1–2 done)
 
 Homepage order:
 
@@ -95,6 +95,8 @@ Phases:
 - Add-ons are time × the service's hourly rate: oven 60 min, fridge 60, microwave 15, sauna 60. All of it is labour, so it all counts toward the tax credit.
 - Frequency (weekly, every 2 weeks, monthly, one-off) is an input; discounts are 0% for now.
 - The output shows the total incl. VAT and an indicative price after the tax credit.
+- The tax credit is worked out per year (visits per year × price × 40% − €150, max €2,100) and spread over the visits, so a one-off job under 375 € shows no credit.
+- Frequency applies to regular cleaning only; moving and window cleaning are one-off.
 
 **Finnish rules to respect:**
 
@@ -109,6 +111,7 @@ Phases:
 
 ## Missing client content (use placeholders)
 
+- **Pricing placeholders** in `src/config/pricing.ts`: hours per m² band (regular and moving), minutes per window, add-on minutes. Bump `version` whenever they change.
 - **Critical:** Y-tunnus and prepayment register status (ennakkoperintärekisteri; needed for customers to claim the credit), phone, email, WhatsApp, city or service area, hours per apartment size, minimum visit length.
 - **Important:** insurer, guarantee and cancellation terms, whether supplies, vacuum and travel are included, response-time promise, staff photos and bio.
 - **Photos:** placeholders for now; the client will take their own. Never use AI-generated "staff" photos. Room shots from Unsplash or Pexels are fine as interim images.
