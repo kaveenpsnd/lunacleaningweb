@@ -37,25 +37,25 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 3: Content sections
 
-- [ ] Hero H1 names the services and the city: "Kotisiivous, muuttosiivous ja ikkunanpesu [Kaupunki]" (CONV)
-- [ ] Hero shows from-price incl. VAT and the indicative after-credit price with a footnote (UX)
-- [ ] Trust strip, max 4 items: prepayment register, insured, same familiar cleaner, no lock-in (CONV, UX)
-- [ ] 3 service cards with from-price, typical duration and a link into the calculator (UX, CONV)
-- [ ] What's included: 3 tabs, room accordions, first room open, ✓ / ○ + time / — (CONV, DES)
-- [ ] Exclusions that matter are never hidden in a closed accordion (CONV)
-- [ ] Pricing table states VAT, minimum visit, and whether supplies, vacuum and travel are included (UX, COMP)
-- [ ] "From" prices are realistic and their conditions are stated (COMP)
-- [ ] How it works: estimate → we confirm scope and price → cleaning → itemised invoice for OmaVero (UX, CONV)
-- [ ] Tax credit explainer with a dated worked example; adult children can claim for parents; service voucher (palveluseteli) and housing-company invoices don't qualify (DES, CONV)
-- [ ] Explain the credit in plain English on `/en/` for expats (CONV)
-- [ ] About: real founder or team placeholder, never AI-generated staff photos (CONV, DES)
-- [ ] Reviews block shows a service promise until real reviews exist; never invented reviews (CONV)
-- [ ] Service area listed by municipality (UX, CONV)
-- [ ] FAQ: tax credit and how to claim, supplies, keys, pets, cancellation, insurance, move-out prep, windows (CONV, UX)
-- [ ] Copy is calm and factual: no superlatives, countdowns or "BOOK NOW" (CONV, UX)
-- [ ] Estimates say "arvio", never "kustannusarvio" (COMP: 15% rule)
-- [ ] Monoline icons including sauna, floor drain and glass shower wall (DES)
-- [ ] Moon-phase motif used quietly; "luna" always paired with "kotisiivous / home cleaning" (DES)
+- [x] Hero H1 names the services and the city: "Kotisiivous, muuttosiivous ja ikkunanpesu [Kaupunki]" (CONV)
+- [x] Hero shows from-price incl. VAT and the indicative after-credit price with a footnote (UX)
+- [x] Trust strip, max 4 items: prepayment register, insured, same familiar cleaner, no lock-in (CONV, UX)
+- [x] 3 service cards with from-price, typical duration and a link into the calculator (UX, CONV)
+- [x] What's included: 3 tabs, room accordions, first room open, ✓ / ○ + time / — (CONV, DES)
+- [x] Exclusions that matter are never hidden in a closed accordion (CONV)
+- [x] Pricing table states VAT, minimum visit, and whether supplies, vacuum and travel are included (UX, COMP) (supplies and travel are a placeholder until the client confirms)
+- [x] "From" prices are realistic and their conditions are stated (COMP)
+- [x] How it works: estimate → we confirm scope and price → cleaning → itemised invoice for OmaVero (UX, CONV)
+- [x] Tax credit explainer with a dated worked example; adult children can claim for parents; service voucher (palveluseteli) and housing-company invoices don't qualify (DES, CONV)
+- [x] Explain the credit in plain English on `/en/` for expats (CONV)
+- [x] About: real founder or team placeholder, never AI-generated staff photos (CONV, DES)
+- [x] Reviews block shows a service promise until real reviews exist; never invented reviews (CONV)
+- [ ] Service area listed by municipality (UX, CONV) The slot is in About; the municipalities are a placeholder until the client sends them.
+- [x] FAQ: tax credit and how to claim, supplies, keys, pets, cancellation, insurance, move-out prep, windows (CONV, UX)
+- [x] Copy is calm and factual: no superlatives, countdowns or "BOOK NOW" (CONV, UX)
+- [x] Estimates say "arvio", never "kustannusarvio" (COMP: 15% rule)
+- [ ] Monoline icons including sauna, floor drain and glass shower wall (DES) Sauna, kitchen, bathroom and window icons are in; floor drain and glass shower wall come with the calculator add-ons in phase 4.
+- [x] Moon-phase motif used quietly; "luna" always paired with "kotisiivous / home cleaning" (DES)
 
 ## Phase 4: Calculator UI
 

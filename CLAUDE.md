@@ -20,7 +20,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 
 - The client's text has room-by-room checklists: living/bedrooms, kitchen, bathroom/WC and other areas.
 - The client's own "Our pricing" summary says "Request a quote" for moving and windows. That contradicts the rates above. **Decision:** show "from" rates plus a calculator estimate, and confirm the final price by quote.
-- Original client copy (FI and EN) was supplied as text files. The wording in the design samples comes from it.
+- Original client copy (FI and EN) is in `docs/client-copy/`. Room checklists in `src/content/included.ts` use its exact wording.
 
 ## Decisions made
 
@@ -56,7 +56,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 - None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
 - The user still has to add the Cloudflare secrets so PRs get preview links.
 
-## Build plan (approved 2026-12-19; phases 1–2 done)
+## Build plan (approved 2026-12-19; phases 1–3 done)
 
 Homepage order:
 
