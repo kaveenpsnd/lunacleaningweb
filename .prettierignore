@@ -1,0 +1,10 @@
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+package-lock.json
+next-env.d.ts
+Research Reports/

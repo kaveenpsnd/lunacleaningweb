@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luna-siivouspalvelu website
 
-## Getting Started
+Bilingual (Finnish/English) website for a Finnish home-cleaning company, with a price calculator.
+Built with Next.js (App Router, static export), TypeScript and Tailwind CSS, and hosted on
+Cloudflare Pages.
 
-First, run the development server:
+> Status: CI/CD pipeline only. The page in `src/app` is a placeholder until the real site is built.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Scripts
+
+| Command              | What it does                                     |
+| -------------------- | ------------------------------------------------ |
+| `npm run dev`        | Dev server at http://localhost:3000              |
+| `npm run build`      | Static export to `out/`                          |
+| `npm start`          | Serve `out/` at http://localhost:3000            |
+| `npm run lint`       | ESLint                                           |
+| `npm run typecheck`  | Route type generation + `tsc --noEmit`           |
+| `npm run format`     | Format with Prettier (`format:check` to check)   |
+| `npm test`           | Vitest unit tests (`test:coverage` for report)   |
+| `npm run test:e2e`   | Playwright E2E + axe accessibility (build first) |
+| `npm run lighthouse` | Lighthouse budgets against `out/` (build first)  |
+| `npm run check`      | Lint + types + format + unit tests               |
+
+## CI/CD pipeline
+
+`.github/workflows/ci-cd.yml` runs on every pull request and every push to `main`:
+
+```
+quality (lint, types, format, unit tests + coverage)  ─┐
+build (static export) ─┬─ e2e (Playwright + axe)        ├─► deploy (Cloudflare Pages)
+                       └─ lighthouse (score budgets)   ─┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Pull request** → preview deploy at `https://<branch>.lunacleaningweb.pages.dev`; the link is
+  posted as a PR comment.
+- **Push to `main`** → production deploy.
+- Deploy only runs when all checks pass. Fork PRs are tested but never deployed.
+- Reports (coverage, Playwright, Lighthouse) are uploaded as run artifacts.
+- Dependabot opens weekly grouped update PRs for npm packages and GitHub Actions.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### One-time Cloudflare setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free account at https://dash.cloudflare.com.
+2. Copy your **Account ID** (Workers & Pages → right sidebar).
+3. Create an **API token**: My Profile → API Tokens → Create Token → Custom token with permission
+   **Account → Cloudflare Pages → Edit**.
+4. In GitHub: Settings → Secrets and variables → Actions → add repository secrets
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-## Learn More
+The first deploy creates the `lunacleaningweb` Pages project automatically. Until the secrets are
+set, the deploy job is skipped with a warning and the rest of the pipeline still runs.
 
-To learn more about Next.js, take a look at the following resources:
+### Recommended: protect `main`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Settings → Branches → add a rule for `main`: require a pull request and require the status checks
+`Lint, types, format, unit tests`, `Build static site`, `E2E + accessibility (Playwright)` and
+`Lighthouse budgets` to pass.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Static export notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`next.config.ts` uses `output: "export"`. Features that need a server (Server Actions, cookies,
+redirects/headers in config, proxy, ISR, default image optimisation) and `cacheComponents` /
+`partialPrefetching` are not available. See `node_modules/next/dist/docs/app/guides/static-exports.md`.
+Use `public/_headers` and `public/_redirects` for Cloudflare Pages headers and redirects.
