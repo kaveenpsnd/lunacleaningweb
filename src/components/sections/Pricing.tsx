@@ -49,7 +49,7 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <th scope="row" className="text-deep px-4 py-4 font-bold">
                   <a
                     href={`#included-${row.service}`}
-                    className="underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
                   >
                     {t.services.items[row.service].title}
                   </a>

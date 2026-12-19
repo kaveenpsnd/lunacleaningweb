@@ -12,6 +12,9 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
       lead={t.quote.lead}
       tone="tinted"
     >
+      <noscript>
+        <p className="rounded-control bg-placeholder text-ink mb-6 p-4">{t.common.noScript}</p>
+      </noscript>
       <QuoteForm
         locale={locale}
         t={t.quote}

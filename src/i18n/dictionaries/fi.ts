@@ -8,6 +8,8 @@ export const fi = {
       "Kotisiivous, muuttosiivous ja ikkunanpesu selkeällä tuntihinnalla. Laske hinta-arvio ja pyydä ilmainen tarjous.",
   },
   common: {
+    noScript:
+      "Hintalaskuri ja tarjouslomake tarvitsevat JavaScriptin. Voit myös soittaa tai lähettää sähköpostia: yhteystiedot ovat sivun alalaidassa.",
     skipToContent: "Siirry sisältöön",
     logoDescriptor: "kotisiivous",
     homeLink: "etusivu",

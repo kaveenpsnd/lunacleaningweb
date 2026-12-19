@@ -17,6 +17,9 @@ export function CalculatorSection({ locale, t }: { locale: Locale; t: Dictionary
       lead={t.calculator.lead}
       tone="card"
     >
+      <noscript>
+        <p className="rounded-control bg-placeholder text-ink mb-6 p-4">{t.common.noScript}</p>
+      </noscript>
       <Calculator locale={locale} t={t.calculator} serviceNames={serviceNames} />
     </Section>
   );
