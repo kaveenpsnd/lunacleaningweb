@@ -2,6 +2,7 @@
 // a missing or extra key in en.ts fails the type check.
 export const fi = {
   meta: {
+    siteName: "Luna-siivouspalvelu",
     title: "Luna kotisiivous – kotisiivous, muuttosiivous ja ikkunanpesu",
     description:
       "Kotisiivous, muuttosiivous ja ikkunanpesu selkeällä tuntihinnalla. Laske hinta-arvio ja pyydä ilmainen tarjous.",
@@ -349,6 +350,17 @@ export const fi = {
     insurance: "vakuutuksen tiedot vahvistetaan",
     minimum: "vahvistetaan",
   },
+  privacy: {
+    title: "Tietosuojaseloste",
+    description: "Miten Luna-siivouspalvelu käsittelee tarjouspyynnössä lähettämiäsi tietoja.",
+    lead: "Tässä selosteessa kerromme, mitä lähettämillesi tiedoille tapahtuu. Päivitetty {date}.",
+    contents: "Tällä sivulla",
+    placeholders: {
+      emailProvider: "sähköpostipalvelun nimi",
+      transfers: "vahvistettaviin suojatoimiin, esimerkiksi EU:n vakiosopimuslausekkeisiin",
+      retention: "12 kuukautta, ellei sinusta tule asiakasta (vahvistetaan)",
+    },
+  },
   footer: {
     contactTitle: "Yhteystiedot",
     companyTitle: "Yritys",
@@ -357,6 +369,8 @@ export const fi = {
     serviceArea: "Palvelualue",
     privacy: "Tietosuojaseloste",
     privacyHref: "/fi/tietosuojaseloste/",
+    accessibility: "Saavutettavuuspalaute",
+    accessibilityHref: "/fi/tietosuojaseloste/#accessibility",
     rights: "Kaikki oikeudet pidätetään.",
   },
   mobileBar: {

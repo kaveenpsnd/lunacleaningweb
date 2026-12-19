@@ -54,6 +54,11 @@ export function Footer({ t }: { t: Dictionary }) {
                 {t.footer.privacy}
               </a>
             </li>
+            <li>
+              <a href={t.footer.accessibilityHref} className={linkClass}>
+                {t.footer.accessibility}
+              </a>
+            </li>
           </ul>
         </section>
 

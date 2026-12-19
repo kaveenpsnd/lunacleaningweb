@@ -1,7 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { counterpart } from "@/i18n/routes";
 
 type Props = {
   current: Locale;
@@ -18,10 +20,13 @@ function saveChoice(locale: Locale) {
 
 /** FI | EN text switch. Saves the choice and keeps the current section (#anchor). */
 export function LanguageSwitcher({ current, labels }: Props) {
+  // Known at build time too, so the links point at the right page without JavaScript.
+  const pathname = usePathname();
   function onSwitch(event: MouseEvent<HTMLAnchorElement>, target: Locale) {
     saveChoice(target);
-    // Keep the visitor on the same section: /fi/#quote → /en/#quote.
-    event.currentTarget.href = `/${target}/${window.location.hash}`;
+    // Keep the visitor on the same page and section: /fi/#quote → /en/#quote,
+    // /fi/tietosuojaseloste/ → /en/privacy/.
+    event.currentTarget.href = `${counterpart(window.location.pathname, target)}${window.location.hash}`;
   }
 
   return (
@@ -35,7 +40,7 @@ export function LanguageSwitcher({ current, labels }: Props) {
               </span>
             )}
             <a
-              href={`/${locale}/`}
+              href={counterpart(pathname, locale)}
               hrefLang={locale}
               lang={locale}
               aria-current={locale === current ? "true" : undefined}

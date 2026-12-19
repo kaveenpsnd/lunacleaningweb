@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
+import { site } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { fraunces, jakarta } from "../fonts";
@@ -15,12 +16,8 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.meta.title, description: t.meta.description };
-}
+// Pages set their own title, description, canonical and hreflang (src/lib/seo/metadata.ts).
+export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -41,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <Footer t={t} />
-        <MobileBar t={t} />
+        <MobileBar locale={lang} t={t} />
       </body>
     </html>
   );

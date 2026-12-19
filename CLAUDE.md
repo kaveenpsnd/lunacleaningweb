@@ -56,7 +56,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 - None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
 - The user still has to add the Cloudflare secrets so PRs get preview links.
 
-## Build plan (approved 2026-12-19; phases 1–5 done)
+## Build plan (approved 2026-12-19; phases 1–6 done)
 
 Homepage order:
 
@@ -111,6 +111,8 @@ Phases:
 
 ## Missing client content (use placeholders)
 
+- **Site address:** `src/config/site.ts` uses a placeholder domain until the client's is known (or set `NEXT_PUBLIC_SITE_URL` at build). Canonicals, hreflang, sitemap and JSON-LD use it.
+- **Privacy notice placeholders** (`src/content/privacy.ts`, dictionaries): email provider, transfer safeguards, retention period. The client must review the notice before launch.
 - **Pricing placeholders** in `src/config/pricing.ts`: hours per m² band (regular and moving), minutes per window, add-on minutes. Bump `version` whenever they change.
 - **Critical:** Y-tunnus and prepayment register status (ennakkoperintärekisteri; needed for customers to claim the credit), phone, email, WhatsApp, city or service area, hours per apartment size, minimum visit length.
 - **Important:** insurer, guarantee and cancellation terms, whether supplies, vacuum and travel are included, response-time promise, staff photos and bio.
