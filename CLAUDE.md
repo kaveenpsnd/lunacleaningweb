@@ -1,0 +1,124 @@
+@AGENTS.md
+
+# Luna-siivouspalvelu website: project context
+
+## Working rules (from the user)
+
+- **Plan first, then wait for an explicit "yes" / "start"** before building anything new. Present plans and end with an approval question.
+- The user only merges PRs. Claude creates the branch, commits, pushes, opens the PR and posts the link.
+- Use clearly marked **placeholders** for missing client content and images (yellow `ph` highlight style in samples).
+
+## The client and the brief
+
+A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning service). Its content is bilingual (FI is primary, EN is secondary).
+
+| Service          | Rate (incl. 25.5% VAT) | Notes                                                           |
+| ---------------- | ---------------------- | --------------------------------------------------------------- |
+| Regular cleaning | from 33.50 €/h         | Extras: oven, fridge, microwave, sauna                          |
+| Moving cleaning  | from 43.50 €/h         | Fridge included. Extras: windows, oven, sauna                   |
+| Window cleaning  | 39.50 €/h              | Glass inside and outside where accessible, frames, sills, edges |
+
+- The client's text has room-by-room checklists: living/bedrooms, kitchen, bathroom/WC and other areas.
+- The client's own "Our pricing" summary says "Request a quote" for moving and windows. That contradicts the rates above. **Decision:** show "from" rates plus a calculator estimate, and confirm the final price by quote.
+- Original client copy (FI and EN) was supplied as text files. The wording in the design samples comes from it.
+
+## Decisions made
+
+- **Stack:** Next.js 16.5 (App Router), React 19.3, TypeScript, Tailwind v4, **static export** (`output: "export"`, `trailingSlash: true`, `images.unoptimized`). `cacheComponents` and `partialPrefetching` must stay **off**, because static export doesn't support them.
+- **Hosting:** Cloudflare Pages, deployed from GitHub Actions. Vercel Hobby was ruled out because its free plan doesn't allow commercial use.
+- **Repo:** https://github.com/kaveenpsnd/lunacleaningweb (public). PR #1 (CI/CD pipeline) is merged.
+- **Pipeline** (`.github/workflows/ci-cd.yml`):
+  - quality: lint, typecheck, Prettier, Vitest with coverage
+  - build: static export
+  - e2e: Playwright desktop + mobile, with axe WCAG 2.2 AA checks
+  - lighthouse: mobile and desktop budgets
+  - deploy: Cloudflare Pages, a preview per PR and production on `main`, only after every check passes
+  - Deploy is skipped with a warning until the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are added.
+- **Form:** quote requests go to Web3Forms, with React Hook Form + Zod and a honeypot field against spam.
+- **Language:**
+  - `/fi/` and `/en/`, with a FI | EN text switcher in the header (no flags).
+  - The bare domain `/` is redirected by a Cloudflare Pages Function (`functions/index.ts`):
+    - a saved language choice (cookie) wins first
+    - otherwise a Finnish browser language goes to `/fi/`
+    - otherwise `/en/`
+    - **No IP/country step** (decided 2026-12-19): the compliance report advises against IP-based language redirects.
+  - Only `/` redirects; deep links are never redirected.
+  - The deploy job must ship `functions/` too, which needs a workflow change when this is built.
+- **Mobile-first** Tailwind styling. Lighthouse checks mobile first.
+- **Design direction (decided 2026-12-19):** B "Quiet Moonlit Trust" with C's readability rules. The full spec is `docs/design-spec.md`; primary buttons on light sections use slate `#283D42` so every call to action meets 7:1.
+- **Translations (decided 2026-12-19):** plain typed FI/EN dictionaries, no next-intl. A missing key must fail the type check.
+- **Hero buttons (decided 2026-12-19):** "Laske hinta" primary, "Pyydä ilmainen tarjous" secondary. The sticky mobile bar keeps "Tarjouspyyntö" as its filled action.
+- **Research checklist:** `docs/research-checklist.md` maps every research recommendation to a phase. Each PR ticks off its items.
+- **Review workflow:** every PR is screenshotted on mobile and desktop and checked against the spec and checklist before review.
+
+## Pending decisions
+
+- None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
+- The user still has to add the Cloudflare secrets so PRs get preview links.
+
+## Build plan (approved 2026-12-19)
+
+Homepage order:
+
+1. Header
+2. Hero ("Laske hinta" as the primary button, "Pyydä tarjous" as secondary, from-price and after-credit price)
+3. Calculator
+4. Trust strip
+5. 3 service cards
+6. "What's included": 3 tabs, each with room accordions (✓ included, ○ add-on with time)
+7. Pricing table
+8. How it works
+9. Tax credit explainer
+10. About
+11. 2-step quote form (step 1: service, m², postal code; step 2: name, email, optional phone, notes), pre-filled from the calculator through URL params (no personal data in the URL)
+12. FAQ
+13. Footer (Y-tunnus, ytj.fi link, contact details, privacy notice)
+14. Sticky mobile bar: Soita · WhatsApp · Tarjouspyyntö
+
+Pages: `/fi/`, `/en/`, `/fi/tietosuojaseloste/`, `/en/privacy/` and a 404 page.
+
+Phases:
+
+1. Foundation: i18n routing, design tokens, fonts, header and footer, mobile bar, language redirect at `/`
+2. Pricing engine and tests
+3. Content sections
+4. Calculator UI
+5. Quote form
+6. SEO (metadata, hreflang + x-default, sitemap, robots, LocalBusiness/CleaningService JSON-LD), privacy page, 404
+7. Quality pass
+
+**Calculator rules:**
+
+- Prices are integer cents in one versioned file, `src/config/pricing.ts`, marked PLACEHOLDER.
+- `calculateEstimate(input, config)` is a pure function.
+- m² bands → suggested hours, editable with −/+, minimum 2 h.
+- Add-ons are time × the service's hourly rate: oven 60 min, fridge 60, microwave 15, sauna 60. All of it is labour, so it all counts toward the tax credit.
+- Frequency (weekly, every 2 weeks, monthly, one-off) is an input; discounts are 0% for now.
+- The output shows the total incl. VAT and an indicative price after the tax credit.
+
+**Finnish rules to respect:**
+
+- Tax credit (kotitalousvähennys) 2026–2027: 40% of the VAT-inclusive labour cost, €150 annual own share (omavastuu), €2,100 maximum per person. Labour only. Never promise it as a discount; label it indicative.
+- VAT is 25.5%. Consumer prices are shown including VAT.
+- Label estimates as preliminary ("arvio, vahvistamme lopullisen hinnan"). Never call it "kustannusarvio": a formal cost estimate may only be exceeded by 15% under the Consumer Protection Act.
+- The €150 omavastuu means a single small job can give no credit; say so next to every after-credit figure.
+- Show the Y-tunnus and contact details. A bilingual privacy notice is required.
+- No consent checkbox on the quote form (Article 6(1)(b) applies). Any marketing opt-in is a separate, unticked box.
+- No tracking cookies, so no cookie banner. Cloudflare Web Analytics is fine.
+- WCAG 2.2 AA, 44×44 px touch targets, Finnish text must wrap without clipping.
+
+## Missing client content (use placeholders)
+
+- **Critical:** Y-tunnus and prepayment register status (ennakkoperintärekisteri; needed for customers to claim the credit), phone, email, WhatsApp, city or service area, hours per apartment size, minimum visit length.
+- **Important:** insurer, guarantee and cancellation terms, whether supplies, vacuum and travel are included, response-time promise, staff photos and bio.
+- **Photos:** placeholders for now; the client will take their own. Never use AI-generated "staff" photos. Room shots from Unsplash or Pexels are fine as interim images.
+
+## Research
+
+The five reports are in `Research Reports/`, which is git-ignored and not to be published: UX benchmark, conversion strategy, compliance checklist, brand design trends, and architecture.
+
+## Local environment notes (Windows)
+
+- Playwright's bundled `chrome-headless-shell.exe` is blocked from running on this PC ("spawn UNKNOWN" / permission denied).
+- To run E2E tests locally, use installed Chrome with `channel: "chrome"`, through a temporary config that is not committed. CI on Linux is unaffected.
+- `npm run check` runs lint, types, format and unit tests. `npm run test:e2e` and `npm run lighthouse` need `npm run build` first.
