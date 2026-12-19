@@ -68,18 +68,18 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 5: Quote form
 
-- [ ] Two steps. Step 1: service, m² or window count, postal code. Step 2: name, email, phone (optional), notes (CONV)
-- [ ] Out-of-area postal codes get a friendly message and still reach the client (UX)
-- [ ] Prefilled from URL params with language-independent IDs and numbers only; no personal data in the URL (ARCH, COMP)
-- [ ] `autocomplete` on name, email, tel, postal-code (CONV)
-- [ ] Visible labels, errors in text next to the field, an error summary that receives focus (COMP, ARCH)
-- [ ] No consent checkbox; any marketing opt-in is separate and unticked (COMP)
-- [ ] Notes field doesn't invite sensitive information (COMP)
-- [ ] Submit says "Lähetä tarjouspyyntö"; microcopy states the reply-time promise and "no obligation" (CONV)
-- [ ] Confirmation screen repeats service, m² and postal code, plus a WhatsApp link for photos (CONV)
-- [ ] Failure shows a retry and the phone and email (ARCH, COMP)
-- [ ] Honeypot against spam (decided)
-- [ ] Playwright: calculator → form hand-off in both languages, and back navigation (ARCH)
+- [x] Two steps. Step 1: service, m² or window count, postal code. Step 2: name, email, phone (optional), notes (CONV)
+- [x] Out-of-area postal codes get a friendly message and still reach the client (UX). Area list is a placeholder; every code is accepted until it is filled in.
+- [x] Prefilled from URL params with language-independent IDs and numbers only; no personal data in the URL (ARCH, COMP)
+- [x] `autocomplete` on name, email, tel, postal-code (CONV)
+- [x] Visible labels, errors in text next to the field, an error summary that receives focus (COMP, ARCH)
+- [x] No consent checkbox; any marketing opt-in is separate and unticked (COMP)
+- [x] Notes field doesn't invite sensitive information (COMP)
+- [x] Submit says "Lähetä tarjouspyyntö"; microcopy states the reply-time promise and "no obligation" (CONV)
+- [x] Confirmation screen repeats service, m² and postal code, plus a WhatsApp link for photos (CONV)
+- [x] Failure shows a retry and the phone and email (ARCH, COMP)
+- [x] Honeypot against spam (decided)
+- [x] Playwright: calculator → form hand-off in both languages, and back navigation (ARCH). Hand-off is tested on `/en/`; sending and errors on both.
 
 ## Phase 6: SEO, privacy, 404
 

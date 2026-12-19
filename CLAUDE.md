@@ -34,7 +34,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
   - lighthouse: mobile and desktop budgets
   - deploy: Cloudflare Pages, a preview per PR and production on `main`, only after every check passes
   - Deploy is skipped with a warning until the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are added.
-- **Form:** quote requests go to Web3Forms, with React Hook Form + Zod and a honeypot field against spam.
+- **Form:** quote requests go to Web3Forms, with React Hook Form + Zod and a honeypot field against spam. The access key comes from the `WEB3FORMS_ACCESS_KEY` repository variable (build env `NEXT_PUBLIC_WEB3FORMS_KEY`); without it the form asks people to call or email. The service area's postal code prefixes are a placeholder in `src/config/service-area.ts`.
 - **Language:**
   - `/fi/` and `/en/`, with a FI | EN text switcher in the header (no flags).
   - The bare domain `/` is redirected by a Cloudflare Pages Function (`functions/index.ts`):
@@ -56,7 +56,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 - None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
 - The user still has to add the Cloudflare secrets so PRs get preview links.
 
-## Build plan (approved 2026-12-19; phases 1–4 done)
+## Build plan (approved 2026-12-19; phases 1–5 done)
 
 Homepage order:
 

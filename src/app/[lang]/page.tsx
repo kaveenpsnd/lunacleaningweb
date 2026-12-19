@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { About } from "@/components/sections/About";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
-import { ComingSoon } from "@/components/sections/ComingSoon";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Included } from "@/components/sections/Included";
 import { Pricing } from "@/components/sections/Pricing";
+import { QuoteSection } from "@/components/sections/QuoteSection";
 import { OurPromise } from "@/components/sections/OurPromise";
 import { Services } from "@/components/sections/Services";
 import { Steps } from "@/components/sections/Steps";
@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <TaxCredit locale={lang} t={t} />
       <About t={t} />
       <OurPromise t={t} />
-      <ComingSoon id="quote" title={t.sections.quoteTitle} t={t} />
+      <QuoteSection locale={lang} t={t} />
       <Faq t={t} />
     </>
   );
