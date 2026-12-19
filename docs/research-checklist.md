@@ -83,15 +83,15 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 6: SEO, privacy, 404
 
-- [ ] Localised titles, descriptions and Open Graph (ARCH)
-- [ ] Self-canonical per language, reciprocal hreflang, x-default (COMP, ARCH)
-- [ ] Sitemap with both languages; robots points to it (ARCH)
-- [ ] CleaningService JSON-LD matching visible content: name, phone, areaServed, priceRange (ARCH, CONV)
-- [ ] FAQ markup is optional; no rich result expected (ARCH, CONV)
-- [ ] Privacy notice FI/EN: controller, purposes, legal basis, Web3Forms as processor, retention, transfers, rights, complaint to the Data Protection Ombudsman (COMP)
-- [ ] Privacy link in the footer and beside the form (COMP)
-- [ ] Accessibility feedback contact (COMP)
-- [ ] 404 page in both languages (ARCH)
+- [x] Localised titles, descriptions and Open Graph (ARCH). Open Graph is text only; a share image can come with the client's photos.
+- [x] Self-canonical per language, reciprocal hreflang, x-default (COMP, ARCH)
+- [x] Sitemap with both languages; robots points to it (ARCH)
+- [x] CleaningService JSON-LD matching visible content: name, phone, areaServed, priceRange (ARCH, CONV). Phone, email, Y-tunnus and area are added automatically once they stop being placeholders.
+- [x] FAQ markup is optional; no rich result expected (ARCH, CONV). Left out on purpose.
+- [x] Privacy notice FI/EN: controller, purposes, legal basis, Web3Forms as processor, retention, transfers, rights, complaint to the Data Protection Ombudsman (COMP)
+- [x] Privacy link in the footer and beside the form (COMP)
+- [x] Accessibility feedback contact (COMP)
+- [x] 404 page in both languages (ARCH)
 
 ## Phase 7: Quality pass
 

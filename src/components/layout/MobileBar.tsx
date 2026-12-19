@@ -1,4 +1,5 @@
 import { business, whatsappLink } from "@/config/business";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { ChatIcon, PhoneIcon, QuoteIcon } from "@/components/ui/icons";
 
@@ -6,7 +7,7 @@ const item =
   "flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-card px-2 text-center text-[0.95rem] leading-tight font-semibold";
 
 /** Sticky thumb-zone contact bar on phones: Soita · WhatsApp · Tarjouspyyntö. */
-export function MobileBar({ t }: { t: Dictionary }) {
+export function MobileBar({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <nav
       aria-label={t.mobileBar.label}
@@ -33,7 +34,7 @@ export function MobileBar({ t }: { t: Dictionary }) {
           </a>
         </li>
         <li className="flex flex-1">
-          <a href="#quote" className={`${item} bg-moon text-deep`}>
+          <a href={`/${locale}/#quote`} className={`${item} bg-moon text-deep`}>
             <QuoteIcon className="size-5 shrink-0" />
             {t.contact.quote}
           </a>

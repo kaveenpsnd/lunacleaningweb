@@ -2,6 +2,7 @@ import type { Dictionary } from "./fi";
 
 export const en: Dictionary = {
   meta: {
+    siteName: "Luna Home Cleaning",
     title: "Luna Home Cleaning – home, move-out and window cleaning",
     description:
       "Home cleaning, move-out cleaning and window cleaning at a clear hourly rate. Estimate your price and request a free quote.",
@@ -347,6 +348,18 @@ export const en: Dictionary = {
     insurance: "insurance details to be confirmed",
     minimum: "to be confirmed",
   },
+  privacy: {
+    title: "Privacy notice",
+    description: "How Luna Home Cleaning handles the details you send in a quote request.",
+    lead: "This notice explains what happens to the details you send us. Updated {date}.",
+    contents: "On this page",
+    placeholders: {
+      emailProvider: "email provider's name",
+      transfers:
+        "the safeguards to be confirmed, for example the EU's standard contractual clauses",
+      retention: "12 months unless you become a customer (to be confirmed)",
+    },
+  },
   footer: {
     contactTitle: "Contact",
     companyTitle: "Company",
@@ -355,6 +368,8 @@ export const en: Dictionary = {
     serviceArea: "Service area",
     privacy: "Privacy notice",
     privacyHref: "/en/privacy/",
+    accessibility: "Accessibility feedback",
+    accessibilityHref: "/en/privacy/#accessibility",
     rights: "All rights reserved.",
   },
   mobileBar: {

@@ -6,6 +6,7 @@ import { fraunces, jakarta } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Next.js adds `noindex` to this page by itself.
   title: `${fi.notFound.title} · ${en.notFound.title}`,
 };
 
