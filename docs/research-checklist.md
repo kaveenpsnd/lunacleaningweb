@@ -1,0 +1,112 @@
+# Research checklist
+
+Every recommendation from the five reports in `Research Reports/` that the site has to meet,
+mapped to the build phase that delivers it. Each PR ticks off its own items. The reports
+themselves stay git-ignored.
+
+Report keys: **UX** = European Cleaning Website UX Benchmark, **CONV** = Finnish Cleaning Website
+Conversion Strategy, **COMP** = Finland compliance checklist, **DES** = Nordic Cleaning Brand
+Design Trends, **ARCH** = Marketing website architecture.
+
+## Phase 1: Foundation
+
+- [ ] `/fi/` and `/en/` as separate static pages with `lang="fi"` / `lang="en"` (COMP, ARCH)
+- [ ] FI | EN text switcher in the header, visible on mobile, current language marked, no flags (COMP, UX, CONV)
+- [ ] Switching language keeps the current section anchor where practical (ARCH)
+- [ ] `/` sends a saved choice first, then browser language, then `/en/`; no IP-based redirect; deep links never redirect (COMP)
+- [ ] Phone button in the header (DES direction C, CONV)
+- [ ] Sticky mobile bar: Soita · WhatsApp (pre-filled text) · Tarjouspyyntö (CONV)
+- [ ] Sticky elements never cover keyboard focus (COMP)
+- [ ] Footer: company name, Y-tunnus, ytj.fi check link, contact details, privacy link (COMP, CONV)
+- [ ] Design tokens from `docs/design-spec.md`, 18px body, ≥7:1 on prices and phone (DES)
+- [ ] Self-hosted variable fonts with Finnish letters, no layout shift (ARCH, DES)
+- [ ] 44 × 44px touch targets; no fixed-height buttons; Finnish labels wrap (COMP)
+- [ ] Missing translation fails the type check (COMP nice-to-have)
+
+## Phase 2: Pricing engine
+
+- [ ] Prices as integer cents in one versioned PLACEHOLDER config; calculator and pricing table read it (ARCH)
+- [ ] `calculateEstimate(input, config)` is pure: no browser state, text or network (ARCH)
+- [ ] m² bands → suggested hours, editable, minimum 2 h (UX)
+- [ ] Frequency field (weekly, every 2 weeks, monthly, one-off), discounts 0% for now (UX)
+- [ ] Add-ons as time × hourly rate (UX, DES)
+- [ ] Tax credit: 40% of VAT-inclusive labour, €150 annual omavastuu, €2,100 cap, labour only (all)
+- [ ] Output says a single small job may give no credit because of the €150 omavastuu (COMP, UX)
+- [ ] Config validated at build time: no overlapping bands, duplicate IDs or negative prices (ARCH)
+- [ ] Tests: minimums, band edges, rounding, invalid values, deterministic output (ARCH)
+
+## Phase 3: Content sections
+
+- [ ] Hero H1 names the services and the city: "Kotisiivous, muuttosiivous ja ikkunanpesu [Kaupunki]" (CONV)
+- [ ] Hero shows from-price incl. VAT and the indicative after-credit price with a footnote (UX)
+- [ ] Trust strip, max 4 items: prepayment register, insured, same familiar cleaner, no lock-in (CONV, UX)
+- [ ] 3 service cards with from-price, typical duration and a link into the calculator (UX, CONV)
+- [ ] What's included: 3 tabs, room accordions, first room open, ✓ / ○ + time / — (CONV, DES)
+- [ ] Exclusions that matter are never hidden in a closed accordion (CONV)
+- [ ] Pricing table states VAT, minimum visit, and whether supplies, vacuum and travel are included (UX, COMP)
+- [ ] "From" prices are realistic and their conditions are stated (COMP)
+- [ ] How it works: estimate → we confirm scope and price → cleaning → itemised invoice for OmaVero (UX, CONV)
+- [ ] Tax credit explainer with a dated worked example; adult children can claim for parents; service voucher (palveluseteli) and housing-company invoices don't qualify (DES, CONV)
+- [ ] Explain the credit in plain English on `/en/` for expats (CONV)
+- [ ] About: real founder or team placeholder, never AI-generated staff photos (CONV, DES)
+- [ ] Reviews block shows a service promise until real reviews exist; never invented reviews (CONV)
+- [ ] Service area listed by municipality (UX, CONV)
+- [ ] FAQ: tax credit and how to claim, supplies, keys, pets, cancellation, insurance, move-out prep, windows (CONV, UX)
+- [ ] Copy is calm and factual: no superlatives, countdowns or "BOOK NOW" (CONV, UX)
+- [ ] Estimates say "arvio", never "kustannusarvio" (COMP: 15% rule)
+- [ ] Monoline icons including sauna, floor drain and glass shower wall (DES)
+- [ ] Moon-phase motif used quietly; "luna" always paired with "kotisiivous / home cleaning" (DES)
+
+## Phase 4: Calculator UI
+
+- [ ] Service tabs, m², frequency, −/+ hours, add-ons; labelled inputs with visible units (UX, ARCH)
+- [ ] Shows total incl. 25.5% VAT and the indicative after-credit price with the €150 note (UX)
+- [ ] Labelled "Arvio – vahvistamme lopullisen hinnan" (COMP)
+- [ ] Result changes are announced to screen readers once, not on every keystroke (COMP, ARCH)
+- [ ] Fieldsets and legends for grouped choices; keyboard usable (COMP)
+- [ ] "Request a quote with this estimate" moves the selections to the form (UX)
+
+## Phase 5: Quote form
+
+- [ ] Two steps. Step 1: service, m² or window count, postal code. Step 2: name, email, phone (optional), notes (CONV)
+- [ ] Out-of-area postal codes get a friendly message and still reach the client (UX)
+- [ ] Prefilled from URL params with language-independent IDs and numbers only; no personal data in the URL (ARCH, COMP)
+- [ ] `autocomplete` on name, email, tel, postal-code (CONV)
+- [ ] Visible labels, errors in text next to the field, an error summary that receives focus (COMP, ARCH)
+- [ ] No consent checkbox; any marketing opt-in is separate and unticked (COMP)
+- [ ] Notes field doesn't invite sensitive information (COMP)
+- [ ] Submit says "Lähetä tarjouspyyntö"; microcopy states the reply-time promise and "no obligation" (CONV)
+- [ ] Confirmation screen repeats service, m² and postal code, plus a WhatsApp link for photos (CONV)
+- [ ] Failure shows a retry and the phone and email (ARCH, COMP)
+- [ ] Honeypot against spam (decided)
+- [ ] Playwright: calculator → form hand-off in both languages, and back navigation (ARCH)
+
+## Phase 6: SEO, privacy, 404
+
+- [ ] Localised titles, descriptions and Open Graph (ARCH)
+- [ ] Self-canonical per language, reciprocal hreflang, x-default (COMP, ARCH)
+- [ ] Sitemap with both languages; robots points to it (ARCH)
+- [ ] CleaningService JSON-LD matching visible content: name, phone, areaServed, priceRange (ARCH, CONV)
+- [ ] FAQ markup is optional; no rich result expected (ARCH, CONV)
+- [ ] Privacy notice FI/EN: controller, purposes, legal basis, Web3Forms as processor, retention, transfers, rights, complaint to the Data Protection Ombudsman (COMP)
+- [ ] Privacy link in the footer and beside the form (COMP)
+- [ ] Accessibility feedback contact (COMP)
+- [ ] 404 page in both languages (ARCH)
+
+## Phase 7: Quality pass
+
+- [ ] Lighthouse mobile ≥ 90 performance; LCP ≤ 2.5 s, CLS ≤ 0.1 in the lab (ARCH)
+- [ ] axe clean in both languages; manual keyboard, 200% zoom and 320px width checks (COMP)
+- [ ] Every price uses `Intl.NumberFormat` with the page locale (33,50 € / €33.50) (COMP)
+- [ ] Long Finnish words checked on a 320px screen (COMP, DES)
+- [ ] Reduced motion respected (ARCH, DES)
+- [ ] Images pre-sized AVIF/WebP with fixed aspect ratios; hero loads eagerly (ARCH)
+- [ ] No cookies set; Cloudflare Web Analytics only (COMP)
+- [ ] All placeholders listed for the client in one place
+
+## After launch (not code)
+
+- Google Business Profile, consistent name/address/phone, Finnish directory listings (CONV)
+- Review requests within 24 hours; embed real reviews once there are 5–10 (CONV)
+- Luotettava Kumppani mark when eligible (CONV)
+- City landing pages with real local details (CONV)

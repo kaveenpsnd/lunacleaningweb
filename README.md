@@ -8,18 +8,18 @@ Cloudflare Pages.
 
 ## Scripts
 
-| Command              | What it does                                     |
-| -------------------- | ------------------------------------------------ |
-| `npm run dev`        | Dev server at http://localhost:3000              |
-| `npm run build`      | Static export to `out/`                          |
-| `npm start`          | Serve `out/` at http://localhost:3000            |
-| `npm run lint`       | ESLint                                           |
-| `npm run typecheck`  | Route type generation + `tsc --noEmit`           |
-| `npm run format`     | Format with Prettier (`format:check` to check)   |
-| `npm test`           | Vitest unit tests (`test:coverage` for report)   |
-| `npm run test:e2e`   | Playwright E2E + axe accessibility (build first) |
-| `npm run lighthouse` | Lighthouse budgets against `out/` (build first)  |
-| `npm run check`      | Lint + types + format + unit tests               |
+| Command              | What it does                                      |
+| -------------------- | ------------------------------------------------- |
+| `npm run dev`        | Dev server at http://localhost:3000               |
+| `npm run build`      | Static export to `out/`                           |
+| `npm start`          | Serve `out/` at http://localhost:3000             |
+| `npm run lint`       | ESLint                                            |
+| `npm run typecheck`  | Route type generation + `tsc --noEmit`            |
+| `npm run format`     | Format with Prettier (`format:check` to check)    |
+| `npm test`           | Vitest unit tests (`test:coverage` for report)    |
+| `npm run test:e2e`   | Playwright E2E + axe accessibility (build first)  |
+| `npm run lighthouse` | Lighthouse mobile + desktop budgets (build first) |
+| `npm run check`      | Lint + types + format + unit tests                |
 
 ## CI/CD pipeline
 
