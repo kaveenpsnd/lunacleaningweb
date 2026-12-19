@@ -31,7 +31,7 @@ Design Trends, **ARCH** = Marketing website architecture.
 - [x] Frequency field (weekly, every 2 weeks, monthly, one-off), discounts 0% for now (UX)
 - [x] Add-ons as time × hourly rate (UX, DES)
 - [x] Tax credit: 40% of VAT-inclusive labour, €150 annual omavastuu, €2,100 cap, labour only (all)
-- [ ] Output says a single small job may give no credit because of the €150 omavastuu (COMP, UX). The engine flags it (`noCreditFromThisAlone`); the calculator UI shows it in phase 4.
+- [x] Output says a single small job may give no credit because of the €150 omavastuu (COMP, UX). The engine flags it (`noCreditFromThisAlone`) and the calculator shows it.
 - [x] Config validated at build time: no overlapping bands, duplicate IDs or negative prices (ARCH)
 - [x] Tests: minimums, band edges, rounding, invalid values, deterministic output (ARCH)
 
@@ -54,17 +54,17 @@ Design Trends, **ARCH** = Marketing website architecture.
 - [x] FAQ: tax credit and how to claim, supplies, keys, pets, cancellation, insurance, move-out prep, windows (CONV, UX)
 - [x] Copy is calm and factual: no superlatives, countdowns or "BOOK NOW" (CONV, UX)
 - [x] Estimates say "arvio", never "kustannusarvio" (COMP: 15% rule)
-- [ ] Monoline icons including sauna, floor drain and glass shower wall (DES) Sauna, kitchen, bathroom and window icons are in; floor drain and glass shower wall come with the calculator add-ons in phase 4.
+- [x] Monoline icons including sauna, floor drain and glass shower wall (DES). The floor drain icon is ready; the client copy has no drain item yet, so it is not shown.
 - [x] Moon-phase motif used quietly; "luna" always paired with "kotisiivous / home cleaning" (DES)
 
 ## Phase 4: Calculator UI
 
-- [ ] Service tabs, m², frequency, −/+ hours, add-ons; labelled inputs with visible units (UX, ARCH)
-- [ ] Shows total incl. 25.5% VAT and the indicative after-credit price with the €150 note (UX)
-- [ ] Labelled "Arvio – vahvistamme lopullisen hinnan" (COMP)
-- [ ] Result changes are announced to screen readers once, not on every keystroke (COMP, ARCH)
-- [ ] Fieldsets and legends for grouped choices; keyboard usable (COMP)
-- [ ] "Request a quote with this estimate" moves the selections to the form (UX)
+- [x] Service tabs, m², frequency, −/+ hours, add-ons; labelled inputs with visible units (UX, ARCH)
+- [x] Shows total incl. 25.5% VAT and the indicative after-credit price with the €150 note (UX)
+- [x] Labelled "Arvio – vahvistamme lopullisen hinnan" (COMP)
+- [x] Result changes are announced to screen readers once, not on every keystroke (COMP, ARCH)
+- [x] Fieldsets and legends for grouped choices; keyboard usable (COMP)
+- [x] "Request a quote with this estimate" moves the selections to the form (UX). The button puts the selection in the address; the form reads it in phase 5.
 
 ## Phase 5: Quote form
 

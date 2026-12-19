@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test.describe("home page sections", () => {
   test("shows every section in the planned order", async ({ page }) => {
     await page.goto("/en/");
-    const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((el) => el.id));
+    const ids = await page
+      .locator("main > section[id]")
+      .evaluateAll((els) => els.map((el) => el.id));
     expect(ids).toEqual([
       "calculator",
       "trust",

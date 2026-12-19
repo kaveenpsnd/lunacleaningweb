@@ -5,9 +5,13 @@ import type { AddonId, ServiceId } from "@/lib/pricing/types";
 
 export type Text = { fi: string; en: string };
 
+/** Small picture next to an item, where one helps to recognise it. */
+export type ItemIcon = "shower" | "drain" | "sauna";
+
 /** ✓ included, ○ add-on (priced by time). */
-export type ChecklistItem =
-  { mark: "included"; text: Text } | { mark: "addon"; addon: AddonId; text: Text };
+export type ChecklistItem = (
+  { mark: "included"; text: Text } | { mark: "addon"; addon: AddonId; text: Text }
+) & { icon?: ItemIcon };
 
 export type RoomIcon = "kitchen" | "bathroom" | "living" | "other" | "home" | "window";
 export type Room = { id: string; icon: RoomIcon; title: Text; items: ChecklistItem[] };
@@ -75,11 +79,11 @@ export const checklists: ServiceChecklist[] = [
         items: [
           inc("WC-istuimen puhdistus", "Cleaning the toilet"),
           inc("Pesualtaan ja hanojen puhdistus", "Cleaning the sink and taps"),
-          inc("Suihkualueen puhdistus", "Cleaning the shower area"),
+          { ...inc("Suihkualueen puhdistus", "Cleaning the shower area"), icon: "shower" },
           inc("Peilien pyyhkiminen", "Wiping mirrors"),
           inc("Pintojen puhdistus", "Cleaning accessible surfaces"),
           inc("Lattian pesu", "Mopping the floor"),
-          add("sauna", "Saunan pesu", "Cleaning the sauna"),
+          { ...add("sauna", "Saunan pesu", "Cleaning the sauna"), icon: "sauna" },
         ],
       },
       {
@@ -132,7 +136,7 @@ export const checklists: ServiceChecklist[] = [
         items: [
           add("windows", "Ikkunoiden pesu", "Cleaning windows"),
           add("oven", "Uunin puhdistus", "Cleaning the oven"),
-          add("sauna", "Saunan pesu", "Cleaning the sauna"),
+          { ...add("sauna", "Saunan pesu", "Cleaning the sauna"), icon: "sauna" },
         ],
       },
     ],
