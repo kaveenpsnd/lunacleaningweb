@@ -19,7 +19,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         <div>
           <h1
             id="hero-title"
-            className="font-display max-w-[18ch] text-4xl leading-[1.1] font-semibold md:text-[3.25rem]"
+            className="font-display max-w-[18ch] pr-12 text-4xl leading-[1.1] font-semibold md:pr-0 md:text-[3.25rem]"
           >
             {t.hero.title} <FieldText field={business.city} />
           </h1>

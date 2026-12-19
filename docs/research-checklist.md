@@ -95,14 +95,14 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 7: Quality pass
 
-- [ ] Lighthouse mobile ≥ 90 performance; LCP ≤ 2.5 s, CLS ≤ 0.1 in the lab (ARCH)
-- [ ] axe clean in both languages; manual keyboard, 200% zoom and 320px width checks (COMP)
-- [ ] Every price uses `Intl.NumberFormat` with the page locale (33,50 € / €33.50) (COMP)
-- [ ] Long Finnish words checked on a 320px screen (COMP, DES)
-- [ ] Reduced motion respected (ARCH, DES)
-- [ ] Images pre-sized AVIF/WebP with fixed aspect ratios; hero loads eagerly (ARCH)
-- [ ] No cookies set; Cloudflare Web Analytics only (COMP)
-- [ ] All placeholders listed for the client in one place
+- [x] Lighthouse mobile ≥ 90 performance; LCP ≤ 2.5 s, CLS ≤ 0.1 in the lab (ARCH)
+- [x] axe clean in both languages; manual keyboard, 200% zoom and 320px width checks (COMP)
+- [x] Every price uses `Intl.NumberFormat` with the page locale (33,50 € / €33.50) (COMP)
+- [x] Long Finnish words checked on a 320px screen (COMP, DES)
+- [x] Reduced motion respected (ARCH, DES)
+- [ ] Images pre-sized AVIF/WebP with fixed aspect ratios; hero loads eagerly (ARCH). Waits for the client's photos; the image slots already hold fixed aspect ratios.
+- [x] No cookies set; Cloudflare Web Analytics only (COMP). Only the functional language-choice cookie, named in the privacy notice. Analytics is not switched on yet.
+- [x] All placeholders listed for the client in one place (`docs/launch-checklist.md`)
 
 ## After launch (not code)
 

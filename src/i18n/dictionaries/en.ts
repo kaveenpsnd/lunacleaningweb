@@ -8,6 +8,8 @@ export const en: Dictionary = {
       "Home cleaning, move-out cleaning and window cleaning at a clear hourly rate. Estimate your price and request a free quote.",
   },
   common: {
+    noScript:
+      "The calculator and the quote form need JavaScript. You can also call or email us: the details are at the bottom of the page.",
     skipToContent: "Skip to content",
     logoDescriptor: "home cleaning",
     homeLink: "home page",
