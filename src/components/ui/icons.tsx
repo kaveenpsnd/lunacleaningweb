@@ -167,3 +167,25 @@ export function UnlockIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Glass shower wall: a framed pane with a shower head and water. */
+export function ShowerIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M14 3.5v17M14 20.5h6.5M20.5 3.5v17" />
+      <path d="M4 7.5c0-2 1.5-3.5 3.5-3.5S11 5.5 11 7.5M8.5 7.5h5" />
+      <path d="M9 10.5v1.5M11 10.5v1.5M7 10.5v1.5M8 14v1.5M10 14v1.5" />
+    </svg>
+  );
+}
+
+/** Floor drain: a round grate seen from above. */
+export function DrainIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="5" />
+      <path d="M9 12h6M12 9v6" />
+    </svg>
+  );
+}

@@ -4,13 +4,16 @@ import {
   BathroomIcon,
   CheckIcon,
   DoorIcon,
+  DrainIcon,
   HomeIcon,
   KitchenIcon,
   LivingIcon,
+  SaunaIcon,
+  ShowerIcon,
   WindowIcon,
 } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
-import { checklists, type ChecklistItem, type RoomIcon } from "@/content/included";
+import { checklists, type ChecklistItem, type ItemIcon, type RoomIcon } from "@/content/included";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { ServiceId } from "@/lib/pricing/types";
@@ -24,6 +27,17 @@ const roomIcons: Record<RoomIcon, typeof KitchenIcon> = {
   home: HomeIcon,
   window: WindowIcon,
 };
+
+const itemIcons: Record<ItemIcon, typeof KitchenIcon> = {
+  shower: ShowerIcon,
+  drain: DrainIcon,
+  sauna: SaunaIcon,
+};
+
+function ItemPicture({ icon }: { icon: ItemIcon }) {
+  const Picture = itemIcons[icon];
+  return <Picture className="text-trust ml-2 inline size-5 align-[-0.2em]" />;
+}
 
 function addonNote(item: ChecklistItem, service: ServiceId, t: Dictionary): string | null {
   if (item.mark !== "addon") return null;
@@ -95,6 +109,7 @@ export function Included({ locale, t }: { locale: Locale; t: Dictionary }) {
                         </span>
                         <span className={item.mark === "addon" ? "text-muted" : "text-ink"}>
                           {item.text[locale]}
+                          {item.icon && <ItemPicture icon={item.icon} />}
                           {note && <span className="ml-2 text-sm whitespace-nowrap">({note})</span>}
                         </span>
                       </li>
