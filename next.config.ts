@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // The default image optimizer needs a server; use pre-sized images instead.
   images: { unoptimized: true },
+  // One bilingual 404 page for the whole site (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

@@ -56,7 +56,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 - None. Design, translations, the language redirect and the hero buttons were decided on 2026-12-19, and the build plan was approved.
 - The user still has to add the Cloudflare secrets so PRs get preview links.
 
-## Build plan (approved 2026-12-19)
+## Build plan (approved 2026-12-19; phase 1 in progress)
 
 Homepage order:
 

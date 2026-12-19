@@ -4,7 +4,7 @@ Bilingual (Finnish/English) website for a Finnish home-cleaning company, with a 
 Built with Next.js (App Router, static export), TypeScript and Tailwind CSS, and hosted on
 Cloudflare Pages.
 
-> Status: CI/CD pipeline only. The page in `src/app` is a placeholder until the real site is built.
+> Status: phase 1 (foundation) of the build plan in `CLAUDE.md`. The home page sections are placeholders.
 
 ## Scripts
 
