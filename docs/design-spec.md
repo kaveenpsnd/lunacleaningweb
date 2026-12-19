@@ -3,8 +3,8 @@
 Direction **B** (Quiet Moonlit Trust) from `design-samples/b.html`, with **C's readability rules**
 (18px body text, at least 7:1 contrast on prices, phone numbers and checklists, a phone button in
 the header). Source: `Research Reports/Nordic Cleaning Brand Design Trends.pdf`, sections 1, 2, 4,
-6 and 7. Status: **draft, waiting for approval**. Phase 1 turns this file into Tailwind v4 `@theme`
-tokens in `src/app/globals.css`.
+6 and 7. Status: **approved**. The tokens live in Tailwind v4 `@theme` in `src/app/globals.css`
+(the dark slate is named `deep` so it doesn't clash with Tailwind's own `slate` palette).
 
 ## 1. Colour
 
@@ -16,16 +16,16 @@ before launch.
 | `canvas`          | `#F4F0EF` | Page background (Tikkurila J503). Softer than white, less glare.       |
 | `card`            | `#FFFFFF` | Cards, form fields, calculator panel                                   |
 | `ink`             | `#08100D` | Body text, prices, phone numbers                                       |
-| `slate`           | `#283D42` | Headings, dark bands (header, hero, footer), primary buttons on light  |
+| `deep`            | `#283D42` | Headings, dark bands (header, hero, footer), primary buttons on light  |
 | `trust`           | `#526678` | Links, icons, active tab underline, focus ring (Tikkurila 605X)        |
 | `moon`            | `#D7D5C8` | Primary button on dark bands, moon motif, highlights (Tikkurila 2687)  |
 | `mist`            | `#B2CAD6` | Background tint only: hover, selected chip, checklist highlight (H436) |
 | `muted`           | `#4A5559` | Secondary text, captions, add-on times                                 |
-| `on-dark`         | `#F4F0EF` | Text on `slate`                                                        |
-| `on-dark-muted`   | `#D5DCDC` | Secondary text on `slate`                                              |
+| `on-dark`         | `#F4F0EF` | Text on `deep`                                                         |
+| `on-dark-muted`   | `#D5DCDC` | Secondary text on `deep`                                               |
 | `line`            | `#E1DCDC` | Decorative card borders and dividers only                              |
 | `control`         | `#7A8D99` | Borders of inputs, checkboxes and ghost buttons on light (needs 3:1)   |
-| `control-on-dark` | `#8AA0A8` | Ghost button border on `slate`                                         |
+| `control-on-dark` | `#8AA0A8` | Ghost button border on `deep`                                          |
 | `included`        | `#546C4F` | ✓ mark for included tasks (Tikkurila 9710)                             |
 | `placeholder`     | `#FFF3C4` | Yellow highlight on every placeholder (`ph` class), removed at launch  |
 
@@ -37,18 +37,18 @@ Pastels (`mist`, `moon`, `line`) are never used for text on light backgrounds.
 | ----------------------- | ---------- | ------ | ------------------------ |
 | `ink`                   | `canvas`   | 17.0:1 | 7:1 prices, phone, body  |
 | `ink`                   | `card`     | 19.3:1 | 7:1                      |
-| `slate`                 | `canvas`   | 10.1:1 | 7:1 headings             |
-| `on-dark`               | `slate`    | 10.1:1 | 7:1 hero and footer      |
-| `slate` (button text)   | `moon`     | 7.8:1  | 7:1 primary on dark      |
-| `on-dark` (button text) | `slate`    | 10.1:1 | 7:1 primary on light     |
-| `on-dark-muted`         | `slate`    | 8.2:1  | 4.5:1                    |
+| `deep`                  | `canvas`   | 10.1:1 | 7:1 headings             |
+| `on-dark`               | `deep`     | 10.1:1 | 7:1 hero and footer      |
+| `deep` (button text)    | `moon`     | 7.8:1  | 7:1 primary on dark      |
+| `on-dark` (button text) | `deep`     | 10.1:1 | 7:1 primary on light     |
+| `on-dark-muted`         | `deep`     | 8.2:1  | 4.5:1                    |
 | `muted`                 | `canvas`   | 6.8:1  | 4.5:1 secondary text     |
 | `trust` (links)         | `canvas`   | 5.3:1  | 4.5:1, always underlined |
 | `included` ✓            | `canvas`   | 5.1:1  | 3:1 non-text             |
 | `control` border        | `canvas`   | 3.0:1  | 3:1 non-text             |
-| `control-on-dark`       | `slate`    | 4.2:1  | 3:1 non-text             |
+| `control-on-dark`       | `deep`     | 4.2:1  | 3:1 non-text             |
 
-Change from the B sample: primary buttons on light sections use `slate` (10.1:1), not `trust`
+Change from the B sample: primary buttons on light sections use `deep` (10.1:1), not `trust`
 (5.9:1 with white), so every call to action meets 7:1.
 
 ## 2. Type

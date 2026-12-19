@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens from docs/design-spec.md ("Quiet Moonlit Trust" + readability rules). */
+@theme {
+  --color-canvas: #f4f0ef;
+  --color-card: #ffffff;
+  --color-ink: #08100d;
+  --color-deep: #283d42;
+  --color-trust: #526678;
+  --color-moon: #d7d5c8;
+  --color-mist: #b2cad6;
+  --color-muted: #4a5559;
+  --color-on-dark: #f4f0ef;
+  --color-on-dark-muted: #d5dcdc;
+  --color-line: #e1dcdc;
+  --color-control: #7a8d99;
+  --color-control-on-dark: #8aa0a8;
+  --color-included: #546c4f;
+  --color-placeholder: #fff3c4;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --radius-card: 10px;
+  --radius-control: 6px;
+
+  --ease-calm: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px body text */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    hyphens: manual;
+  }
+
+  /* Visible keyboard focus everywhere; never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-trust);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-moon);
+  }
+
+  /* Anchored sections stop clear of the viewport edge. */
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }

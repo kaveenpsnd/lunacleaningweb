@@ -10,18 +10,18 @@ Design Trends, **ARCH** = Marketing website architecture.
 
 ## Phase 1: Foundation
 
-- [ ] `/fi/` and `/en/` as separate static pages with `lang="fi"` / `lang="en"` (COMP, ARCH)
-- [ ] FI | EN text switcher in the header, visible on mobile, current language marked, no flags (COMP, UX, CONV)
-- [ ] Switching language keeps the current section anchor where practical (ARCH)
-- [ ] `/` sends a saved choice first, then browser language, then `/en/`; no IP-based redirect; deep links never redirect (COMP)
-- [ ] Phone button in the header (DES direction C, CONV)
-- [ ] Sticky mobile bar: Soita · WhatsApp (pre-filled text) · Tarjouspyyntö (CONV)
-- [ ] Sticky elements never cover keyboard focus (COMP)
-- [ ] Footer: company name, Y-tunnus, ytj.fi check link, contact details, privacy link (COMP, CONV)
-- [ ] Design tokens from `docs/design-spec.md`, 18px body, ≥7:1 on prices and phone (DES)
-- [ ] Self-hosted variable fonts with Finnish letters, no layout shift (ARCH, DES)
-- [ ] 44 × 44px touch targets; no fixed-height buttons; Finnish labels wrap (COMP)
-- [ ] Missing translation fails the type check (COMP nice-to-have)
+- [x] `/fi/` and `/en/` as separate static pages with `lang="fi"` / `lang="en"` (COMP, ARCH)
+- [x] FI | EN text switcher in the header, visible on mobile, current language marked, no flags (COMP, UX, CONV)
+- [x] Switching language keeps the current section anchor where practical (ARCH)
+- [x] `/` sends a saved choice first, then browser language, then `/en/`; no IP-based redirect; deep links never redirect (COMP)
+- [x] Phone button in the header (DES direction C, CONV)
+- [x] Sticky mobile bar: Soita · WhatsApp (pre-filled text) · Tarjouspyyntö (CONV)
+- [x] Sticky elements never cover keyboard focus (COMP)
+- [x] Footer: company name, Y-tunnus, ytj.fi check link, contact details, privacy link (COMP, CONV)
+- [x] Design tokens from `docs/design-spec.md`, 18px body, ≥7:1 on prices and phone (DES)
+- [x] Self-hosted variable fonts with Finnish letters, no layout shift (ARCH, DES)
+- [x] 44 × 44px touch targets; no fixed-height buttons; Finnish labels wrap (COMP)
+- [x] Missing translation fails the type check (COMP nice-to-have)
 
 ## Phase 2: Pricing engine
 

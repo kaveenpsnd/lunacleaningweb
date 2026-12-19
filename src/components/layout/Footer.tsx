@@ -1,0 +1,66 @@
+import { business } from "@/config/business";
+import type { Dictionary } from "@/i18n/get-dictionary";
+import { FieldText } from "@/components/ui/Placeholder";
+
+const linkClass =
+  "inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2";
+
+export function Footer({ t }: { t: Dictionary }) {
+  return (
+    <footer className="on-dark bg-deep text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8">
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact" className="mb-3 text-lg font-bold">
+            {t.footer.contactTitle}
+          </h2>
+          <ul className="space-y-1">
+            <li>
+              <a
+                href={`tel:${business.phoneE164}`}
+                className={`${linkClass} tabular text-xl font-bold`}
+              >
+                <FieldText field={business.phoneDisplay} />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${business.email.value}`} className={linkClass}>
+                <FieldText field={business.email} />
+              </a>
+            </li>
+            <li className="text-on-dark-muted">
+              {t.footer.serviceArea}: <FieldText field={business.city} />
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-company">
+          <h2 id="footer-company" className="mb-3 text-lg font-bold">
+            {t.footer.companyTitle}
+          </h2>
+          <ul className="space-y-1">
+            <li>
+              <FieldText field={business.legalName} />
+            </li>
+            <li>
+              {t.footer.businessId}: <FieldText field={business.businessId} />
+            </li>
+            <li>
+              <a href={business.ytjUrl} className={linkClass} rel="noopener">
+                {t.footer.checkBusinessId}
+              </a>
+            </li>
+            <li>
+              <a href={t.footer.privacyHref} className={linkClass}>
+                {t.footer.privacy}
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <p className="text-on-dark-muted text-sm sm:col-span-2">
+          © {new Date().getFullYear()} {business.legalName.value}. {t.footer.rights}
+        </p>
+      </div>
+    </footer>
+  );
+}
