@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "lighthouse": "lhci autorun",
+    "lighthouse": "lhci autorun && lhci autorun --config=./lighthouserc.desktop.json",
     "check": "npm run lint && npm run typecheck && npm run format:check && npm run test:coverage"
   },
   "dependencies": {
