@@ -14,7 +14,15 @@ export const isPhone = (value: string) => {
   return digits >= 7 && digits <= 15;
 };
 
-const isEmail = (value: string) => z.email().safeParse(value).success;
+export const isEmail = (value: string) => z.email().safeParse(value).success;
+
+/** True when a filled-in field is right, for the form's check marks. Empty fields are never "right". */
+export function fieldLooksRight(name: "name" | "phone" | "email", value: string): boolean {
+  const v = value.trim();
+  if (name === "name") return v.length >= 2 && v.length <= 100;
+  if (name === "phone") return isPhone(v);
+  return isEmail(v);
+}
 
 export const quoteSchema = z
   .object({

@@ -10,7 +10,11 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
   const c = t.calculator;
   return (
-    <section id="quote" aria-labelledby="quote-title" className="on-dark bg-deep text-on-dark">
+    <section
+      id="quote"
+      aria-labelledby="quote-title"
+      className="on-dark bg-deep text-on-dark quote-band"
+    >
       <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-20">
         <h2
           id="quote-title"

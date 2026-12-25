@@ -5,6 +5,7 @@ import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
+import { useCountUp } from "@/components/motion/useCountUp";
 import {
   calculatorReducer,
   currentHours,
@@ -416,7 +417,7 @@ function CalculatorForm({
           <>
             <p className="tabular mt-4">
               <span className="text-ink block text-4xl font-bold">
-                {eur(estimate.totalCents)}
+                <CountUpPrice cents={estimate.totalCents} format={eur} />
                 {recurring && (
                   <span className="text-muted ml-1 text-base font-normal">{t.perVisit}</span>
                 )}
@@ -480,4 +481,9 @@ function CalculatorForm({
       </section>
     </div>
   );
+}
+
+/** The total, easing to its new value when the choices change. */
+function CountUpPrice({ cents, format }: { cents: number; format: (cents: number) => string }) {
+  return <>{format(useCountUp(cents))}</>;
 }

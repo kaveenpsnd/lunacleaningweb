@@ -58,7 +58,7 @@ export function Faq({ id, eyebrow, title, items, t, note, tone }: Props) {
                 +
               </span>
             </summary>
-            <p className="text-ink px-5 pb-5 text-base">{fill(item.a, slots)}</p>
+            <p className="faq-answer text-ink px-5 pb-5 text-base">{fill(item.a, slots)}</p>
           </details>
         ))}
         {note && <p className="text-muted pt-4 text-base">{note}</p>}

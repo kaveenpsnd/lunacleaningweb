@@ -32,6 +32,12 @@ export const fi = {
     title: "Kotisiivous, muuttosiivous ja ikkunanpesu",
     /** Follows the title; the city in the right grammatical case. */
     inCity: "Porissa",
+    /** Typed in turn on Home; the first one is the real heading and where it ends. */
+    headlines: [
+      "Enemmän aikaa sinulle. Siivous kuuluu meille.",
+      "Puhdas koti, kevyempi arki.",
+      "Siivousapua, johon voit luottaa.",
+    ],
     lead: "Anna meidän huolehtia kodistasi, jotta sinulle jää enemmän aikaa tärkeille asioille.",
     fromPrice: "alk.",
     perHour: "/h",
@@ -341,6 +347,8 @@ export const fi = {
     phoneLabel: "Puhelin",
     emailLabel: "Sähköposti",
     contactHint: "Riittää, että annat toisen näistä.",
+    contactOk: "Kiitos, tavoitamme sinut.",
+    charsLeft: "{count} merkkiä jäljellä",
     messageLabel: "Viesti",
     messageHint:
       "Kerro esimerkiksi palvelu, kodin koko ja toivottu ajankohta. Älä kirjoita terveystietoja tai muita arkaluonteisia tietoja.",

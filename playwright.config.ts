@@ -14,6 +14,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
+    // Most tests check content and behaviour, so they run without animation, as visitors who
+    // prefer reduced motion see the site. tests/e2e/motion.spec.ts turns motion back on.
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [
     { name: "desktop-chrome", use: { ...devices["Desktop Chrome"] } },

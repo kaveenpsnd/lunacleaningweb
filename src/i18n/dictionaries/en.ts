@@ -32,6 +32,11 @@ export const en: Dictionary = {
     title: "Home cleaning, move-out cleaning and window cleaning",
     /** Follows the title; the city in the right grammatical case. */
     inCity: "in Pori",
+    headlines: [
+      "More time for you. Leave the cleaning to us.",
+      "A clean home, a lighter everyday life.",
+      "Cleaning help you can trust.",
+    ],
     lead: "Let us take care of your home while you enjoy more time for the things that matter.",
     fromPrice: "from",
     perHour: "/h",
@@ -338,6 +343,8 @@ export const en: Dictionary = {
     phoneLabel: "Phone",
     emailLabel: "Email",
     contactHint: "One of these is enough.",
+    contactOk: "Thanks, we can reach you.",
+    charsLeft: "{count} characters left",
     messageLabel: "Message",
     messageHint:
       "For example the service, the size of your home and when you would like it done. Please don't include health or other sensitive details.",

@@ -89,3 +89,44 @@
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Motion (see src/components/motion). All of it is skipped for reduced motion: the helpers
+   don't run, and the rule above shortens any transition to nothing. */
+@layer components {
+  .reveal {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 0.5s var(--ease-calm),
+      translate 0.5s var(--ease-calm);
+  }
+  .reveal.revealed {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Arriving at the quote form from a button: a short yellow glow says "here it is". */
+  @media (prefers-reduced-motion: no-preference) {
+    .quote-band:target form {
+      animation: quote-glow 1.4s var(--ease-calm) 0.4s;
+      border-radius: var(--radius-card, 12px);
+    }
+    details[open] > .faq-answer {
+      animation: ease-open 0.3s var(--ease-calm);
+    }
+  }
+  @keyframes quote-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgb(248 194 0 / 0.85);
+    }
+    100% {
+      box-shadow: 0 0 0 18px rgb(248 194 0 / 0);
+    }
+  }
+  @keyframes ease-open {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}

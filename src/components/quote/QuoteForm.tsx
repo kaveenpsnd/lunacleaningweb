@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { useForm, type FieldErrors, type FieldPath } from "react-hook-form";
+import { useForm, useWatch, type FieldErrors, type FieldPath } from "react-hook-form";
 import { FieldText } from "@/components/ui/Placeholder";
 import { fill } from "@/components/ui/fill";
 import { business, whatsappLink } from "@/config/business";
@@ -19,7 +19,13 @@ import {
   type SendResult,
   type SummaryLabels,
 } from "@/lib/quote/payload";
-import { MESSAGE_MAX, quoteSchema, type QuoteErrorKey, type QuoteValues } from "@/lib/quote/schema";
+import {
+  fieldLooksRight,
+  MESSAGE_MAX,
+  quoteSchema,
+  type QuoteErrorKey,
+  type QuoteValues,
+} from "@/lib/quote/schema";
 
 type Texts = Dictionary["quote"];
 type Props = {
@@ -72,7 +78,7 @@ export function QuoteForm(props: Props) {
 const input =
   "block min-h-12 w-full rounded-control border-2 border-transparent bg-card px-3 py-2 text-base text-ink focus-visible:border-ink aria-[invalid=true]:border-[#a1260d]";
 const submitClass =
-  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-colors duration-200 ease-calm hover:bg-[#ffd43b] disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-[background-color,translate,scale,box-shadow] duration-200 ease-calm hover:bg-[#ffd43b] hover:shadow-[0_6px_16px_rgba(0,0,0,0.25)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:opacity-60";
 const secondary =
   "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage";
 
@@ -91,6 +97,7 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<QuoteValues>({
     resolver: zodResolver(quoteSchema),
@@ -106,6 +113,21 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
     mode: "onSubmit",
     reValidateMode: "onChange",
     shouldFocusError: false,
+  });
+
+  // Fields the visitor has left at least once: only those get a check mark.
+  const [left, setLeft] = useState<Record<string, boolean>>({});
+  const [name, phone, email, messageText] = useWatch({
+    control,
+    name: ["name", "phone", "email", "message"],
+  });
+  const values = { name, phone, email };
+  const looksRight = (name: "name" | "phone" | "email") =>
+    left[name] && !errors[name] && fieldLooksRight(name, values[name]);
+  const reachable = fieldLooksRight("phone", phone) || fieldLooksRight("email", email);
+  const charsLeft = MESSAGE_MAX - messageText.length;
+  const onLeave = (name: "name" | "phone" | "email") => ({
+    onBlur: () => setLeft((was) => (was[name] ? was : { ...was, [name]: true })),
   });
 
   const message = (name: FieldPath<QuoteValues>, errs: FieldErrors<QuoteValues> = errors) => {
@@ -221,9 +243,10 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
-            {...register("name")}
-            className={input}
+            {...register("name", onLeave("name"))}
+            className={`${input} pr-11`}
           />
+          <CheckMark show={looksRight("name")} />
         </Field>
 
         <div>
@@ -235,9 +258,10 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
                 autoComplete="tel"
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={describedBy("phone", true)}
-                {...register("phone")}
-                className={input}
+                {...register("phone", onLeave("phone"))}
+                className={`${input} pr-11`}
               />
+              <CheckMark show={looksRight("phone")} />
             </Field>
             <Field label={t.emailLabel} htmlFor={id("email")} error={errorText("email")}>
               <input
@@ -246,14 +270,15 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
                 autoComplete="email"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={describedBy("email", true)}
-                {...register("email")}
-                className={input}
+                {...register("email", onLeave("email"))}
+                className={`${input} pr-11`}
               />
+              <CheckMark show={looksRight("email")} />
             </Field>
           </div>
           {/* One hint for both fields: either way of answering is enough. */}
           <p id={id("phone-hint")} className="text-on-dark-muted mt-2 text-sm">
-            <span id={id("email-hint")}>{t.contactHint}</span>
+            <span id={id("email-hint")}>{reachable ? t.contactOk : t.contactHint}</span>
           </p>
         </div>
 
@@ -268,6 +293,11 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
           />
           <p id={id("message-hint")} className="text-on-dark-muted mt-2 text-sm">
             {t.messageHint}
+            {charsLeft <= 300 && (
+              <span className="text-on-dark ml-2 font-bold whitespace-nowrap">
+                {fill(t.charsLeft, { count: Math.max(charsLeft, 0) })}
+              </span>
+            )}
           </p>
         </Field>
 
@@ -354,8 +384,32 @@ function Field({
       <label htmlFor={htmlFor} className="text-on-dark mb-2 block font-bold">
         {label}
       </label>
-      {children}
+      <div className="relative">{children}</div>
       {error}
     </div>
+  );
+}
+
+/** A green tick inside a field that is filled in correctly. Decorative: the field says the rest. */
+function CheckMark({ show }: { show: boolean | undefined }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-testid="field-ok"
+      data-show={show ? "true" : "false"}
+      className={`bg-trust ease-calm pointer-events-none absolute top-1/2 right-3 grid size-6 -translate-y-1/2 place-items-center rounded-full transition duration-200 ${show ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="size-4"
+        fill="none"
+        stroke="#fff"
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12l5 5 9-10" />
+      </svg>
+    </span>
   );
 }
