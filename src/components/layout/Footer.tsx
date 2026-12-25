@@ -9,8 +9,22 @@ const linkClass =
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <footer className="on-dark bg-deep text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
+    <footer className="on-dark bg-night text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+        <div className="sm:col-span-2 lg:col-span-3">
+          {/* Static export serves images as they are, so a plain img is right here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-320.webp"
+            srcSet="/images/logo-320.webp 320w, /images/logo-480.webp 480w"
+            sizes="176px"
+            width={176}
+            height={56}
+            alt={t.common.logoAlt}
+            loading="lazy"
+            className="rounded-card box-content h-auto w-44 bg-white px-4 py-3"
+          />
+        </div>
         <nav aria-labelledby="footer-pages">
           <h2 id="footer-pages" className="mb-3 text-lg font-bold">
             {t.nav.footerTitle}
@@ -58,14 +72,18 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             <li>
               <FieldText field={business.legalName} />
             </li>
-            <li>
-              {t.footer.businessId}: <FieldText field={business.businessId} />
-            </li>
-            <li>
-              <a href={business.ytjUrl} className={linkClass} rel="noopener">
-                {t.footer.checkBusinessId}
-              </a>
-            </li>
+            {!business.businessId.placeholder && (
+              <>
+                <li>
+                  {t.footer.businessId}: {business.businessId.value}
+                </li>
+                <li>
+                  <a href={business.ytjUrl} className={linkClass} rel="noopener">
+                    {t.footer.checkBusinessId}
+                  </a>
+                </li>
+              </>
+            )}
             <li>
               <a href={t.footer.privacyHref} className={linkClass}>
                 {t.footer.privacy}

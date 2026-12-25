@@ -5,7 +5,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function Steps({ t }: { t: Dictionary }) {
   return (
     <Section id="how" eyebrow={t.steps.eyebrow} title={t.steps.title}>
-      <ol className="grid gap-6 md:grid-cols-4">
+      <ol data-stagger className="grid gap-6 md:grid-cols-4">
         {t.steps.items.map((step, index) => (
           <li key={step.title} className="rounded-card bg-card ring-line p-5 ring-1">
             <span

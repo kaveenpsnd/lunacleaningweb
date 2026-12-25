@@ -8,7 +8,8 @@ import { cleaningServiceJsonLd, jsonLdScript } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
 import { Hero } from "@/components/sections/Hero";
-import { AboutTeaser, QuoteBand } from "@/components/sections/HomeTeasers";
+import { AboutTeaser } from "@/components/sections/HomeTeasers";
+import { QuoteSection } from "@/components/sections/QuoteSection";
 import { Services } from "@/components/sections/Services";
 import { Steps } from "@/components/sections/Steps";
 import { TrustStrip } from "@/components/sections/TrustStrip";
@@ -52,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Services locale={lang} t={t} />
       <Steps t={t} />
       <AboutTeaser locale={lang} t={t} />
-      <QuoteBand locale={lang} t={t} />
+      <QuoteSection locale={lang} t={t} />
     </>
   );
 }

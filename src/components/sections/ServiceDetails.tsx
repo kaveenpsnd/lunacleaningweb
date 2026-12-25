@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Photo } from "@/components/ui/Photo";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { fill } from "@/components/ui/fill";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
@@ -11,14 +10,10 @@ import { roomOptions } from "@/lib/pricing/calculator-state";
 import { fromPrices } from "@/lib/pricing/from-prices";
 import { ServiceChecklist } from "./ServiceChecklist";
 
-/** Typical length of one visit: from the client's home types, or a placeholder. */
-export function typicalHours(service: keyof typeof pricing.services, t: Dictionary) {
+/** Typical length of one visit, from the client's home types; null until the client gives one. */
+export function typicalHours(service: keyof typeof pricing.services): string | null {
   const rooms = roomOptions(service, pricing);
-  return rooms ? (
-    `${rooms[0].typicalMin}–${rooms[rooms.length - 1].typicalMax} h`
-  ) : (
-    <Placeholder>{t.services.items[service].typical}</Placeholder>
-  );
+  return rooms ? `${rooms[0].typicalMin}–${rooms[rooms.length - 1].typicalMax} h` : null;
 }
 
 /** Services page: one section per service with its price, photo and checklist. */
@@ -51,9 +46,11 @@ export function ServiceDetails({ locale, t }: { locale: Locale; t: Dictionary })
                     </span>
                     <span className="text-muted text-base">{t.services.perHourVat}</span>
                   </p>
-                  <p className="text-muted text-base">
-                    {fill(t.services.typical, { hours: typicalHours(service, t) })}
-                  </p>
+                  {typicalHours(service) && (
+                    <p className="text-muted text-base">
+                      {fill(t.services.typical, { hours: typicalHours(service) })}
+                    </p>
+                  )}
                   <div className="mt-6 flex flex-wrap gap-3">
                     <ButtonLink href={`${routes.calculator[locale]}?service=${service}#calculator`}>
                       {t.serviceDetail.calculate}

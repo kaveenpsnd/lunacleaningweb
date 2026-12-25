@@ -1,188 +1,188 @@
 import { describe, expect, it, vi } from "vitest";
 import { pricing } from "@/config/pricing";
+import { en } from "@/i18n/dictionaries/en";
+import { fi } from "@/i18n/dictionaries/fi";
 import { calculateEstimate } from "@/lib/pricing/calculate";
-import { buildPayload, inServiceArea, sendQuote, WEB3FORMS_URL } from "@/lib/quote/payload";
+import type { EstimateInput } from "@/lib/pricing/types";
 import {
-  contactSchema,
-  isPhone,
-  isPostalCode,
-  makeJobSchema,
-  makeQuoteSchema,
-  type QuoteValues,
-} from "@/lib/quote/schema";
+  buildPayload,
+  prefillMessage,
+  sendQuote,
+  sizeTextFi,
+  WEB3FORMS_URL,
+  type SummaryLabels,
+} from "@/lib/quote/payload";
+import { isPhone, MESSAGE_MAX, quoteSchema, type QuoteValues } from "@/lib/quote/schema";
 
-const job = makeJobSchema(pricing);
-const errorsOf = (result: {
-  success: boolean;
-  error?: { issues: { path: PropertyKey[]; message: string }[] };
-}) => Object.fromEntries((result.error?.issues ?? []).map((i) => [i.path.join("."), i.message]));
-
-const values: QuoteValues = {
-  service: "regular",
-  size: 2,
-  postalCode: "00100",
+const valid: QuoteValues = {
   name: "Testi Asiakas",
+  phone: "040 123 4567",
   email: "testi@example.com",
-  phone: "",
-  notes: "",
+  message: "Kaksio, joka toinen viikko.",
   website: "",
 };
 
-describe("quote form validation", () => {
-  it("accepts a valid job", () => {
-    expect(job.safeParse({ service: "regular", size: 2, postalCode: " 00100 " }).success).toBe(
-      true,
-    );
-    expect(job.safeParse({ service: "windows", size: 12, postalCode: "33100" }).success).toBe(true);
+const errorsOf = (values: QuoteValues) => {
+  const result = quoteSchema.safeParse(values);
+  return result.success
+    ? {}
+    : Object.fromEntries(result.error.issues.map((i) => [i.path[0], i.message]));
+};
+
+const labelsFor = (t: typeof en): SummaryLabels => ({
+  ...t.quote.summary,
+  serviceNames: {
+    regular: t.services.items.regular.title,
+    moving: t.services.items.moving.title,
+    windows: t.services.items.windows.title,
+  },
+  homeTypes: t.calculator.homeTypes,
+  sizeUnit: { m2: t.calculator.sizeUnit.m2, windows: t.calculator.sizeUnit.windows },
+  hoursUnit: t.calculator.hoursUnit,
+  frequencies: t.calculator.frequencies,
+  addons: t.calculator.addons,
+});
+
+const estimateOf = (input: EstimateInput) => {
+  const result = calculateEstimate(input, pricing);
+  if (!result.ok) throw new Error("bad fixture");
+  return result.estimate;
+};
+
+describe("contact form validation", () => {
+  it("accepts a valid request", () => {
+    expect(errorsOf(valid)).toEqual({});
   });
 
-  it("checks the size against the service's limits", () => {
-    expect(errorsOf(job.safeParse({ service: "regular", size: 5, postalCode: "00100" }))).toEqual({
-      size: "size",
-    });
-    expect(errorsOf(job.safeParse({ service: "windows", size: 61, postalCode: "00100" }))).toEqual({
-      size: "size",
-    });
-    expect(errorsOf(job.safeParse({ service: "moving", size: 40.5, postalCode: "00100" }))).toEqual(
-      {
-        size: "size",
-      },
-    );
-    expect(
-      errorsOf(job.safeParse({ service: "regular", size: Number.NaN, postalCode: "00100" })),
-    ).toMatchObject({
-      size: "size",
-    });
+  it("needs a name and one way to reply", () => {
+    expect(errorsOf({ ...valid, name: " " })).toEqual({ name: "name" });
+    expect(errorsOf({ ...valid, phone: "", email: "" })).toEqual({ phone: "contact" });
+    expect(errorsOf({ ...valid, phone: "" })).toEqual({});
+    expect(errorsOf({ ...valid, email: "" })).toEqual({});
   });
 
-  it("needs a service and a five-digit postal code", () => {
-    expect(errorsOf(job.safeParse({ service: "", size: 60, postalCode: "123" }))).toMatchObject({
-      service: "required",
-      postalCode: "postalCode",
+  it("checks the phone and email that are given", () => {
+    expect(errorsOf({ ...valid, phone: "abc" })).toEqual({ phone: "phone" });
+    expect(errorsOf({ ...valid, email: "nope" })).toEqual({ email: "email" });
+    expect(errorsOf({ ...valid, message: "x".repeat(MESSAGE_MAX + 1) })).toEqual({
+      message: "messageTooLong",
     });
-    expect(isPostalCode("00100")).toBe(true);
-    expect(isPostalCode("0010")).toBe(false);
-    expect(isPostalCode("AB100")).toBe(false);
-  });
-
-  it("checks contact details", () => {
-    const bad = contactSchema.safeParse({
-      name: "A",
-      email: "not-an-email",
-      phone: "12",
-      notes: "x".repeat(1001),
-      website: "",
-    });
-    expect(errorsOf(bad)).toEqual({
-      name: "name",
-      email: "email",
-      phone: "phone",
-      notes: "notesTooLong",
-    });
-    expect(contactSchema.safeParse({ ...values }).success).toBe(true);
   });
 
   it("accepts common phone formats only", () => {
-    expect(isPhone("040 123 4567")).toBe(true);
-    expect(isPhone("+358 40 123 4567")).toBe(true);
-    expect(isPhone("(09) 123-456")).toBe(true);
+    expect(isPhone("+358 45 7735 4985")).toBe(true);
+    expect(isPhone("(040) 123-4567")).toBe(true);
+    expect(isPhone("12345")).toBe(false);
     expect(isPhone("040 abc")).toBe(false);
-    expect(isPhone("1234567890123456")).toBe(false);
-  });
-
-  it("validates the whole form in one go", () => {
-    expect(makeQuoteSchema(pricing).safeParse(values).success).toBe(true);
   });
 });
 
-describe("service area", () => {
-  it("accepts every code while no list exists", () => {
-    expect(inServiceArea("99999")).toBe(true);
+describe("message prefill", () => {
+  const selection: EstimateInput = {
+    service: "regular",
+    size: 2,
+    frequency: "biweekly",
+    addons: { sauna: 1 },
+  };
+
+  it("summarises the calculator choices in the visitor's language", () => {
+    const estimate = estimateOf(selection);
+    expect(prefillMessage("en", labelsFor(en), selection, estimate, "regular")).toBe(
+      "From the price calculator: Regular home cleaning, two-room apartment, 4 h, every 2 weeks, sauna. Estimate €134.00 per visit (incl. VAT).",
+    );
+    expect(prefillMessage("fi", labelsFor(fi), selection, estimate, "regular")).toMatch(
+      /^Hintalaskurista: Säännöllinen kotisiivous, kaksio, 4 h, joka 2\. viikko, sauna\. Arvio 134,00\s€ \/ kerta/,
+    );
   });
 
-  it("matches by prefix", () => {
-    expect(inServiceArea("00510", ["00", "02"])).toBe(true);
-    expect(inServiceArea("33100", ["00", "02"])).toBe(false);
+  it("uses units for area and window services, and counts add-ons", () => {
+    const moving: EstimateInput = { service: "moving", size: 45, addons: { windows: 3 } };
+    const text = prefillMessage("en", labelsFor(en), moving, estimateOf(moving), "moving");
+    expect(text).toContain("Move-in and move-out cleaning, 45 m²");
+    expect(text).toContain("window cleaning × 3");
+    expect(text).not.toContain("one-off");
+  });
+
+  it("names the service alone, or stays empty", () => {
+    expect(prefillMessage("en", labelsFor(en), null, null, "windows")).toBe(
+      "I'm interested in: window cleaning",
+    );
+    expect(prefillMessage("en", labelsFor(en), null, null, null)).toBe("");
   });
 });
 
 describe("Web3Forms payload", () => {
-  it("carries the job and contact details, in Finnish", () => {
+  it("carries the contact details and message, in Finnish", () => {
     const p = buildPayload({
-      accessKey: "key",
-      values: { ...values, phone: " 040 123 4567 ", notes: " Kissa kotona " },
+      accessKey: "k",
+      values: { ...valid, phone: "" },
       locale: "en",
-      serviceName: "Kotisiivous",
       selection: null,
       estimate: null,
+      service: null,
     });
     expect(p).toMatchObject({
-      access_key: "key",
-      subject: "Tarjouspyyntö: Kotisiivous, Kaksio, 00100",
+      access_key: "k",
+      subject: "Tarjouspyyntö: Testi Asiakas",
       name: "Testi Asiakas",
       email: "testi@example.com",
-      Puhelin: "040 123 4567",
-      Koko: "Kaksio",
-      Palvelualueella: "kyllä",
-      Lisätiedot: "Kissa kotona",
+      Puhelin: "–",
+      Viesti: "Kaksio, joka toinen viikko.",
       Kieli: "englanti",
     });
-    expect(p).not.toHaveProperty("Arvio (laskuri)");
+    expect(p).not.toHaveProperty("Palvelu");
   });
 
-  it("adds the calculator estimate when the visitor came from it", () => {
-    const selection = {
-      service: "moving" as const,
-      size: 45,
-      addons: { oven: 1, windows: 4 },
-    };
-    const result = calculateEstimate(selection, pricing);
-    if (!result.ok) throw new Error("bad test input");
-    const p = buildPayload({
-      accessKey: "key",
-      values: { ...values, service: "moving", size: 45 },
-      locale: "fi",
-      serviceName: "Muuttosiivous",
-      selection,
-      estimate: result.estimate,
-    });
-    expect(p).toMatchObject({
-      Puhelin: "–",
-      Lisätiedot: "–",
-      Kieli: "suomi",
-      Tiheys: "kertasiivous",
-      Lisäpalvelut: "oven, windows × 4",
-      Hinnasto: pricing.version,
-    });
-    expect(p["Arvio (laskuri)"]).toMatch(/^304,50\s€ \/ käynti, 7 h, sis\. ALV$/);
-  });
-
-  it("uses window units and marks no add-ons", () => {
-    const selection = { service: "windows" as const, size: 10 };
-    const result = calculateEstimate(selection, pricing);
-    if (!result.ok) throw new Error("bad test input");
-    const p = buildPayload({
+  it("names the service, and adds the calculator estimate when there is one", () => {
+    const onlyService = buildPayload({
       accessKey: "k",
-      values: { ...values, service: "windows", size: 10 },
+      values: { ...valid, email: "" },
       locale: "fi",
-      serviceName: "Ikkunanpesu",
-      selection,
-      estimate: result.estimate,
-    });
-    expect(p.Koko).toBe("10 ikkunaa");
-    expect(p.Palvelualueella).toBe("kyllä");
-    const outside = buildPayload({
-      accessKey: "k",
-      values,
-      locale: "fi",
-      serviceName: "Kotisiivous",
       selection: null,
       estimate: null,
-      areaPrefixes: ["33"],
+      service: "windows",
     });
-    expect(outside.Palvelualueella).toBe("EI, tarkista");
-    expect(p.Lisäpalvelut).toBe("–");
-    expect(p["Arvio (laskuri)"]).toContain("2,5 h");
+    expect(onlyService).toMatchObject({ Palvelu: "Ikkunanpesu", email: "–", Kieli: "suomi" });
+    expect(onlyService).not.toHaveProperty("Arvio (laskuri)");
+
+    const selection: EstimateInput = { service: "windows", size: 10 };
+    const p = buildPayload({
+      accessKey: "k",
+      values: valid,
+      locale: "fi",
+      selection,
+      estimate: estimateOf(selection),
+      service: "windows",
+    });
+    expect(p.subject).toBe("Tarjouspyyntö: Testi Asiakas, Ikkunanpesu");
+    expect(p["Koko"]).toBe("10 ikkunaa");
+    expect(p["Arvio (laskuri)"]).toMatch(/ \/ käynti, .* h, sis\. ALV$/);
+    expect(p["Lisäpalvelut"]).toBe("–");
+    expect(p["Tiheys"]).toBe("kertasiivous");
+  });
+
+  it("lists add-ons with counts", () => {
+    const selection: EstimateInput = {
+      service: "moving",
+      size: 60,
+      addons: { oven: 1, windows: 4 },
+    };
+    const p = buildPayload({
+      accessKey: "k",
+      values: valid,
+      locale: "fi",
+      selection,
+      estimate: estimateOf(selection),
+      service: "moving",
+    });
+    expect(p["Lisäpalvelut"]).toBe("oven, windows × 4");
+    expect(p["Koko"]).toBe("60 m²");
+  });
+
+  it("writes sizes in Finnish words", () => {
+    expect(sizeTextFi("regular", 1)).toBe("Yksiö");
+    expect(sizeTextFi("regular", 9)).toBe("9 huonetta");
+    expect(sizeTextFi("windows", 12)).toBe("12 ikkunaa");
   });
 });
 

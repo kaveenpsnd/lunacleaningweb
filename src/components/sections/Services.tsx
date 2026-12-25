@@ -20,13 +20,13 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
       lead={t.services.lead}
       tone="tinted"
     >
-      <ul className="grid gap-6 md:grid-cols-3">
+      <ul data-stagger className="grid gap-6 md:grid-cols-3">
         {fromPrices(pricing).map(({ service, hourlyRateCents }) => {
           const item = t.services.items[service];
           return (
             <li
               key={service}
-              className="rounded-card border-line bg-card flex flex-col overflow-hidden border"
+              className="rounded-card border-line bg-card ease-calm group flex flex-col overflow-hidden border transition-[box-shadow,translate] duration-300 hover:shadow-[0_12px_28px_rgba(23,33,26,0.12)] motion-safe:hover:-translate-y-0.5"
             >
               <Photo
                 name={`service-${service}`}
@@ -45,14 +45,22 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                   </span>
                   <span className="text-muted text-base">{t.services.perHourVat}</span>
                 </p>
-                <p className="text-muted text-base">
-                  {fill(t.services.typical, { hours: typicalHours(service, t) })}
-                </p>
+                {typicalHours(service) && (
+                  <p className="text-muted text-base">
+                    {fill(t.services.typical, { hours: typicalHours(service) })}
+                  </p>
+                )}
                 <a
                   href={`${routes.services[locale]}#${service}`}
-                  className="text-deep mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  className="text-deep mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {t.home.readMore}
+                  <span
+                    aria-hidden="true"
+                    className="ease-calm transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
                   <span className="sr-only">: {item.title}</span>
                 </a>
               </div>

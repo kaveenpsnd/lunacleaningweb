@@ -1,13 +1,19 @@
 # Launch checklist
 
-Everything the site still needs before it goes live. Lilac, dashed-outline `[…]` text and striped photo boxes on the
-site are the same items, so a quick look at `/fi/` shows what is left.
+Everything the site still needs before it goes live. Missing details are hidden on the site, not shown as
+placeholders: each one has a flag in `business.confirmed` (`src/config/business.ts`). When the client supplies a
+detail, write its text in the dictionaries (`placeholders`) and flip its flag.
+
+**Shown nowhere until supplied:** business ID, prepayment register badge, insurance badge and FAQ answer, no-lock-in
+badge, supplies, key and pet answers, minimum visit column, typical hours for moving and window cleaning, and three
+privacy notice details (email provider, transfer safeguards, retention period). Finnish businesses must show the
+business ID on their website, and the privacy notice is incomplete without the last three, so these block launch.
 
 ## 1. From the client
 
 Received 2026-12-25 and now on the site: phone and WhatsApp (+358 45 7735 4985), email, city (Pori),
 team bio, satisfaction guarantee, cancellation terms, response time, travel fee beyond 20 km,
-regular-cleaning hours per home type, and the light green, light yellow and white colours.
+regular-cleaning hours per home type, and the light green, light yellow and white colours, and the logo.
 
 ### Critical (the site shouldn't launch without these)
 
@@ -15,7 +21,6 @@ regular-cleaning hours per home type, and the light green, light yellow and whit
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Y-tunnus (business ID)                                                                          | `src/config/business.ts` → `businessId`                                                                        |
 | Prepayment register (ennakkoperintärekisteri) status: customers need it to claim the tax credit | `business.ts` → set `prepaymentRegisterConfirmed: true` (trust strip and FAQ stop showing it as a placeholder) |
-| Postal codes served around Pori                                                                 | `src/config/service-area.ts` → `postalPrefixes` (e.g. `["28", "29"]`)                                          |
 | Moving-cleaning hours, minutes per window, add-on minutes                                       | `src/config/pricing.ts` → moving bands, `minutesPerWindow`, add-ons. **Bump `version`.**                       |
 | Do the home-type hours (1–3 h studio … 4–6 h) apply to regular cleaning only, and one cleaner?  | `pricing.ts` → regular `options`; tell us if moving should use home types too                                  |
 | Minimum visit length (the calculator uses 2 h for now)                                          | `pricing.ts` → `minHours`; remove the `minimum` placeholder in the pricing table                               |

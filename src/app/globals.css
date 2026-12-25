@@ -2,22 +2,24 @@
 
 /* Design tokens from docs/design-spec.md ("Quiet Moonlit Trust" + readability rules). */
 @theme {
+  /* "Fresh meadow" (decided 2026-12-25): the client's green #367b00 and yellow #f8c200. */
   --color-canvas: #ffffff;
   --color-card: #ffffff;
-  --color-ink: #17241d;
-  --color-deep: #244236;
-  --color-trust: #3f6b4f;
-  --color-moon: #f2dc86;
-  --color-mist: #c9dec0;
-  --color-sage: #eaf2e6;
-  --color-butter: #fbf3d3;
-  --color-muted: #4b5a51;
+  --color-ink: #17211a;
+  --color-deep: #2b6300; /* buttons, headings, form band: 7.3:1 with white */
+  --color-trust: #367b00; /* client green: links, icons, eyebrows */
+  --color-moon: #f8c200; /* client yellow: always with ink text, never white */
+  --color-night: #1e3d0b; /* footer and phone bar */
+  --color-mist: #c9e3b0;
+  --color-sage: #eff6e8;
+  --color-butter: #fff6d6;
+  --color-muted: #4b5a47;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #c9dec0;
-  --color-line: #d9e5d3;
-  --color-control: #6e8577;
-  --color-control-on-dark: #8fb39a;
-  --color-included: #3f6b4f;
+  --color-on-dark-muted: #c9e3b0;
+  --color-line: #dbe7d1;
+  --color-control: #6b8a5e;
+  --color-control-on-dark: #9ccc7a;
+  --color-included: #367b00;
   --color-placeholder: #f3e1f0;
   --color-placeholder-edge: #8a4f80;
 
@@ -86,4 +88,45 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Motion (see src/components/motion). All of it is skipped for reduced motion: the helpers
+   don't run, and the rule above shortens any transition to nothing. */
+@layer components {
+  .reveal {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 0.5s var(--ease-calm),
+      translate 0.5s var(--ease-calm);
+  }
+  .reveal.revealed {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Arriving at the quote form from a button: a short yellow glow says "here it is". */
+  @media (prefers-reduced-motion: no-preference) {
+    .quote-band:target form {
+      animation: quote-glow 1.4s var(--ease-calm) 0.4s;
+      border-radius: var(--radius-card, 12px);
+    }
+    details[open] > .faq-answer {
+      animation: ease-open 0.3s var(--ease-calm);
+    }
+  }
+  @keyframes quote-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgb(248 194 0 / 0.85);
+    }
+    100% {
+      box-shadow: 0 0 0 18px rgb(248 194 0 / 0);
+    }
+  }
+  @keyframes ease-open {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
 }
