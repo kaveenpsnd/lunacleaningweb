@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import { Photo } from "@/components/ui/Photo";
 import { fill } from "@/components/ui/fill";
 import { MoonIcon } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
@@ -46,7 +46,17 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.hero.afterCreditNote}
           </p>
         </div>
-        <ImageSlot description={t.hero.image} t={t} ratio="4 / 5" className="hidden md:grid" />
+        <div className="rounded-card hidden overflow-hidden md:block">
+          <Photo
+            name="hero-kitchen"
+            widths={[480, 960]}
+            ratio={[4, 5]}
+            alt={t.hero.image}
+            sizes="(min-width: 1120px) 520px, 45vw"
+            media="(min-width: 768px)"
+            priority
+          />
+        </div>
       </div>
     </section>
   );

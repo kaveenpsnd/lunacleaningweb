@@ -63,7 +63,8 @@ export function Footer({ t }: { t: Dictionary }) {
         </section>
 
         <p className="text-on-dark-muted text-sm sm:col-span-2">
-          © {new Date().getFullYear()} {business.legalName.value}. {t.footer.rights}
+          © {new Date().getFullYear()} {business.legalName.value}. {t.footer.rights}{" "}
+          {t.footer.illustrative}
         </p>
       </div>
     </footer>

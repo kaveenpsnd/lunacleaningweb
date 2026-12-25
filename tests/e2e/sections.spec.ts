@@ -70,10 +70,21 @@ test.describe("home page sections", () => {
     await expect(rows.first()).toContainText("33,50");
   });
 
-  test("image slots say which photo they need", async ({ page }) => {
+  test("photos load with alt text, and the team photo is marked as illustrative", async ({
+    page,
+  }) => {
     await page.goto("/en/");
-    const slots = page.locator('[role="img"][aria-label^="Photo"]');
-    expect(await slots.count()).toBeGreaterThanOrEqual(4);
+    const photos = page.locator("#services img, #about img");
+    await expect(photos).toHaveCount(4);
+    for (const img of await photos.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute("alt", /\w{4,}/);
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(1);
+    }
+    await expect(page.locator("#about figcaption")).toHaveText("Illustrative image");
+    await expect(page.locator("footer")).toContainText("Photos on this site are illustrative.");
   });
 
   test("FAQ answers open", async ({ page }) => {

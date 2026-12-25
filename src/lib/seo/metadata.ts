@@ -29,6 +29,7 @@ export function pageMetadata(
       siteName: text.siteName,
       locale: OG_LOCALE[locale],
       alternateLocale: OG_LOCALE[locale === "fi" ? "en" : "fi"],
+      images: [{ url: "/images/og-share.jpg", width: 1200, height: 630, alt: text.title }],
     },
   };
 }
