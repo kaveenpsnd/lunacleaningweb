@@ -41,7 +41,7 @@ export const en: Dictionary = {
       "*Indicative. The credit is 40% of the labour cost once your yearly €150 own share is used up. A single small job may not qualify on its own.",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
-    image: "Cleaner in a kitchen, soft daylight",
+    image: "A cleaner wiping the counter in a bright kitchen",
   },
   image: {
     label: "Photo",
@@ -74,19 +74,19 @@ export const en: Dictionary = {
       regular: {
         title: "Regular home cleaning",
         body: "Make your everyday life easier with our regular cleaning. We clean according to your preferences and help keep your home fresh, tidy and comfortable.",
-        image: "Tidy living room, wooden floor",
+        image: "A cleaner vacuuming the wooden floor of a living room",
         typical: "2–4 h",
       },
       moving: {
         title: "Move-in and move-out cleaning",
         body: "Moving can be stressful. Let us take care of the cleaning! We prepare your new home before you move in, or clean your previous home after you move out.",
-        image: "Empty flat, bright kitchen",
+        image: "A cleaner wiping empty cupboards next to moving boxes",
         typical: "4–9 h",
       },
       windows: {
         title: "Window cleaning",
         body: "Enjoy brighter rooms and clear views. We clean your windows carefully so they shine.",
-        image: "Clear window, view outside",
+        image: "A cleaner washing a window with a squeegee",
         typical: "2–3 h",
       },
     },
@@ -169,7 +169,8 @@ export const en: Dictionary = {
     eyebrow: "About us",
     title: "Who cleans your home?",
     body: "We are a small, dedicated cleaning team committed to providing reliable and personal cleaning services. We believe every home deserves care and attention. Our goal is to make your everyday life easier by providing cleaning services you can trust.",
-    image: "Cleaner, natural portrait",
+    image: "Five cleaners in Luna uniforms in a bright living room",
+    imageCaption: "Illustrative image",
     why: [
       {
         title: "Experienced cleaners",
@@ -380,6 +381,7 @@ export const en: Dictionary = {
     businessId: "Business ID (Y-tunnus)",
     checkBusinessId: "Check the business ID in the YTJ register",
     serviceArea: "Service area",
+    illustrative: "Photos on this site are illustrative.",
     privacy: "Privacy notice",
     privacyHref: "/en/privacy/",
     accessibility: "Accessibility feedback",

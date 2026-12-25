@@ -117,7 +117,7 @@ Phases:
 - **Received 2026-12-25:** phone/WhatsApp, email, city (Pori), team bio, guarantee (contact within 24 h, we find a fix together; never promise a free re-clean), cancellation (24 h notice), response time (24 h on business days), travel fee beyond 20 km (agreed first), regular-cleaning hours per home type (calculator uses home types for regular cleaning).
 - **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), postal codes, moving hours, window and add-on minutes, minimum visit length, domain.
 - **Important, still missing:** insurer, no-lock-in terms, whether supplies and vacuum are included, key and pet policies, staff photos. Full list: `docs/launch-checklist.md`.
-- **Photos:** placeholders for now; the client will take their own. Never use AI-generated "staff" photos. Room shots from Unsplash or Pexels are fine as interim images.
+- **Photos (decided 2026-12-25):** Chamika generates illustrative photos with Nano Banana Pro (prompts: https://claude.ai/artifact/PBow1d74gvcEhXn8W5E8Zt), overriding the earlier "no AI staff photos" rule. They live in `public/images/` as WebP sizes and render through `src/components/ui/Photo.tsx`. The About team portrait is AI-made by Chamika's choice and carries an "Illustrative image" caption; the footer says all photos are illustrative. Swap in real photos of the client's team when they exist.
 
 ## Research
 

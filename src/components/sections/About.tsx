@@ -1,4 +1,4 @@
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -8,7 +8,18 @@ export function About({ t }: { t: Dictionary }) {
     <Section id="about" eyebrow={t.about.eyebrow} title={t.about.title}>
       <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <ImageSlot description={t.about.image} t={t} ratio="4 / 5" />
+          <figure>
+            <div className="rounded-card overflow-hidden">
+              <Photo
+                name="about-team"
+                widths={[480, 880]}
+                ratio={[4, 5]}
+                alt={t.about.image}
+                sizes="(min-width: 768px) 420px, calc(100vw - 40px)"
+              />
+            </div>
+            <figcaption className="text-muted mt-2 text-sm">{t.about.imageCaption}</figcaption>
+          </figure>
         </div>
         <div>
           <p className="max-w-[60ch]">{t.about.body}</p>

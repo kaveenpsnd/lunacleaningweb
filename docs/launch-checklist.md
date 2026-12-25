@@ -44,9 +44,10 @@ The client must read the whole notice; it is a template, not legal advice. Fill 
 
 ### Photos
 
-Take your own; never AI-generated people. Each striped box on the site names the photo it needs:
-hero (cleaner in a kitchen), three service cards, and the cleaner portrait in About. Room shots from
-Unsplash or Pexels are fine until then. Replace `ImageSlot` with an `<img>` with real `alt` text.
+The hero, the three service cards and the About team photo are illustrative images generated with
+Nano Banana Pro (2026-12-25), marked as illustrative on the site. Replace them with real photos of
+the client's team and work when possible: save WebP files in `public/images/` under the same names
+and sizes, and remove the "Illustrative image" caption once the About photo shows the real team.
 
 ## 2. For you (site owner)
 

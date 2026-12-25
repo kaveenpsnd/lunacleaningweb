@@ -1,4 +1,4 @@
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import { Photo } from "@/components/ui/Photo";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
@@ -33,7 +33,13 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
               key={service}
               className="rounded-card border-line bg-card flex flex-col overflow-hidden border"
             >
-              <ImageSlot description={item.image} t={t} ratio="16 / 10" className="rounded-none" />
+              <Photo
+                name={`service-${service}`}
+                widths={[640, 1280]}
+                ratio={[16, 10]}
+                alt={item.image}
+                sizes="(min-width: 768px) 352px, calc(100vw - 40px)"
+              />
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-deep text-2xl font-semibold">{item.title}</h3>
                 <p className="text-muted mt-2 flex-1 text-base">{item.body}</p>

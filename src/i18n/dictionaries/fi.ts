@@ -41,7 +41,7 @@ export const fi = {
       "*Suuntaa-antava. Vähennys on 40 % työn hinnasta, kun vuoden 150 €:n omavastuu on täyttynyt. Yksittäinen pieni siivous ei välttämättä yksin oikeuta vähennykseen.",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
-    image: "Siivooja keittiössä, pehmeä päivänvalo",
+    image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",
   },
   image: {
     label: "Kuva",
@@ -77,19 +77,19 @@ export const fi = {
       regular: {
         title: "Säännöllinen kotisiivous",
         body: "Helpota arkeasi säännöllisillä siivouspalveluillamme. Siivoamme toiveidesi mukaisesti ja autamme pitämään kotisi raikkaana, siistinä ja viihtyisänä.",
-        image: "Siisti olohuone, puulattia",
+        image: "Siivooja imuroi olohuoneen puulattiaa",
         typical: "2–4 h",
       },
       moving: {
         title: "Muuttosiivous",
         body: "Muutto voi olla stressaavaa. Anna meidän huolehtia siivouksesta! Valmistelemme uuden kotisi ennen muuttoasi tai siivoamme entisen kotisi muuton jälkeen.",
-        image: "Tyhjä asunto, kirkas keittiö",
+        image: "Siivooja pyyhkii tyhjän asunnon kaappeja muuttolaatikoiden vieressä",
         typical: "4–9 h",
       },
       windows: {
         title: "Ikkunanpesu",
         body: "Nauti valoisammista huoneista ja kirkkaista näkymistä. Huolehdimme ikkunoiden huolellisesta pesusta, jotta ne saadaan loistamaan.",
-        image: "Kirkas ikkuna, näkymä ulos",
+        image: "Siivooja pesee ikkunaa lastalla",
         typical: "2–3 h",
       },
     },
@@ -172,7 +172,8 @@ export const fi = {
     eyebrow: "Meistä",
     title: "Kuka siivoaa kotisi?",
     body: "Olemme pieni ja omistautunut siivoustiimi, joka tarjoaa luotettavaa ja henkilökohtaista palvelua. Uskomme, että jokainen koti ansaitsee huolenpitoa ja huomiota. Tavoitteemme on helpottaa arkeasi tarjoamalla siivouspalveluita, joihin voit luottaa.",
-    image: "Siivooja, luonnollinen muotokuva",
+    image: "Viisi siivoojaa Luna-työasuissa valoisassa olohuoneessa",
+    imageCaption: "Havainnollistava kuva",
     why: [
       {
         title: "Kokeneet siivoojat",
@@ -382,6 +383,7 @@ export const fi = {
     businessId: "Y-tunnus",
     checkBusinessId: "Tarkista Y-tunnus YTJ:stä",
     serviceArea: "Palvelualue",
+    illustrative: "Sivuston kuvat ovat havainnollistavia.",
     privacy: "Tietosuojaseloste",
     privacyHref: "/fi/tietosuojaseloste/",
     accessibility: "Saavutettavuuspalaute",
