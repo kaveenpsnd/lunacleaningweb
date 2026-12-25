@@ -1,9 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ImageSlot } from "@/components/ui/ImageSlot";
-import { FieldText } from "@/components/ui/Placeholder";
 import { fill } from "@/components/ui/fill";
 import { MoonIcon } from "@/components/ui/icons";
-import { business } from "@/config/business";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -21,7 +19,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             id="hero-title"
             className="font-display max-w-[18ch] pr-12 text-4xl leading-[1.1] font-semibold md:pr-0 md:text-[3.25rem]"
           >
-            {t.hero.title} <FieldText field={business.city} />
+            {t.hero.title} {t.hero.inCity}
           </h1>
           <p className="text-on-dark-muted mt-5 max-w-[36ch] md:text-xl">{t.hero.lead}</p>
           <p className="tabular mt-7">

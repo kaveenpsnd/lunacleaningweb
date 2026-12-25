@@ -13,7 +13,7 @@ import type {
 
 export type CalculatorState = {
   service: ServiceId;
-  /** m² for area services, window count for window cleaning. */
+  /** m² for area services, room count for home-type services, window count for window cleaning. */
   size: Record<ServiceId, number>;
   /** The visitor's own hours; undefined means "use the suggestion". Reset when the size changes. */
   hours: number | undefined;
@@ -33,7 +33,7 @@ export type CalculatorAction =
   | { type: "toggleAddon"; addon: AddonId }
   | { type: "addonCount"; addon: AddonId; count: number };
 
-export const DEFAULT_SIZE: Record<ServiceId, number> = { regular: 60, moving: 60, windows: 10 };
+export const DEFAULT_SIZE: Record<ServiceId, number> = { regular: 2, moving: 60, windows: 10 };
 
 export function initialState(): CalculatorState {
   return {
@@ -48,9 +48,17 @@ export function initialState(): CalculatorState {
 /** Size limits and the −/+ step for a service. */
 export function sizeLimits(service: ServiceId, config: PricingConfig) {
   const { sizing } = config.services[service];
-  return sizing.kind === "area"
-    ? { min: sizing.minM2, max: sizing.maxM2, step: 5, unit: "m2" as const }
-    : { min: sizing.minWindows, max: sizing.maxWindows, step: 1, unit: "windows" as const };
+  if (sizing.kind === "area")
+    return { min: sizing.minM2, max: sizing.maxM2, step: 5, unit: "m2" as const };
+  if (sizing.kind === "rooms")
+    return { min: 1, max: sizing.options.length, step: 1, unit: "rooms" as const };
+  return { min: sizing.minWindows, max: sizing.maxWindows, step: 1, unit: "windows" as const };
+}
+
+/** The home types to choose from, for services sized by room count; null for other services. */
+export function roomOptions(service: ServiceId, config: PricingConfig) {
+  const { sizing } = config.services[service];
+  return sizing.kind === "rooms" ? sizing.options : null;
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));

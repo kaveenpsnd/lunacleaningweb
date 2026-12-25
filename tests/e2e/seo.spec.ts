@@ -38,6 +38,9 @@ test("the home page has CleaningService data without placeholder details", async
   expect(data["@type"]).toBe("CleaningService");
   expect(data.priceRange).toBe("33.50–43.50 EUR/h");
   expect(JSON.stringify(data)).not.toMatch(/0000000|example\.fi|Kaupunki/);
+  expect(data.telephone).toBe("+3584577354985");
+  expect(data.email).toBe("infolunasiivous@gmail.com");
+  expect(data.areaServed).toMatchObject({ name: "Pori" });
 });
 
 test("sitemap and robots are served", async ({ request }) => {

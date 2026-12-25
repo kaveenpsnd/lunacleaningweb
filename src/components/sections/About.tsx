@@ -1,5 +1,4 @@
 import { ImageSlot } from "@/components/ui/ImageSlot";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -10,9 +9,6 @@ export function About({ t }: { t: Dictionary }) {
       <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div>
           <ImageSlot description={t.about.image} t={t} ratio="4 / 5" />
-          <p className="mt-3 text-base">
-            <Placeholder>{t.about.bio}</Placeholder>
-          </p>
         </div>
         <div>
           <p className="max-w-[60ch]">{t.about.body}</p>
@@ -29,9 +25,8 @@ export function About({ t }: { t: Dictionary }) {
           </ul>
           <div className="rounded-card bg-card ring-line mt-8 p-5 ring-1">
             <h3 className="text-deep font-bold">{t.about.areaTitle}</h3>
-            <p className="mt-1 text-base">
-              <Placeholder>{t.about.area}</Placeholder>
-            </p>
+            <p className="mt-1 text-base">{t.about.area}</p>
+            <p className="text-muted mt-2 text-base">{t.about.travel}</p>
           </div>
         </div>
       </div>

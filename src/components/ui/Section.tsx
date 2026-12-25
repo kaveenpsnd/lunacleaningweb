@@ -5,13 +5,14 @@ type Props = {
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
-  tone?: "plain" | "tinted" | "card";
+  tone?: "plain" | "tinted" | "warm" | "card";
   children?: ReactNode;
 };
 
 const tones = {
   plain: "",
-  tinted: "bg-[color-mix(in_srgb,var(--color-mist)_22%,var(--color-canvas))]",
+  tinted: "bg-sage",
+  warm: "bg-butter",
   card: "bg-card",
 };
 

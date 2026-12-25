@@ -7,7 +7,8 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
 import { calculateEstimate } from "@/lib/pricing/calculate";
 
-const EXAMPLE = { service: "regular", size: 60, frequency: "biweekly" } as const;
+// A two-room home (kaksio), the most common size in the client's range.
+const EXAMPLE = { service: "regular", size: 2, frequency: "biweekly" } as const;
 
 export function TaxCredit({ locale, t }: { locale: Locale; t: Dictionary }) {
   const result = calculateEstimate(EXAMPLE, pricing);
@@ -32,7 +33,7 @@ export function TaxCredit({ locale, t }: { locale: Locale; t: Dictionary }) {
       eyebrow={t.tax.eyebrow.replace("{years}", pricing.taxCredit.years)}
       title={t.tax.title}
       lead={t.tax.lead}
-      tone="tinted"
+      tone="warm"
     >
       <div className="grid gap-8 md:grid-cols-2">
         <figure className="rounded-card bg-card ring-line p-5 ring-1 md:p-6">
@@ -42,7 +43,7 @@ export function TaxCredit({ locale, t }: { locale: Locale; t: Dictionary }) {
               {t.tax.exampleTitle.replace("{date}", pricing.taxCredit.years)}
             </span>
             <span className="text-muted mt-1 block text-base">
-              {fill(t.tax.exampleSetup, { size: EXAMPLE.size, hours, visits: c.visitsPerYear })}
+              {fill(t.tax.exampleSetup, { hours, visits: c.visitsPerYear })}
             </span>
           </figcaption>
           <dl className="tabular mt-4">

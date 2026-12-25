@@ -125,7 +125,7 @@ test("without JavaScript, prices and contact details still show", async ({ brows
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/fi/");
-  await expect(page.locator("#calculator")).toContainText("83,75");
+  await expect(page.locator("#calculator")).toContainText("100,50");
   await expect(page.locator("#pricing tbody tr")).toHaveCount(3);
   await expect(page.locator("footer a[href^='tel:']")).toBeVisible();
   await expect(page.locator("noscript").first()).toBeAttached();

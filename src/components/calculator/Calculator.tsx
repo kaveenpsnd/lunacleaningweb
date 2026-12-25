@@ -9,6 +9,7 @@ import {
   calculatorReducer,
   currentHours,
   estimateFor,
+  roomOptions,
   sizeLimits,
   stateFromQuery,
   toEstimateInput,
@@ -46,10 +47,10 @@ const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
 const stepButton =
-  "grid size-12 shrink-0 place-items-center rounded-control border-2 border-control text-2xl leading-none text-deep transition-colors duration-200 ease-calm hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40";
+  "grid size-12 shrink-0 place-items-center rounded-control border-2 border-control text-2xl leading-none text-deep transition-colors duration-200 ease-calm hover:bg-sage disabled:cursor-not-allowed disabled:opacity-40";
 
 const choice =
-  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-canvas has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
+  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
 
 function Stepper({
   label,
@@ -132,6 +133,8 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
   const sizeHintId = `${ids}-size-hint`;
   const hoursId = `${ids}-hours`;
   const sizeLabel = t.sizeLabel[limits.unit];
+  const rooms = roomOptions(state.service, pricing);
+  const roomOption = rooms?.find((o) => o.rooms === size);
   const visits = estimate?.taxCredit.visitsPerYear ?? 1;
 
   return (
@@ -156,55 +159,84 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
           </div>
         </fieldset>
 
-        <div>
-          <label htmlFor={sizeId} className="text-deep mb-3 block font-bold">
-            {sizeLabel}
-          </label>
-          <Stepper
-            label={sizeLabel}
-            t={t}
-            onLess={() => dispatch({ type: "stepSize", direction: -1 })}
-            onMore={() => dispatch({ type: "stepSize", direction: 1 })}
-            lessDisabled={sizeValid && size <= limits.min}
-            moreDisabled={sizeValid && size >= limits.max}
-          >
-            <div className="relative w-36">
-              <input
-                id={sizeId}
-                type="number"
-                inputMode="numeric"
-                min={limits.min}
-                max={limits.max}
-                step={1}
-                value={Number.isFinite(size) ? size : ""}
-                onChange={(event) =>
-                  dispatch({
-                    type: "size",
-                    size: event.target.value === "" ? Number.NaN : Number(event.target.value),
-                  })
-                }
-                onBlur={() => dispatch({ type: "commitSize" })}
-                aria-invalid={!sizeValid}
-                aria-describedby={sizeHintId}
-                className="rounded-control border-control bg-card text-ink tabular focus-visible:border-deep h-12 w-full [appearance:textfield] border-2 pr-16 pl-3 text-lg font-bold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-              />
-              <span
-                aria-hidden="true"
-                className="text-muted pointer-events-none absolute inset-y-0 right-3 flex items-center text-base"
-              >
-                {t.sizeUnit[limits.unit]}
-              </span>
+        {rooms ? (
+          <fieldset>
+            <legend className="text-deep mb-3 font-bold">{sizeLabel}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {rooms.map((option, index) => (
+                <label key={option.rooms} className={choice}>
+                  <input
+                    type="radio"
+                    name={`${ids}-rooms`}
+                    value={option.rooms}
+                    checked={size === option.rooms}
+                    onChange={() => dispatch({ type: "size", size: option.rooms })}
+                    className="sr-only"
+                  />
+                  {t.homeTypes[index]}
+                </label>
+              ))}
             </div>
-          </Stepper>
-          <p
-            id={sizeHintId}
-            className={`mt-2 text-sm ${sizeValid ? "text-muted" : "text-ink font-bold"}`}
-          >
-            {sizeValid
-              ? `${limits.min}–${limits.max} ${t.sizeUnit[limits.unit]}`
-              : fill(t.sizeError, { min: limits.min, max: limits.max })}
-          </p>
-        </div>
+            {roomOption && (
+              <p className="text-muted mt-2 text-sm">
+                {fill(t.typicalHours, {
+                  min: hoursText(roomOption.typicalMin),
+                  max: hoursText(roomOption.typicalMax),
+                })}
+              </p>
+            )}
+          </fieldset>
+        ) : (
+          <div>
+            <label htmlFor={sizeId} className="text-deep mb-3 block font-bold">
+              {sizeLabel}
+            </label>
+            <Stepper
+              label={sizeLabel}
+              t={t}
+              onLess={() => dispatch({ type: "stepSize", direction: -1 })}
+              onMore={() => dispatch({ type: "stepSize", direction: 1 })}
+              lessDisabled={sizeValid && size <= limits.min}
+              moreDisabled={sizeValid && size >= limits.max}
+            >
+              <div className="relative w-36">
+                <input
+                  id={sizeId}
+                  type="number"
+                  inputMode="numeric"
+                  min={limits.min}
+                  max={limits.max}
+                  step={1}
+                  value={Number.isFinite(size) ? size : ""}
+                  onChange={(event) =>
+                    dispatch({
+                      type: "size",
+                      size: event.target.value === "" ? Number.NaN : Number(event.target.value),
+                    })
+                  }
+                  onBlur={() => dispatch({ type: "commitSize" })}
+                  aria-invalid={!sizeValid}
+                  aria-describedby={sizeHintId}
+                  className="rounded-control border-control bg-card text-ink tabular focus-visible:border-deep h-12 w-full [appearance:textfield] border-2 pr-16 pl-3 text-lg font-bold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="text-muted pointer-events-none absolute inset-y-0 right-3 flex items-center text-base"
+                >
+                  {t.sizeUnit[limits.unit]}
+                </span>
+              </div>
+            </Stepper>
+            <p
+              id={sizeHintId}
+              className={`mt-2 text-sm ${sizeValid ? "text-muted" : "text-ink font-bold"}`}
+            >
+              {sizeValid
+                ? `${limits.min}–${limits.max} ${t.sizeUnit[limits.unit]}`
+                : fill(t.sizeError, { min: limits.min, max: limits.max })}
+            </p>
+          </div>
+        )}
 
         <div role="group" aria-labelledby={`${hoursId}-label`}>
           <p id={`${hoursId}-label`} className="text-deep mb-3 font-bold">
@@ -220,7 +252,7 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
           >
             <output
               id={hoursId}
-              className="rounded-control bg-canvas text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold"
+              className="rounded-control bg-sage text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold"
             >
               {hoursText(hours)} {t.hoursUnit}
             </output>
@@ -360,7 +392,7 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
       <section
         id={`${ids}-result`}
         aria-labelledby={`${ids}-result-title`}
-        className="rounded-card bg-canvas ring-line scroll-mt-24 p-5 ring-1 md:sticky md:top-24 md:p-6"
+        className="rounded-card bg-butter ring-line scroll-mt-24 p-5 ring-1 md:sticky md:top-24 md:p-6"
       >
         <h3 id={`${ids}-result-title`} className="font-display text-deep text-2xl font-semibold">
           {t.resultTitle}

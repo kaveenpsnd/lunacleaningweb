@@ -19,7 +19,7 @@ const errorsOf = (result: {
 
 const values: QuoteValues = {
   service: "regular",
-  size: 60,
+  size: 2,
   postalCode: "00100",
   name: "Testi Asiakas",
   email: "testi@example.com",
@@ -30,7 +30,7 @@ const values: QuoteValues = {
 
 describe("quote form validation", () => {
   it("accepts a valid job", () => {
-    expect(job.safeParse({ service: "regular", size: 60, postalCode: " 00100 " }).success).toBe(
+    expect(job.safeParse({ service: "regular", size: 2, postalCode: " 00100 " }).success).toBe(
       true,
     );
     expect(job.safeParse({ service: "windows", size: 12, postalCode: "33100" }).success).toBe(true);
@@ -118,11 +118,11 @@ describe("Web3Forms payload", () => {
     });
     expect(p).toMatchObject({
       access_key: "key",
-      subject: "Tarjouspyyntö: Kotisiivous, 60 m², 00100",
+      subject: "Tarjouspyyntö: Kotisiivous, Kaksio, 00100",
       name: "Testi Asiakas",
       email: "testi@example.com",
       Puhelin: "040 123 4567",
-      Koko: "60 m²",
+      Koko: "Kaksio",
       Palvelualueella: "kyllä",
       Lisätiedot: "Kissa kotona",
       Kieli: "englanti",

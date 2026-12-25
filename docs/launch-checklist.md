@@ -1,37 +1,37 @@
 # Launch checklist
 
-Everything the site still needs before it goes live. Yellow `[…]` text and striped photo boxes on the
+Everything the site still needs before it goes live. Lilac, dashed-outline `[…]` text and striped photo boxes on the
 site are the same items, so a quick look at `/fi/` shows what is left.
 
 ## 1. From the client
 
+Received 2026-12-25 and now on the site: phone and WhatsApp (+358 45 7735 4985), email, city (Pori),
+team bio, satisfaction guarantee, cancellation terms, response time, travel fee beyond 20 km,
+regular-cleaning hours per home type, and the light green, light yellow and white colours.
+
 ### Critical (the site shouldn't launch without these)
 
-| What                                                                                            | Where it goes                                                                          |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Y-tunnus (business ID)                                                                          | `src/config/business.ts` → `businessId`                                                |
-| Prepayment register (ennakkoperintärekisteri) status: customers need it to claim the tax credit | Trust strip text in `src/i18n/dictionaries/fi.ts` and `en.ts` → `trust.items.register` |
-| Phone number                                                                                    | `business.ts` → `phoneDisplay` **and** `phoneE164`                                     |
-| WhatsApp number                                                                                 | `business.ts` → `whatsappNumber` (digits only)                                         |
-| Email address                                                                                   | `business.ts` → `email`                                                                |
-| City / service area                                                                             | `business.ts` → `city`; municipalities in the dictionaries → `about.area`              |
-| Postal codes served                                                                             | `src/config/service-area.ts` → `postalPrefixes` (e.g. `["33", "34"]`)                  |
-| Hours per home size (regular and moving cleaning), minutes per window, add-on minutes           | `src/config/pricing.ts` → bands, `minutesPerWindow`, add-ons. **Bump `version`.**      |
-| Minimum visit length                                                                            | `pricing.ts` → `minHours`; remove the `minimum` placeholder in the pricing table       |
-| Domain name                                                                                     | `src/config/site.ts`, or set `NEXT_PUBLIC_SITE_URL` in the build                       |
+| What                                                                                            | Where it goes                                                                                                  |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Y-tunnus (business ID)                                                                          | `src/config/business.ts` → `businessId`                                                                        |
+| Prepayment register (ennakkoperintärekisteri) status: customers need it to claim the tax credit | `business.ts` → set `prepaymentRegisterConfirmed: true` (trust strip and FAQ stop showing it as a placeholder) |
+| Postal codes served around Pori                                                                 | `src/config/service-area.ts` → `postalPrefixes` (e.g. `["28", "29"]`)                                          |
+| Moving-cleaning hours, minutes per window, add-on minutes                                       | `src/config/pricing.ts` → moving bands, `minutesPerWindow`, add-ons. **Bump `version`.**                       |
+| Do the home-type hours (1–3 h studio … 4–6 h) apply to regular cleaning only, and one cleaner?  | `pricing.ts` → regular `options`; tell us if moving should use home types too                                  |
+| Minimum visit length (the calculator uses 2 h for now)                                          | `pricing.ts` → `minHours`; remove the `minimum` placeholder in the pricing table                               |
+| Domain name                                                                                     | `src/config/site.ts`, or set `NEXT_PUBLIC_SITE_URL` in the build                                               |
 
 ### Important
 
-| What                                                   | Where it goes                                                    |
-| ------------------------------------------------------ | ---------------------------------------------------------------- |
-| Insurer and insurance details                          | Dictionaries → `placeholders.insurer`, `placeholders.insurance`  |
-| Guarantee, cancellation and "no lock-in" terms         | Dictionaries → `placeholders.terms`, `placeholders.cancellation` |
-| Supplies, vacuum and travel: included or not?          | Dictionaries → `placeholders.supplies`                           |
-| Response-time promise                                  | Dictionaries → `placeholders.response`                           |
-| Key and pet policies                                   | Dictionaries → `placeholders.keys`, `placeholders.pets`          |
-| Typical hours on the service cards                     | Dictionaries → `services.items.*.typical`                        |
-| Cleaner introduction (name, experience, languages)     | Dictionaries → `about.bio`                                       |
-| Does cleaning include the floor drain? (icon is ready) | `src/content/included.ts`, add an item with `icon: "drain"`      |
+| What                                                   | Where it goes                                                   |
+| ------------------------------------------------------ | --------------------------------------------------------------- |
+| Insurer and insurance details                          | Dictionaries → `placeholders.insurer`, `placeholders.insurance` |
+| "No lock-in" terms (pause or stop any time?)           | Dictionaries → `placeholders.terms`                             |
+| Cleaning products and vacuum: included or not?         | Dictionaries → `placeholders.supplies`                          |
+| Travel fee amount beyond 20 km (optional)              | Dictionaries → `about.travel`                                   |
+| Key and pet policies                                   | Dictionaries → `placeholders.keys`, `placeholders.pets`         |
+| Typical hours for moving and window cleaning           | Dictionaries → `services.items.moving/windows.typical`          |
+| Does cleaning include the floor drain? (icon is ready) | `src/content/included.ts`, add an item with `icon: "drain"`     |
 
 ### Privacy notice (`/fi/tietosuojaseloste/`, `/en/privacy/`)
 

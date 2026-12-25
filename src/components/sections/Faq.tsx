@@ -1,6 +1,7 @@
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
+import { business } from "@/config/business";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 export function Faq({ t }: { t: Dictionary }) {
@@ -9,7 +10,12 @@ export function Faq({ t }: { t: Dictionary }) {
     supplies: <Placeholder>{p.supplies}</Placeholder>,
     keys: <Placeholder>{p.keys}</Placeholder>,
     pets: <Placeholder>{p.pets}</Placeholder>,
-    cancellation: <Placeholder>{p.cancellation}</Placeholder>,
+    cancellation: t.terms.cancellation,
+    register: business.prepaymentRegisterConfirmed ? (
+      t.terms.register
+    ) : (
+      <Placeholder>{t.terms.register}</Placeholder>
+    ),
     insurance: <Placeholder>{p.insurance}</Placeholder>,
   };
   return (

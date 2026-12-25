@@ -24,7 +24,7 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
           windows: t.services.items.windows.title,
         }}
         privacyHref={t.footer.privacyHref}
-        response={t.placeholders.response}
+        response={t.terms.response}
       />
     </Section>
   );

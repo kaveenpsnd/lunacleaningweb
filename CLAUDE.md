@@ -45,7 +45,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
   - Only `/` redirects; deep links are never redirected.
   - The deploy job must ship `functions/` too, which needs a workflow change when this is built.
 - **Mobile-first** Tailwind styling. Lighthouse checks mobile first.
-- **Design direction (decided 2026-12-19):** B "Quiet Moonlit Trust" with C's readability rules. The full spec is `docs/design-spec.md`; primary buttons on light sections use slate `#283D42` so every call to action meets 7:1.
+- **Design direction (decided 2026-12-19):** B "Quiet Moonlit Trust" with C's readability rules. The full spec is `docs/design-spec.md`; primary buttons on light sections use the deep anchor colour so every call to action meets 7:1. **Colours updated 2026-12-25** to the client's light green, light yellow and white (forest `#244236` anchor, honey `#F2DC86` button on dark); placeholders are now lilac with a dashed outline so they aren't confused with the brand yellow.
 - **Translations (decided 2026-12-19):** plain typed FI/EN dictionaries, no next-intl. A missing key must fail the type check.
 - **Hero buttons (decided 2026-12-19):** "Laske hinta" primary, "Pyydä ilmainen tarjous" secondary. The sticky mobile bar keeps "Tarjouspyyntö" as its filled action.
 - **Research checklist:** `docs/research-checklist.md` maps every research recommendation to a phase. Each PR ticks off its items.
@@ -114,8 +114,9 @@ Phases:
 - **Site address:** `src/config/site.ts` uses a placeholder domain until the client's is known (or set `NEXT_PUBLIC_SITE_URL` at build). Canonicals, hreflang, sitemap and JSON-LD use it.
 - **Privacy notice placeholders** (`src/content/privacy.ts`, dictionaries): email provider, transfer safeguards, retention period. The client must review the notice before launch.
 - **Pricing placeholders** in `src/config/pricing.ts`: hours per m² band (regular and moving), minutes per window, add-on minutes. Bump `version` whenever they change.
-- **Critical:** Y-tunnus and prepayment register status (ennakkoperintärekisteri; needed for customers to claim the credit), phone, email, WhatsApp, city or service area, hours per apartment size, minimum visit length.
-- **Important:** insurer, guarantee and cancellation terms, whether supplies, vacuum and travel are included, response-time promise, staff photos and bio.
+- **Received 2026-12-25:** phone/WhatsApp, email, city (Pori), team bio, guarantee (contact within 24 h, we find a fix together; never promise a free re-clean), cancellation (24 h notice), response time (24 h on business days), travel fee beyond 20 km (agreed first), regular-cleaning hours per home type (calculator uses home types for regular cleaning).
+- **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), postal codes, moving hours, window and add-on minutes, minimum visit length, domain.
+- **Important, still missing:** insurer, no-lock-in terms, whether supplies and vacuum are included, key and pet policies, staff photos. Full list: `docs/launch-checklist.md`.
 - **Photos:** placeholders for now; the client will take their own. Never use AI-generated "staff" photos. Room shots from Unsplash or Pexels are fine as interim images.
 
 ## Research

@@ -1,10 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { pricing } from "@/config/pricing";
+import { pricing as livePricing } from "@/config/pricing";
 import { calculateEstimate, suggestHours } from "@/lib/pricing/calculate";
 import { fromPrices } from "@/lib/pricing/from-prices";
 import { queryToSelection, selectionToQuery } from "@/lib/pricing/query";
 import type { EstimateInput, PricingConfig } from "@/lib/pricing/types";
 import { assertValidPricingConfig, validatePricingConfig } from "@/lib/pricing/validate";
+
+// The engine maths is tested on a fixed copy of the price list where regular cleaning is sized
+// by m², so these numbers don't move when the client's real figures change. The live list
+// (regular cleaning by home type) has its own tests at the end.
+const pricing: PricingConfig = structuredClone(livePricing);
+pricing.services.regular.sizing = {
+  kind: "area",
+  minM2: 15,
+  maxM2: 200,
+  bands: [
+    { maxM2: 40, hours: 2 },
+    { maxM2: 60, hours: 2.5 },
+    { maxM2: 80, hours: 3 },
+    { maxM2: 100, hours: 3.5 },
+    { maxM2: 130, hours: 4 },
+    { maxM2: 160, hours: 5 },
+    { maxM2: 200, hours: 6 },
+  ],
+};
 
 const clone = (): PricingConfig => structuredClone(pricing);
 
@@ -347,5 +366,45 @@ describe("selection in the URL", () => {
         pricing,
       ),
     ).toEqual({ service: "regular", size: 999, addons: { oven: 1 } });
+  });
+});
+
+describe("the live price list", () => {
+  it("is valid", () => {
+    expect(validatePricingConfig(livePricing)).toEqual([]);
+  });
+
+  it("suggests the middle of the client's range per home type, never below 2 h", () => {
+    const regular = livePricing.services.regular;
+    expect([1, 2, 3, 4].map((rooms) => suggestHours(regular, rooms, livePricing))).toEqual([
+      2, 3, 4, 5,
+    ]);
+  });
+
+  it("accepts only the listed home types", () => {
+    const ok = calculateEstimate({ service: "regular", size: 3 }, livePricing);
+    expect(ok.ok && ok.estimate.totalCents).toBe(13400); // 4 h × 33,50 €
+    for (const size of [0, 5, 2.5]) {
+      const r = calculateEstimate({ service: "regular", size }, livePricing);
+      expect(r.ok ? [] : r.errors.map((e) => e.code)).toEqual(["invalid_size"]);
+    }
+  });
+
+  it("finds broken home types", () => {
+    const config = structuredClone(livePricing);
+    config.services.regular.sizing = {
+      kind: "rooms",
+      options: [
+        { rooms: 1, typicalMin: 1, typicalMax: 3, hours: 3 },
+        { rooms: 3, typicalMin: 4, typicalMax: 2, hours: 2.3 },
+      ],
+    };
+    const problems = validatePricingConfig(config).join("\n");
+    expect(problems).toMatch(/1, 2, 3, … in order/);
+    expect(problems).toMatch(/not a valid hour value/);
+    expect(problems).toMatch(/typical range is invalid/);
+    expect(problems).toMatch(/hours go down/);
+    config.services.regular.sizing = { kind: "rooms", options: [] };
+    expect(validatePricingConfig(config).join("\n")).toMatch(/at least one room option/);
   });
 });

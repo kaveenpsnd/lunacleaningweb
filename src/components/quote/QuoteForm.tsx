@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useForm, useWatch, type FieldErrors, type FieldPath } from "react-hook-form";
-import { FieldText, Placeholder } from "@/components/ui/Placeholder";
+import { FieldText } from "@/components/ui/Placeholder";
 import { fill } from "@/components/ui/fill";
 import { business, whatsappLink } from "@/config/business";
 import { pricing } from "@/config/pricing";
@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
 import { calculateEstimate } from "@/lib/pricing/calculate";
-import { sizeLimits } from "@/lib/pricing/calculator-state";
+import { DEFAULT_SIZE, sizeLimits } from "@/lib/pricing/calculator-state";
 import { queryToSelection } from "@/lib/pricing/query";
 import type { EstimateInput, ServiceId } from "@/lib/pricing/types";
 import { buildPayload, inServiceArea, sendQuote, type SendResult } from "@/lib/quote/payload";
@@ -63,11 +63,11 @@ export function QuoteForm(props: Props) {
 const input =
   "block min-h-12 w-full rounded-control border-2 border-control bg-card px-3 py-2 text-base text-ink focus-visible:border-deep aria-[invalid=true]:border-[#a1260d]";
 const choice =
-  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-canvas has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
+  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
 const primary =
   "inline-flex min-h-12 items-center justify-center rounded-card bg-deep px-6 py-2 text-center text-base leading-snug font-semibold text-on-dark transition-colors duration-200 ease-calm hover:bg-ink disabled:opacity-60";
 const secondary =
-  "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-canvas";
+  "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage";
 
 type Status = "idle" | "sending" | "sent" | "failed" | "rate" | "notConfigured";
 
@@ -96,12 +96,13 @@ function Form({
     control,
     getValues,
     getFieldState,
+    setValue,
     formState: { errors },
   } = useForm<QuoteValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       service: selection?.service ?? "regular",
-      size: selection?.size ?? 60,
+      size: selection?.size ?? DEFAULT_SIZE[selection?.service ?? "regular"],
       postalCode: "",
       name: "",
       email: "",
@@ -121,6 +122,18 @@ function Form({
     name: ["service", "size", "postalCode"],
   });
   const limits = sizeLimits(service, pricing);
+  const initialSize = (s: ServiceId) =>
+    selection?.service === s ? selection.size : DEFAULT_SIZE[s];
+
+  // Each service measures size differently (home type, m², windows), so a new service starts
+  // from its own default, or from the calculator's choice when it was for that service.
+  const previousService = useRef(service);
+  useEffect(() => {
+    if (previousService.current === service) return;
+    previousService.current = service;
+    setValue("size", initialSize(service));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [service]);
 
   // The calculator's estimate stays with the request only while service and size still match it.
   const matching =
@@ -128,10 +141,15 @@ function Form({
   const estimateResult = matching ? calculateEstimate(matching, pricing) : null;
   const estimate = estimateResult?.ok ? estimateResult.estimate : null;
 
-  const responseNode = <Placeholder>{response}</Placeholder>;
-  const unit = (s: ServiceId) => t.sizeUnit[s === "windows" ? "windows" : "m2"];
+  const responseNode = response;
+  const sizeText = (v: QuoteValues) => {
+    const u = sizeLimits(v.service, pricing).unit;
+    return u === "rooms"
+      ? (t.homeTypes[v.size - 1] ?? String(v.size))
+      : `${v.size} ${t.sizeUnit[u]}`;
+  };
   const summaryText = (v: QuoteValues) =>
-    `${serviceNames[v.service]}, ${v.size} ${unit(v.service)}, ${v.postalCode.trim()}`;
+    `${serviceNames[v.service]}, ${sizeText(v)}, ${v.postalCode.trim()}`;
 
   const message = (name: FieldPath<QuoteValues>, errs: FieldErrors<QuoteValues> = errors) => {
     const key = errs[name as keyof QuoteValues]?.message as QuoteErrorKey | undefined;
@@ -194,7 +212,7 @@ function Form({
 
   if (status === "sent" && sent) {
     return (
-      <div ref={resultRef} tabIndex={-1} className="rounded-card bg-canvas ring-line p-6 ring-1">
+      <div ref={resultRef} tabIndex={-1} className="rounded-card bg-butter ring-line p-6 ring-1">
         <h3 className="font-display text-deep text-2xl font-semibold">{t.successTitle}</h3>
         <p className="mt-2">{fill(t.successBody, { response: responseNode })}</p>
         <p className="text-ink mt-1 font-bold">{sent}</p>
@@ -288,18 +306,37 @@ function Form({
             <label htmlFor={id("size")} className="text-deep mb-2 block font-bold">
               {t.sizeLabel[limits.unit]}
             </label>
-            <input
-              id={id("size")}
-              type="number"
-              defaultValue={selection?.size ?? 60}
-              inputMode="numeric"
-              min={limits.min}
-              max={limits.max}
-              aria-invalid={Boolean(errors.size)}
-              aria-describedby={describedBy("size")}
-              {...register("size", { valueAsNumber: true })}
-              className={input}
-            />
+            {limits.unit === "rooms" ? (
+              <select
+                key="rooms"
+                id={id("size")}
+                defaultValue={initialSize("regular")}
+                aria-invalid={Boolean(errors.size)}
+                aria-describedby={describedBy("size")}
+                {...register("size", { valueAsNumber: true })}
+                className={input}
+              >
+                {t.homeTypes.map((label, index) => (
+                  <option key={label} value={index + 1}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                key="number"
+                id={id("size")}
+                type="number"
+                defaultValue={initialSize(service)}
+                inputMode="numeric"
+                min={limits.min}
+                max={limits.max}
+                aria-invalid={Boolean(errors.size)}
+                aria-describedby={describedBy("size")}
+                {...register("size", { valueAsNumber: true })}
+                className={input}
+              />
+            )}
             {errorText("size")}
           </div>
           <div>
@@ -329,7 +366,7 @@ function Form({
         )}
 
         {estimate && (
-          <div className="rounded-control bg-canvas mt-6 p-4 text-base">
+          <div className="rounded-control bg-butter mt-6 p-4 text-base">
             <p className="text-deep font-bold">
               {t.fromCalculator}: {formatPrice(estimate.totalCents / 100, locale)}
             </p>

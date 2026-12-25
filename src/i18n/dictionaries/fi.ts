@@ -3,9 +3,9 @@
 export const fi = {
   meta: {
     siteName: "Luna-siivouspalvelu",
-    title: "Luna kotisiivous – kotisiivous, muuttosiivous ja ikkunanpesu",
+    title: "Luna kotisiivous Pori – kotisiivous, muuttosiivous ja ikkunanpesu",
     description:
-      "Kotisiivous, muuttosiivous ja ikkunanpesu selkeällä tuntihinnalla. Laske hinta-arvio ja pyydä ilmainen tarjous.",
+      "Kotisiivous, muuttosiivous ja ikkunanpesu Porissa selkeällä tuntihinnalla. Laske hinta-arvio ja pyydä ilmainen tarjous.",
   },
   common: {
     noScript:
@@ -30,6 +30,8 @@ export const fi = {
   },
   hero: {
     title: "Kotisiivous, muuttosiivous ja ikkunanpesu",
+    /** Follows the title; the city in the right grammatical case. */
+    inCity: "Porissa",
     lead: "Anna meidän huolehtia kodistasi, jotta sinulle jää enemmän aikaa tärkeille asioille.",
     fromPrice: "alk.",
     perHour: "/h",
@@ -118,7 +120,7 @@ export const fi = {
     addonsBody:
       "Uuni, jääkaappi, mikroaaltouuni, sauna ja ikkunat hinnoitellaan käytetyn ajan mukaan samalla tuntihinnalla.",
     suppliesTitle: "Tarvikkeet ja matkat",
-    suppliesBody: "{supplies}",
+    suppliesBody: "{supplies} {travel}",
     note: "*Suuntaa-antava hinta, kun vuoden 150 €:n omavastuu on täyttynyt. Laskuri näyttää oman arviosi. Vahvistamme lopullisen hinnan ennen siivousta.",
   },
   steps: {
@@ -149,7 +151,7 @@ export const fi = {
     lead: "Kotitalousvähennys on 40 % arvonlisäverollisesta työn hinnasta. Omavastuu on 150 € vuodessa, ja vähennys on enintään 2 100 € henkilöä kohden.",
     exampleTitle: "Esimerkki ({date})",
     exampleSetup:
-      "{size} m² koti, siivous joka toinen viikko, {hours} h kerralla ({visits} kertaa vuodessa)",
+      "Kaksio, siivous joka toinen viikko, {hours} h kerralla ({visits} kertaa vuodessa)",
     rows: {
       perVisit: "Hinta / kerta (sis. ALV)",
       annual: "Työn osuus vuodessa",
@@ -169,8 +171,7 @@ export const fi = {
   about: {
     eyebrow: "Meistä",
     title: "Kuka siivoaa kotisi?",
-    body: "Olemme pieni paikallinen siivouspalvelu. Kuuntelemme toiveitasi ja siivoamme juuri niin kuin haluat. Kunnioitamme kotiasi, yksityisyyttäsi ja aikaasi.",
-    bio: "Esittelyteksti siivoojasta: nimi, kokemus ja kielet",
+    body: "Olemme pieni ja omistautunut siivoustiimi, joka tarjoaa luotettavaa ja henkilökohtaista palvelua. Uskomme, että jokainen koti ansaitsee huolenpitoa ja huomiota. Tavoitteemme on helpottaa arkeasi tarjoamalla siivouspalveluita, joihin voit luottaa.",
     image: "Siivooja, luonnollinen muotokuva",
     why: [
       {
@@ -192,14 +193,19 @@ export const fi = {
       },
     ],
     areaTitle: "Palvelualue",
-    area: "Kunnat ja kaupunginosat, joissa siivoamme",
+    area: "Pori ja lähialueet.",
+    travel:
+      "Yli 20 km:n etäisyydellä sijaitsevista kohteista voidaan periä erillinen matkakulu. Keskustelemme mahdollisista lisäkuluista aina asiakkaan kanssa ja sovimme niistä ennen työn aloittamista.",
   },
   promise: {
     eyebrow: "Lupauksemme",
     title: "Ei yllätyksiä",
     items: [
       { title: "Hyväksyt lisätyöt etukäteen", body: "Emme laskuta mitään, mistä ei ole sovittu." },
-      { title: "Korjaamme veloituksetta", body: "Jos jokin jäi tekemättä, korjaamme sen. {terms}" },
+      {
+        title: "Tyytyväisyystakuu",
+        body: "Jos et ole tyytyväinen siivousjälkeen, ota meihin yhteyttä 24 tunnin kuluessa. Etsimme yhdessä ratkaisun tilanteen korjaamiseksi.",
+      },
       { title: "Vastaamme nopeasti", body: "Vastaamme tarjouspyyntöihin {response}." },
     ],
     reviewsNote: "Asiakasarviot lisätään tähän, kun niitä on kertynyt.",
@@ -210,7 +216,7 @@ export const fi = {
     items: [
       {
         q: "Saanko siivouksesta kotitalousvähennyksen?",
-        a: "Kyllä, jos maksat veroja Suomessa ja tilaat siivouksen omaan kotiisi tai vapaa-ajan asuntoosi. Olemme ennakkoperintärekisterissä. Vuosina 2026–2027 vähennys on 40 % työn osuudesta, omavastuu 150 € ja enimmäismäärä 2 100 € henkilöä kohden.",
+        a: "Kyllä, jos maksat veroja Suomessa ja tilaat siivouksen omaan kotiisi tai vapaa-ajan asuntoosi. {register} Vuosina 2026–2027 vähennys on 40 % työn osuudesta, omavastuu 150 € ja enimmäismäärä 2 100 € henkilöä kohden.",
       },
       {
         q: "Miten haen vähennystä?",
@@ -244,8 +250,10 @@ export const fi = {
     title: "Näe hinta minuutissa",
     lead: "Valitse palvelu ja kotisi koko. Yhteystietoja ei tarvita.",
     serviceLegend: "Palvelu",
-    sizeLabel: { m2: "Kodin koko", windows: "Ikkunoiden määrä" },
-    sizeUnit: { m2: "m²", windows: "ikkunaa" },
+    sizeLabel: { m2: "Kodin koko", windows: "Ikkunoiden määrä", rooms: "Asunnon koko" },
+    sizeUnit: { m2: "m²", windows: "ikkunaa", rooms: "" },
+    homeTypes: ["Yksiö", "Kaksio", "Kolmio", "Isompi kuin kolmio"],
+    typicalHours: "Yleensä {min}–{max} h",
     sizeError: "Anna kokonaisluku väliltä {min}–{max}.",
     less: "Vähemmän",
     more: "Enemmän",
@@ -299,8 +307,9 @@ export const fi = {
     step1Title: "Kotisi",
     step2Title: "Yhteystietosi",
     serviceLegend: "Palvelu",
-    sizeLabel: { m2: "Kodin koko (m²)", windows: "Ikkunoiden määrä" },
-    sizeUnit: { m2: "m²", windows: "ikkunaa" },
+    sizeLabel: { m2: "Kodin koko (m²)", windows: "Ikkunoiden määrä", rooms: "Asunnon koko" },
+    sizeUnit: { m2: "m²", windows: "ikkunaa", rooms: "" },
+    homeTypes: ["Yksiö", "Kaksio", "Kolmio", "Isompi kuin kolmio"],
     estimateLabel: "Arvio – vahvistamme lopullisen hinnan",
     postalLabel: "Postinumero",
     postalHint: "Viisi numeroa, esimerkiksi 00100",
@@ -341,14 +350,18 @@ export const fi = {
       "Sähköiset tarjouspyynnöt eivät ole vielä käytössä. Soita tai lähetä sähköpostia ja kerro yllä olevat tiedot.",
     retry: "Yritä uudelleen",
   },
+  terms: {
+    response: "24 tunnin kuluessa arkipäivinä",
+    cancellation:
+      "Ilmoitathan meille vähintään 24 tuntia etukäteen, mikäli joudut perumaan varauksesi tai siirtämään sitä.",
+    register: "Olemme ennakkoperintärekisterissä.",
+  },
   placeholders: {
     insurer: "vakuutusyhtiön nimi",
     terms: "ehdot vahvistetaan",
-    supplies: "Kerromme tähän, sisältyvätkö siivousaineet, imuri ja matkat hintaan.",
-    response: "saman arkipäivän aikana",
+    supplies: "Kerromme tähän, sisältyvätkö siivousaineet ja imuri hintaan.",
     keys: "avainkäytäntö vahvistetaan",
     pets: "lemmikkikäytäntö vahvistetaan",
-    cancellation: "peruutusehdot vahvistetaan",
     insurance: "vakuutuksen tiedot vahvistetaan",
     minimum: "vahvistetaan",
   },
