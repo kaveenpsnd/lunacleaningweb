@@ -103,21 +103,21 @@ test("keyboard only: calculator to a sent quote request", async ({ page, isMobil
   const quoteLink = page.getByRole("link", { name: "Request a quote with this estimate" });
   await quoteLink.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/en\/contact\/\?.*#quote$/);
+  await expect(page).toHaveURL(/\/en\/\?.*#quote$/);
   // The form picks up the calculator's choices once the page has loaded.
-  await expect(page.locator("#quote")).toContainText("From the calculator");
+  const quote = page.locator("#quote");
+  await expect(quote.getByLabel("Message")).toHaveValue(/From the price calculator/);
 
-  const postal = page.locator("#quote").getByLabel("Postal code");
-  await postal.focus();
-  await page.keyboard.type("00100");
-  await page.keyboard.press("Tab");
-  await expect(page.locator("#quote").getByRole("button", { name: "Continue" })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Your contact details" })).toBeFocused();
-  await page.keyboard.press("Tab");
+  await quote.getByLabel("Name").focus();
   await page.keyboard.type("Testi Asiakas");
   await page.keyboard.press("Tab");
+  await expect(quote.getByLabel("Phone")).toBeFocused();
+  await page.keyboard.press("Tab");
   await page.keyboard.type("testi@example.com");
+  await page.keyboard.press("Tab");
+  await expect(quote.getByLabel("Message")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(quote.getByRole("button", { name: "Send" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("heading", { name: "Thank you, your request is on its way" }),

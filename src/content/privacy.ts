@@ -28,13 +28,16 @@ export const privacySections: PrivacySection[] = [
       },
     ],
     list: [
-      { fi: "nimi ja sähköpostiosoite", en: "your name and email address" },
-      { fi: "puhelinnumero, jos annat sen", en: "your phone number, if you give it" },
+      { fi: "nimi", en: "your name" },
       {
-        fi: "palvelu, kodin koko tai ikkunoiden määrä, postinumero ja hinta-arvio",
-        en: "the service, the size of your home or number of windows, your postal code and the price estimate",
+        fi: "puhelinnumero ja sähköpostiosoite, ne jotka annat",
+        en: "your phone number and email address, whichever you give",
       },
-      { fi: "lisätiedot, jos kirjoitat niitä", en: "any notes you write" },
+      { fi: "viestisi", en: "your message" },
+      {
+        fi: "hintalaskurin valinnat ja hinta-arvio, jos tulet laskurista",
+        en: "your price calculator choices and estimate, if you came from the calculator",
+      },
     ],
   },
   {

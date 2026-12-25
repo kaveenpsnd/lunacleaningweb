@@ -88,7 +88,9 @@ test.describe("price calculator", () => {
     await expect(page).toHaveURL(
       /\/en\/contact\/\?service=regular&size=2&freq=biweekly&addons=sauna#quote$/,
     );
-    await expect(page.locator("#quote form")).toContainText("From the calculator");
+    await expect(page.locator("#quote form").getByLabel("Message")).toHaveValue(
+      /^From the price calculator: Regular home cleaning, two-room apartment/,
+    );
   });
 
   test("has no accessibility violations with options open", async ({ page }) => {

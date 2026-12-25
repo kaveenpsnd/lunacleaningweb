@@ -12,7 +12,7 @@ export function MobileBar({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <nav
       aria-label={t.mobileBar.label}
-      className="on-dark bg-deep/90 text-on-dark fixed inset-x-0 bottom-0 z-40 border-t border-white/15 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+      className="on-dark bg-night/95 text-on-dark fixed inset-x-0 bottom-0 z-40 border-t border-white/15 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
     >
       <ul className="mx-auto flex max-w-md gap-2">
         <li className="flex flex-1">
@@ -35,7 +35,7 @@ export function MobileBar({ locale, t }: { locale: Locale; t: Dictionary }) {
           </a>
         </li>
         <li className="flex flex-1">
-          <a href={`${routes.contact[locale]}#quote`} className={`${item} bg-moon text-deep`}>
+          <a href={`${routes.contact[locale]}#quote`} className={`${item} bg-moon text-ink`}>
             <QuoteIcon className="size-5 shrink-0" />
             {t.contact.quote}
           </a>

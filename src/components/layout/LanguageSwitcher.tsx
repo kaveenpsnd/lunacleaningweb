@@ -35,7 +35,7 @@ export function LanguageSwitcher({ current, labels }: Props) {
         {(["fi", "en"] as const).map((locale, index) => (
           <li key={locale} className="flex items-center">
             {index > 0 && (
-              <span aria-hidden="true" className="text-on-dark-muted">
+              <span aria-hidden="true" className="text-muted">
                 |
               </span>
             )}
@@ -47,8 +47,8 @@ export function LanguageSwitcher({ current, labels }: Props) {
               onClick={(event) => onSwitch(event, locale)}
               className={`rounded-control inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-base font-semibold uppercase ${
                 locale === current
-                  ? "underline decoration-2 underline-offset-[6px]"
-                  : "text-on-dark-muted hover:text-on-dark"
+                  ? "text-deep underline decoration-2 underline-offset-[6px]"
+                  : "text-muted hover:text-deep"
               }`}
             >
               {locale}

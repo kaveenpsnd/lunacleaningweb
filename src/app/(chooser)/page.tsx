@@ -5,7 +5,7 @@ import { fi } from "@/i18n/dictionaries/fi";
 
 export default function LanguageChooser() {
   return (
-    <main className="on-dark bg-deep text-on-dark grid min-h-dvh place-items-center px-5">
+    <main className="on-dark bg-night text-on-dark grid min-h-dvh place-items-center px-5">
       <div className="text-center">
         <MoonIcon className="text-moon mx-auto mb-6 size-12" />
         <h1 className="font-display text-4xl font-semibold">

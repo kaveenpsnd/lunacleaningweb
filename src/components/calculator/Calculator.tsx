@@ -1,6 +1,5 @@
 "use client";
 
-import { routes } from "@/i18n/routes";
 import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
@@ -21,7 +20,13 @@ import { selectionToQuery } from "@/lib/pricing/query";
 import type { FrequencyId, ServiceId } from "@/lib/pricing/types";
 
 type Texts = Dictionary["calculator"];
-type Props = { locale: Locale; t: Texts; serviceNames: Record<ServiceId, string> };
+type Props = {
+  locale: Locale;
+  t: Texts;
+  serviceNames: Record<ServiceId, string>;
+  /** Where "Request a quote" leads: the form on this page, or the Contact page. */
+  quotePath: string;
+};
 
 const SERVICES: ServiceId[] = ["regular", "moving", "windows"];
 const FREQUENCIES: FrequencyId[] = ["weekly", "biweekly", "monthly", "oneoff"];
@@ -95,7 +100,13 @@ function Stepper({
   );
 }
 
-function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: string }) {
+function CalculatorForm({
+  locale,
+  t,
+  serviceNames,
+  quotePath,
+  search,
+}: Props & { search: string }) {
   const [state, setState] = useState<CalculatorState>(() => stateFromQuery(search, pricing));
   const dispatch = (action: CalculatorAction) =>
     setState((current) => calculatorReducer(current, action, pricing));
@@ -127,9 +138,9 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
     return () => window.clearTimeout(timer);
   }, [announcement]);
 
-  // The quote form is on the Contact page; the choices travel in the address.
+  // The choices travel in the address to the quote form; no personal data goes there.
   const quoteHref = estimate
-    ? `${routes.contact[locale]}?${selectionToQuery(toEstimateInput(state, pricing))}#quote`
+    ? `${quotePath}?${selectionToQuery(toEstimateInput(state, pricing))}#quote`
     : undefined;
   const sizeId = `${ids}-size`;
   const sizeHintId = `${ids}-size-hint`;

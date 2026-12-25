@@ -15,7 +15,6 @@ regular-cleaning hours per home type, and the light green, light yellow and whit
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Y-tunnus (business ID)                                                                          | `src/config/business.ts` → `businessId`                                                                        |
 | Prepayment register (ennakkoperintärekisteri) status: customers need it to claim the tax credit | `business.ts` → set `prepaymentRegisterConfirmed: true` (trust strip and FAQ stop showing it as a placeholder) |
-| Postal codes served around Pori                                                                 | `src/config/service-area.ts` → `postalPrefixes` (e.g. `["28", "29"]`)                                          |
 | Moving-cleaning hours, minutes per window, add-on minutes                                       | `src/config/pricing.ts` → moving bands, `minutesPerWindow`, add-ons. **Bump `version`.**                       |
 | Do the home-type hours (1–3 h studio … 4–6 h) apply to regular cleaning only, and one cleaner?  | `pricing.ts` → regular `options`; tell us if moving should use home types too                                  |
 | Minimum visit length (the calculator uses 2 h for now)                                          | `pricing.ts` → `minHours`; remove the `minimum` placeholder in the pricing table                               |

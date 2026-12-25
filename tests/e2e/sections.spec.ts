@@ -6,8 +6,7 @@ test.describe("page contents", () => {
     const ids = await page
       .locator("main > section[id]")
       .evaluateAll((els) => els.map((el) => el.id));
-    expect(ids).toEqual(["calculator", "trust", "services", "how", "about"]);
-    await expect(page.getByRole("heading", { name: "Ready for a clean home?" })).toBeVisible();
+    expect(ids).toEqual(["calculator", "trust", "services", "how", "about", "quote"]);
   });
 
   const pages = [

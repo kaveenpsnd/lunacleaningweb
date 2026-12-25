@@ -34,7 +34,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
   - lighthouse: mobile and desktop budgets
   - deploy: Cloudflare Pages, a preview per PR and production on `main`, only after every check passes
   - Deploy is skipped with a warning until the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are added.
-- **Form:** quote requests go to Web3Forms, with React Hook Form + Zod and a honeypot field against spam. The access key comes from the `WEB3FORMS_ACCESS_KEY` repository variable (build env `NEXT_PUBLIC_WEB3FORMS_KEY`); without it the form asks people to call or email. The service area's postal code prefixes are a placeholder in `src/config/service-area.ts`.
+- **Form (client's request, decided 2026-12-25):** one simple contact form (name, phone, email, message) in a green band at the end of Home and at the top of Contact. It replaced the 2-step form and the postal code check. Name is required, plus a phone number or an email. Every "Request a quote" leads to it: on Home to `#quote` on the same page, elsewhere to Contact. The calculator and the Services buttons fill the message with an editable summary (`prefillMessage` in `src/lib/quote/payload.ts`); only IDs and numbers travel in the URL. Heading "Pyydä ilmainen tarjous"; don't say "free survey" unless the client confirms free visits. Requests go to Web3Forms, with React Hook Form + Zod and a honeypot field against spam. The access key comes from the `WEB3FORMS_ACCESS_KEY` repository variable (build env `NEXT_PUBLIC_WEB3FORMS_KEY`); without it the form asks people to call or email.
 - **Language:**
   - `/fi/` and `/en/`, with a FI | EN text switcher in the header (no flags).
   - The bare domain `/` is redirected by a Cloudflare Pages Function (`functions/index.ts`):
@@ -45,7 +45,7 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
   - Only `/` redirects; deep links are never redirected.
   - The deploy job must ship `functions/` too, which needs a workflow change when this is built.
 - **Mobile-first** Tailwind styling. Lighthouse checks mobile first.
-- **Design direction (decided 2026-12-19):** B "Quiet Moonlit Trust" with C's readability rules. The full spec is `docs/design-spec.md`; primary buttons on light sections use the deep anchor colour so every call to action meets 7:1. **Colours updated 2026-12-25** to the client's light green, light yellow and white (forest `#244236` anchor, honey `#F2DC86` button on dark); placeholders are now lilac with a dashed outline so they aren't confused with the brand yellow.
+- **Design direction (decided 2026-12-19):** B "Quiet Moonlit Trust" with C's readability rules. The full spec is `docs/design-spec.md`; primary buttons on light sections use the deep anchor colour so every call to action meets 7:1. **Colours (decided 2026-12-25): "Fresh meadow"**, built on the client's green `#367B00` and yellow `#F8C200` (comparison: https://claude.ai/artifact/FfeYWP3uckWXRHA44uxwhV). White and the tint `#EFF6E8` cover large areas; the header, hero and page headers are light. Buttons, headings and the form band use `#2B6300` (7.3:1 with white); the client green is for links and icons; the footer and phone bar use `#1E3D0B`. Yellow always carries dark ink text, never white (1.7:1). Placeholders are lilac with a dashed outline so they aren't confused with the brand yellow.
 - **Translations (decided 2026-12-19):** plain typed FI/EN dictionaries, no next-intl. A missing key must fail the type check.
 - **Hero buttons (decided 2026-12-19):** "Laske hinta" primary, "Pyydä ilmainen tarjous" secondary. The sticky mobile bar keeps "Tarjouspyyntö" as its filled action.
 - **Research checklist:** `docs/research-checklist.md` maps every research recommendation to a phase. Each PR ticks off its items.
@@ -62,15 +62,15 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 
 | Page             | FI                       | EN                      | Holds                                                                                                                                                        |
 | ---------------- | ------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Home             | `/fi/`                   | `/en/`                  | Hero, calculator, trust strip, short service cards (to Services), how it works, about teaser, quote band                                                     |
+| Home             | `/fi/`                   | `/en/`                  | Hero, calculator, trust strip, short service cards (to Services), how it works, about teaser, contact form (`#quote`)                                        |
 | Services         | `/fi/palvelut/`          | `/en/services/`         | One section per service (`#regular`, `#moving`, `#windows`): price, photo, room checklist, "Calculate" and "Request a quote" buttons; then the pricing table |
 | Price calculator | `/fi/hintalaskuri/`      | `/en/price-calculator/` | Calculator, tax credit explainer, price FAQ (`#price-faq`)                                                                                                   |
 | About            | `/fi/meista/`            | `/en/about/`            | Team text and portrait, five promises, guarantee, service area and travel fee                                                                                |
 | FAQ              | `/fi/usein-kysyttya/`    | `/en/faq/`              | Practical questions only; links to the price FAQ                                                                                                             |
-| Contact          | `/fi/yhteystiedot/`      | `/en/contact/`          | 2-step quote form (`#quote`), then phone, WhatsApp, email, reply time, cancellation                                                                          |
+| Contact          | `/fi/yhteystiedot/`      | `/en/contact/`          | Contact form (`#quote`), then phone, WhatsApp, email, reply time, cancellation                                                                               |
 | Privacy          | `/fi/tietosuojaseloste/` | `/en/privacy/`          | Privacy notice                                                                                                                                               |
 
-- The calculator is on Home and on its own page. Its "Request a quote" goes to Contact with the choices in the URL (no personal data).
+- The calculator is on Home and on its own page. Its "Request a quote" goes to the form (on Home: the same page; on the calculator page: Contact) with the choices in the URL (no personal data).
 - Menu: desktop links from 1024 px; below that a native `<details>` menu button (works without JS). The sticky mobile bar (Soita · WhatsApp · Tarjouspyyntö) goes to Contact.
 - Price and tax questions live only on the calculator page; never repeat a question across pages.
 - Every page has its own title, description, hreflang pair and sitemap entry. A new page needs a route, dictionary texts (`pages`), tests and Lighthouse URLs.
@@ -113,7 +113,7 @@ Phases:
 - **Privacy notice placeholders** (`src/content/privacy.ts`, dictionaries): email provider, transfer safeguards, retention period. The client must review the notice before launch.
 - **Pricing placeholders** in `src/config/pricing.ts`: hours per m² band (regular and moving), minutes per window, add-on minutes. Bump `version` whenever they change.
 - **Received 2026-12-25:** phone/WhatsApp, email, city (Pori), team bio, guarantee (contact within 24 h, we find a fix together; never promise a free re-clean), cancellation (24 h notice), response time (24 h on business days), travel fee beyond 20 km (agreed first), regular-cleaning hours per home type (calculator uses home types for regular cleaning).
-- **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), postal codes, moving hours, window and add-on minutes, minimum visit length, domain.
+- **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), moving hours, window and add-on minutes, minimum visit length, domain.
 - **Important, still missing:** insurer, no-lock-in terms, whether supplies and vacuum are included, key and pet policies, staff photos. Full list: `docs/launch-checklist.md`.
 - **Photos (decided 2026-12-25):** Chamika generates illustrative photos with Nano Banana Pro (prompts: https://claude.ai/artifact/PBow1d74gvcEhXn8W5E8Zt), overriding the earlier "no AI staff photos" rule. They live in `public/images/` as WebP sizes and render through `src/components/ui/Photo.tsx`. The About team portrait is AI-made by Chamika's choice and carries an "Illustrative image" caption; the footer says all photos are illustrative. Swap in real photos of the client's team when they exist.
 

@@ -9,7 +9,7 @@ const linkClass =
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <footer className="on-dark bg-deep text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
+    <footer className="on-dark bg-night text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
         <nav aria-labelledby="footer-pages">
           <h2 id="footer-pages" className="mb-3 text-lg font-bold">

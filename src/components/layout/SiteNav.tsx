@@ -31,8 +31,8 @@ export function DesktopNav({ locale, t }: Props) {
                 aria-current={current ? "page" : undefined}
                 className={`rounded-control inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 text-base font-semibold whitespace-nowrap xl:px-3 ${
                   current
-                    ? "underline decoration-2 underline-offset-[6px]"
-                    : "text-on-dark-muted hover:text-on-dark"
+                    ? "text-deep underline decoration-2 underline-offset-[6px]"
+                    : "text-muted hover:text-deep"
                 }`}
               >
                 {page === "faq" ? (
@@ -60,26 +60,28 @@ export function MobileNav({ locale, t }: Props) {
   const pages = ["home", ...navPages] as const;
   return (
     <details className="group lg:hidden">
-      <summary className="rounded-card border-control-on-dark inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="rounded-card border-control text-deep inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
         <MenuIcon className="size-5 group-open:hidden" />
         <CloseIcon className="hidden size-5 group-open:block" />
         {t.menu}
       </summary>
       <nav
         aria-label={t.label}
-        className="bg-deep absolute inset-x-0 top-full z-50 border-t border-white/10 shadow-lg"
+        className="bg-canvas border-line absolute inset-x-0 top-full z-50 border-t shadow-lg"
       >
         <ul className="mx-auto max-w-[1120px] px-5 py-3 sm:px-8">
           {pages.map((page) => {
             const href = routes[page][locale];
             const current = isCurrent(href);
             return (
-              <li key={page} className="border-b border-white/10 last:border-b-0">
+              <li key={page} className="border-line border-b last:border-b-0">
                 <a
                   href={href}
                   aria-current={current ? "page" : undefined}
                   className={`flex min-h-12 items-center text-lg font-semibold ${
-                    current ? "text-moon" : "text-on-dark"
+                    current
+                      ? "text-trust underline decoration-2 underline-offset-[6px]"
+                      : "text-ink"
                   }`}
                 >
                   {t[page]}
