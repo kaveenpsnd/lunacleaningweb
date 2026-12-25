@@ -55,9 +55,9 @@ export const fi = {
         body: "Oikeuttaa kotitalousvähennykseen. Y-tunnus {id}.",
       },
       insured: { title: "Vastuuvakuutettu", body: "Vakuutusyhtiö {insurer}." },
-      sameCleaner: {
-        title: "Aina sama tuttu siivooja",
-        body: "Asioit suoraan niiden ihmisten kanssa, jotka huolehtivat kodistasi.",
+      guarantee: {
+        title: "Tyytyväisyystakuu",
+        body: "Etkö ole tyytyväinen? Ota yhteyttä 24 tunnin kuluessa, niin etsimme yhdessä ratkaisun.",
       },
       reply: {
         title: "Vastaus 24 tunnissa",
@@ -146,7 +146,7 @@ export const fi = {
       },
       {
         title: "Siivouspäivä",
-        body: "Sama tuttu siivooja tulee sovittuna aikana ja siivoaa tehtävälistan mukaan.",
+        body: "Siivoojamme tulee sovittuna aikana ja siivoaa tehtävälistan mukaan.",
       },
       {
         title: "Erittelevä lasku",

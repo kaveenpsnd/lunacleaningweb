@@ -55,9 +55,9 @@ export const en: Dictionary = {
         body: "So you can claim the household tax credit. Business ID {id}.",
       },
       insured: { title: "Liability insured", body: "Insurer: {insurer}." },
-      sameCleaner: {
-        title: "The same familiar cleaner",
-        body: "You deal directly with the people who take care of your home.",
+      guarantee: {
+        title: "Satisfaction guarantee",
+        body: "Not happy with the cleaning? Contact us within 24 hours and we'll find a fix together.",
       },
       reply: {
         title: "Reply within 24 hours",
@@ -143,7 +143,7 @@ export const en: Dictionary = {
       },
       {
         title: "Cleaning day",
-        body: "The same familiar cleaner arrives at the agreed time and follows the task list.",
+        body: "Our cleaner arrives at the agreed time and follows the task list.",
       },
       {
         title: "An itemised invoice",

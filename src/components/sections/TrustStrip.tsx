@@ -1,7 +1,7 @@
 import { fill } from "@/components/ui/fill";
 import {
+  CheckIcon,
   ClockIcon,
-  PersonIcon,
   PinIcon,
   ReceiptIcon,
   ShieldIcon,
@@ -31,7 +31,7 @@ export function TrustStrip({ t }: { t: Dictionary }) {
           body: fill(items.insured.body, { insurer: t.placeholders.insurer }),
         }
       : null,
-    { icon: PersonIcon, title: items.sameCleaner.title, body: items.sameCleaner.body },
+    { icon: CheckIcon, title: items.guarantee.title, body: items.guarantee.body },
     { icon: ClockIcon, title: items.reply.title, body: items.reply.body },
     { icon: PinIcon, title: items.local.title, body: items.local.body },
     business.confirmed.noLockInTerms
