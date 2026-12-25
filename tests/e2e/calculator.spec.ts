@@ -7,36 +7,44 @@ const result = (page: Page) => calc(page).getByRole("region", { name: /estimate|
 test.describe("price calculator", () => {
   test("shows a default estimate labelled as preliminary", async ({ page }) => {
     await page.goto("/fi/");
-    await expect(result(page)).toContainText("83,75");
+    await expect(result(page)).toContainText("100,50"); // kaksio: 3 h × 33,50 €
     await expect(result(page)).toContainText("Arvio – vahvistamme lopullisen hinnan");
     await expect(result(page)).not.toContainText(/kustannusarvio/i);
   });
 
-  test("updates with size, hours and add-ons", async ({ page }) => {
+  test("updates with home type, hours and add-ons", async ({ page }) => {
     await page.goto("/en/");
-    const size = calc(page).getByRole("spinbutton", { name: "Size of the home" });
-    await size.fill("100");
-    await size.blur();
-    await expect(result(page)).toContainText("€117.25"); // 3.5 h × €33.50
+    await calc(page).getByText("Three-room apartment", { exact: true }).click();
+    await expect(calc(page)).toContainText("Usually 3–5 h");
+    await expect(result(page)).toContainText("€134.00"); // 4 h × €33.50
     await calc(page).getByRole("button", { name: "More: Hours of cleaning" }).click();
-    await expect(calc(page).locator("output")).toHaveText("4 h");
-    await expect(result(page)).toContainText("€134.00");
+    await expect(calc(page).locator("output")).toHaveText("4.5 h");
+    await expect(result(page)).toContainText("€150.75");
     await calc(page).getByRole("button", { name: "Use the suggestion" }).click();
     await calc(page).getByLabel("Oven").check();
-    await expect(result(page)).toContainText("€150.75");
+    await expect(result(page)).toContainText("€167.50");
+  });
+
+  test("a studio starts at the 2 hour minimum", async ({ page }) => {
+    await page.goto("/en/");
+    await calc(page).getByText("Studio", { exact: true }).click();
+    await expect(calc(page)).toContainText("Usually 1–3 h");
+    await expect(calc(page).locator("output")).toHaveText("2 h");
+    await expect(
+      calc(page).getByRole("button", { name: "Less: Hours of cleaning" }),
+    ).toBeDisabled();
   });
 
   test("keeps the size and hours within limits", async ({ page }) => {
     await page.goto("/en/");
+    await calc(page).getByText("Move-in and move-out cleaning", { exact: true }).click();
     const size = calc(page).getByRole("spinbutton", { name: "Size of the home" });
     await size.fill("5");
     await expect(calc(page)).toContainText("Enter a whole number from 15 to 200.");
     await expect(size).toHaveAttribute("aria-invalid", "true");
     await size.blur();
     await expect(size).toHaveValue("15");
-    const less = calc(page).getByRole("button", { name: "Less: Hours of cleaning" });
-    await expect(less).toBeDisabled();
-    await expect(calc(page).locator("output")).toHaveText("2 h");
+    await expect(calc(page).locator("output")).toHaveText("4 h"); // the smallest moving band
   });
 
   test("one-off small jobs say they may give no tax credit", async ({ page }) => {
@@ -76,7 +84,7 @@ test.describe("price calculator", () => {
     await page.goto("/en/");
     await calc(page).getByLabel("Sauna").check();
     await calc(page).getByRole("link", { name: "Request a quote with this estimate" }).click();
-    await expect(page).toHaveURL(/\?service=regular&size=60&freq=biweekly&addons=sauna#quote$/);
+    await expect(page).toHaveURL(/\?service=regular&size=2&freq=biweekly&addons=sauna#quote$/);
     await expect(calc(page).getByLabel("Sauna")).toBeChecked();
   });
 

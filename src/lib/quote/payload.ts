@@ -1,4 +1,5 @@
 // Builds the message sent to Web3Forms and sends it. Web3Forms emails every field to the client.
+import { pricing } from "@/config/pricing";
 import { serviceArea } from "@/config/service-area";
 import { formatPrice, type Locale } from "@/lib/format";
 import type { Estimate, EstimateInput } from "@/lib/pricing/types";
@@ -10,6 +11,15 @@ const FREQUENCY_FI = {
   monthly: "kuukausittain",
   oneoff: "kertasiivous",
 } as const;
+
+const HOME_TYPES_FI = ["Yksiö", "Kaksio", "Kolmio", "Isompi kuin kolmio"] as const;
+
+/** The size in Finnish words for the client, e.g. "60 m²", "12 ikkunaa" or "Kaksio". */
+export function sizeTextFi(values: Pick<QuoteValues, "service" | "size">): string {
+  const { sizing } = pricing.services[values.service];
+  if (sizing.kind === "rooms") return HOME_TYPES_FI[values.size - 1] ?? `${values.size} huonetta`;
+  return `${values.size} ${sizing.kind === "windows" ? "ikkunaa" : "m²"}`;
+}
 
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
@@ -45,16 +55,16 @@ export function buildPayload({
   estimate,
   areaPrefixes,
 }: PayloadInput) {
-  const unit = values.service === "windows" ? "ikkunaa" : "m²";
+  const size = sizeTextFi(values);
   const payload: Record<string, string> = {
     access_key: accessKey,
-    subject: `Tarjouspyyntö: ${serviceName}, ${values.size} ${unit}, ${values.postalCode.trim()}`,
+    subject: `Tarjouspyyntö: ${serviceName}, ${size}, ${values.postalCode.trim()}`,
     from_name: "Luna-siivouspalvelu, verkkosivut",
     name: values.name.trim(),
     email: values.email.trim(),
     Puhelin: values.phone.trim() || "–",
     Palvelu: serviceName,
-    Koko: `${values.size} ${unit}`,
+    Koko: size,
     Postinumero: values.postalCode.trim(),
     Palvelualueella: inServiceArea(values.postalCode, areaPrefixes) ? "kyllä" : "EI, tarkista",
     Lisätiedot: values.notes.trim() || "–",

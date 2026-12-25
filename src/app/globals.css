@@ -2,21 +2,24 @@
 
 /* Design tokens from docs/design-spec.md ("Quiet Moonlit Trust" + readability rules). */
 @theme {
-  --color-canvas: #f4f0ef;
+  --color-canvas: #ffffff;
   --color-card: #ffffff;
-  --color-ink: #08100d;
-  --color-deep: #283d42;
-  --color-trust: #526678;
-  --color-moon: #d7d5c8;
-  --color-mist: #b2cad6;
-  --color-muted: #4a5559;
-  --color-on-dark: #f4f0ef;
-  --color-on-dark-muted: #d5dcdc;
-  --color-line: #e1dcdc;
-  --color-control: #7a8d99;
-  --color-control-on-dark: #8aa0a8;
-  --color-included: #546c4f;
-  --color-placeholder: #fff3c4;
+  --color-ink: #17241d;
+  --color-deep: #244236;
+  --color-trust: #3f6b4f;
+  --color-moon: #f2dc86;
+  --color-mist: #c9dec0;
+  --color-sage: #eaf2e6;
+  --color-butter: #fbf3d3;
+  --color-muted: #4b5a51;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #c9dec0;
+  --color-line: #d9e5d3;
+  --color-control: #6e8577;
+  --color-control-on-dark: #8fb39a;
+  --color-included: #3f6b4f;
+  --color-placeholder: #f3e1f0;
+  --color-placeholder-edge: #8a4f80;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;

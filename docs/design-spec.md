@@ -8,48 +8,51 @@ the header). Source: `Research Reports/Nordic Cleaning Brand Design Trends.pdf`,
 
 ## 1. Colour
 
-Hex values are digital approximations of Tikkurila paint colours. Check them on a real phone
-before launch.
+**Updated 2026-12-25** to the client's wish for light green, light yellow and white. The research
+rules still apply: calm Nordic pastels as backgrounds only, one deep anchor colour for text and
+buttons, and at least 7:1 on every call to action, price and phone number. Token names are kept
+from the first palette so components did not change.
 
-| Token             | Hex       | Use                                                                    |
-| ----------------- | --------- | ---------------------------------------------------------------------- |
-| `canvas`          | `#F4F0EF` | Page background (Tikkurila J503). Softer than white, less glare.       |
-| `card`            | `#FFFFFF` | Cards, form fields, calculator panel                                   |
-| `ink`             | `#08100D` | Body text, prices, phone numbers                                       |
-| `deep`            | `#283D42` | Headings, dark bands (header, hero, footer), primary buttons on light  |
-| `trust`           | `#526678` | Links, icons, active tab underline, focus ring (Tikkurila 605X)        |
-| `moon`            | `#D7D5C8` | Primary button on dark bands, moon motif, highlights (Tikkurila 2687)  |
-| `mist`            | `#B2CAD6` | Background tint only: hover, selected chip, checklist highlight (H436) |
-| `muted`           | `#4A5559` | Secondary text, captions, add-on times                                 |
-| `on-dark`         | `#F4F0EF` | Text on `deep`                                                         |
-| `on-dark-muted`   | `#D5DCDC` | Secondary text on `deep`                                               |
-| `line`            | `#E1DCDC` | Decorative card borders and dividers only                              |
-| `control`         | `#7A8D99` | Borders of inputs, checkboxes and ghost buttons on light (needs 3:1)   |
-| `control-on-dark` | `#8AA0A8` | Ghost button border on `deep`                                          |
-| `included`        | `#546C4F` | ✓ mark for included tasks (Tikkurila 9710)                             |
-| `placeholder`     | `#FFF3C4` | Yellow highlight on every placeholder (`ph` class), removed at launch  |
+| Token             | Hex       | Use                                                                                                                              |
+| ----------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `canvas`          | `#FFFFFF` | Page background                                                                                                                  |
+| `card`            | `#FFFFFF` | Cards, form fields                                                                                                               |
+| `sage`            | `#EAF2E6` | Light green: alternating sections (`tone="tinted"`), inner panels                                                                |
+| `butter`          | `#FBF3D3` | Light yellow: tax credit band (`tone="warm"`), estimate panels                                                                   |
+| `ink`             | `#17241D` | Body text, prices, phone numbers                                                                                                 |
+| `deep`            | `#244236` | Forest green: headings, dark bands, primary buttons on light                                                                     |
+| `trust`           | `#3F6B4F` | Leaf green: eyebrows, links, bullets                                                                                             |
+| `moon`            | `#F2DC86` | Honey yellow: primary button on dark bands                                                                                       |
+| `mist`            | `#C9DEC0` | Mint: image-slot stripes, tints only                                                                                             |
+| `muted`           | `#4B5A51` | Secondary text, captions, add-on times                                                                                           |
+| `on-dark`         | `#FFFFFF` | Text on `deep`                                                                                                                   |
+| `on-dark-muted`   | `#C9DEC0` | Secondary text on `deep`                                                                                                         |
+| `line`            | `#D9E5D3` | Decorative borders and dividers only                                                                                             |
+| `control`         | `#6E8577` | Borders of inputs, checkboxes and ghost buttons on light (3:1)                                                                   |
+| `control-on-dark` | `#8FB39A` | Ghost button border on `deep`                                                                                                    |
+| `included`        | `#3F6B4F` | ✓ mark for included tasks                                                                                                        |
+| `placeholder`     | `#F3E1F0` | Lilac highlight with a dashed `placeholder-edge` outline, removed at launch. Lilac so it is never confused with the brand yellow |
 
-Pastels (`mist`, `moon`, `line`) are never used for text on light backgrounds.
+Pastels (`sage`, `butter`, `moon`, `mist`, `line`) are never used for text on light backgrounds.
 
 ### Measured contrast (WCAG 2.2)
 
-| Text / element          | Background | Ratio  | Target                   |
-| ----------------------- | ---------- | ------ | ------------------------ |
-| `ink`                   | `canvas`   | 17.0:1 | 7:1 prices, phone, body  |
-| `ink`                   | `card`     | 19.3:1 | 7:1                      |
-| `deep`                  | `canvas`   | 10.1:1 | 7:1 headings             |
-| `on-dark`               | `deep`     | 10.1:1 | 7:1 hero and footer      |
-| `deep` (button text)    | `moon`     | 7.8:1  | 7:1 primary on dark      |
-| `on-dark` (button text) | `deep`     | 10.1:1 | 7:1 primary on light     |
-| `on-dark-muted`         | `deep`     | 8.2:1  | 4.5:1                    |
-| `muted`                 | `canvas`   | 6.8:1  | 4.5:1 secondary text     |
-| `trust` (links)         | `canvas`   | 5.3:1  | 4.5:1, always underlined |
-| `included` ✓            | `canvas`   | 5.1:1  | 3:1 non-text             |
-| `control` border        | `canvas`   | 3.0:1  | 3:1 non-text             |
-| `control-on-dark`       | `deep`     | 4.2:1  | 3:1 non-text             |
-
-Change from the B sample: primary buttons on light sections use `deep` (10.1:1), not `trust`
-(5.9:1 with white), so every call to action meets 7:1.
+| Text / element          | Background        | Ratio       | Target                   |
+| ----------------------- | ----------------- | ----------- | ------------------------ |
+| `ink`                   | `card`            | 16.1:1      | 7:1 prices, phone, body  |
+| `ink`                   | `sage` / `butter` | 14.0:1      | 7:1                      |
+| `deep`                  | `card`            | 11.0:1      | 7:1 headings             |
+| `deep`                  | `sage` / `butter` | 9.6:1       | 7:1                      |
+| `on-dark`               | `deep`            | 11.0:1      | 7:1 hero and footer      |
+| `deep` (button text)    | `moon`            | 8.1:1       | 7:1 primary on dark      |
+| `on-dark` (button text) | `deep`            | 11.0:1      | 7:1 primary on light     |
+| `on-dark-muted`         | `deep`            | 7.7:1       | 4.5:1                    |
+| `muted`                 | `card`            | 7.3:1       | 4.5:1 secondary text     |
+| `muted`                 | `sage`            | 6.4:1       | 4.5:1                    |
+| `trust` (links)         | `card` / `sage`   | 6.1 / 5.4:1 | 4.5:1, always underlined |
+| `included` ✓            | `card`            | 6.1:1       | 3:1 non-text             |
+| `control` border        | `card` / `sage`   | 4.0 / 3.5:1 | 3:1 non-text             |
+| `control-on-dark`       | `deep`            | 4.8:1       | 3:1 non-text             |
 
 ## 2. Type
 
@@ -93,7 +96,7 @@ Change from the B sample: primary buttons on light sections use `deep` (10.1:1),
   ("Uuni 60 min") for add-ons; a quiet — for not included. No red ×.
 - **Accordions:** native `<details>`/`<summary>`, first room open by default. Exclusions that
   change the price are never hidden in a closed accordion.
-- **Placeholders:** `ph` class with the yellow highlight and square brackets, e.g. `[Kaupunki]`.
+- **Placeholders:** `ph` class with the lilac dashed highlight and square brackets, e.g. `[Kaupunki]`.
 
 ## 5. Icons and imagery
 

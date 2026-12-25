@@ -1,4 +1,3 @@
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -11,10 +10,7 @@ export function OurPromise({ t }: { t: Dictionary }) {
           <li key={item.title} className="border-moon border-l-2 pl-4">
             <h3 className="text-deep font-bold">{item.title}</h3>
             <p className="text-muted mt-1 text-base">
-              {fill(item.body, {
-                terms: <Placeholder>{t.placeholders.terms}</Placeholder>,
-                response: <Placeholder>{t.placeholders.response}</Placeholder>,
-              })}
+              {fill(item.body, { response: t.terms.response })}
             </p>
           </li>
         ))}

@@ -1,4 +1,3 @@
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -17,7 +16,7 @@ export function Steps({ t }: { t: Dictionary }) {
             </span>
             <h3 className="text-deep mt-4 font-bold">{step.title}</h3>
             <p className="text-muted mt-1 text-base">
-              {fill(step.body, { response: <Placeholder>{t.placeholders.response}</Placeholder> })}
+              {fill(step.body, { response: t.terms.response })}
             </p>
           </li>
         ))}

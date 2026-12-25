@@ -54,6 +54,21 @@ export function validatePricingConfig(config: PricingConfig): string[] {
       }
       if (sizing.bands.length > 0 && sizing.bands[sizing.bands.length - 1].maxM2 !== sizing.maxM2)
         problems.push(`${where}: last band must end at maxM2`);
+    } else if (sizing.kind === "rooms") {
+      if (sizing.options.length === 0) problems.push(`${where}: needs at least one room option`);
+      sizing.options.forEach((option, i) => {
+        if (option.rooms !== i + 1)
+          problems.push(`${where}: room options must be 1, 2, 3, … in order`);
+        if (option.hours < minHours || option.hours > maxHours || !isStep(option.hours, hourStep))
+          problems.push(
+            `${where}: ${option.rooms}-room hours ${option.hours} are not a valid hour value`,
+          );
+        if (!(option.typicalMin > 0 && option.typicalMax >= option.typicalMin))
+          problems.push(`${where}: ${option.rooms}-room typical range is invalid`);
+        const previous = sizing.options[i - 1];
+        if (previous && option.hours < previous.hours)
+          problems.push(`${where}: hours go down at ${option.rooms} rooms`);
+      });
     } else {
       if (!(isPositiveInt(sizing.minWindows) && sizing.maxWindows >= sizing.minWindows))
         problems.push(`${where}: window range is invalid`);

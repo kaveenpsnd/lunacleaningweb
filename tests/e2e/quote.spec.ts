@@ -69,8 +69,24 @@ test.describe("quote form", () => {
     expect(sent[0]["Arvio (laskuri)"]).toContain("261,00");
   });
 
+  test("regular cleaning asks for the type of home, and each service keeps its own size", async ({
+    page,
+  }) => {
+    await page.goto("/en/");
+    const homeType = form(page).getByLabel("Type of home");
+    await expect(homeType).toHaveValue("2");
+    await homeType.selectOption({ label: "Three-room apartment" });
+    await form(page).getByText("Window cleaning", { exact: true }).click();
+    await expect(form(page).getByLabel("Number of windows")).toHaveValue("10");
+    await form(page).getByText("Regular home cleaning", { exact: true }).click();
+    await expect(form(page).getByLabel("Type of home")).toHaveValue("2");
+    await fillStep1(page);
+    await expect(form(page)).toContainText("Regular home cleaning, Two-room apartment, 00100");
+  });
+
   test("step 1 errors are listed in a focused summary and next to the fields", async ({ page }) => {
     await page.goto("/en/");
+    await form(page).getByText("Move-in and move-out cleaning", { exact: true }).click();
     await form(page).getByLabel("Size of the home (m²)").fill("5");
     await form(page).getByLabel("Postal code").fill("123");
     await form(page).getByRole("button", { name: "Continue" }).click();

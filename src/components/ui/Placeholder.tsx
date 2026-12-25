@@ -1,9 +1,9 @@
 import type { BusinessField } from "@/config/business";
 
-/** Yellow-highlighted placeholder for client content that hasn't arrived yet. */
+/** Lilac, dashed-outline placeholder for client content that hasn't arrived yet. */
 export function Placeholder({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-placeholder text-ink rounded-[3px] [box-decoration-break:clone] px-1">
+    <span className="bg-placeholder text-ink outline-placeholder-edge rounded-[3px] [box-decoration-break:clone] px-1 [overflow-wrap:anywhere] outline-1 -outline-offset-1 outline-dashed">
       [{children}]
     </span>
   );

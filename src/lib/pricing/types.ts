@@ -8,8 +8,15 @@ export type AddonId = "oven" | "fridge" | "microwave" | "sauna" | "windows";
 /** Homes up to `maxM2` square metres get `hours` suggested. Bands are in ascending order. */
 export type AreaBand = { maxM2: number; hours: number };
 
+/**
+ * A home type by room count (1 = studio, 2 = two-room, …; the last one means "that many or more").
+ * `typicalMin`–`typicalMax` is the client's usual range, shown to the visitor; `hours` is the suggestion.
+ */
+export type RoomOption = { rooms: number; typicalMin: number; typicalMax: number; hours: number };
+
 export type Sizing =
   | { kind: "area"; minM2: number; maxM2: number; bands: AreaBand[] }
+  | { kind: "rooms"; options: RoomOption[] }
   | { kind: "windows"; minWindows: number; maxWindows: number; minutesPerWindow: number };
 
 /** An add-on costs its minutes at the service's hourly rate. `perUnit` add-ons take a count. */
@@ -44,7 +51,7 @@ export type PricingConfig = {
 
 export type EstimateInput = {
   service: ServiceId;
-  /** Square metres for area-based services, number of windows for window cleaning. */
+  /** m² for area services, the room count for home-type services, windows for window cleaning. */
   size: number;
   /** The visitor's own choice of hours; the suggestion is used when left out. */
   hours?: number;

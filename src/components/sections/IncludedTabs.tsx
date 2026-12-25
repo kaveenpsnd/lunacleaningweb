@@ -66,7 +66,7 @@ export function IncludedTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
             onClick={() => setActive(index)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={`rounded-control ease-calm min-h-11 flex-1 px-4 py-2 text-base leading-snug font-semibold transition-colors duration-200 ${
-              index === active ? "bg-deep text-on-dark" : "text-deep hover:bg-canvas"
+              index === active ? "bg-deep text-on-dark" : "text-deep hover:bg-sage"
             }`}
           >
             {tab.label}

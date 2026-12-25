@@ -3,9 +3,9 @@ import type { Dictionary } from "./fi";
 export const en: Dictionary = {
   meta: {
     siteName: "Luna Home Cleaning",
-    title: "Luna Home Cleaning – home, move-out and window cleaning",
+    title: "Luna Home Cleaning Pori – home, move-out and window cleaning",
     description:
-      "Home cleaning, move-out cleaning and window cleaning at a clear hourly rate. Estimate your price and request a free quote.",
+      "Home cleaning, move-out cleaning and window cleaning in Pori at a clear hourly rate. Estimate your price and request a free quote.",
   },
   common: {
     noScript:
@@ -30,6 +30,8 @@ export const en: Dictionary = {
   },
   hero: {
     title: "Home cleaning, move-out cleaning and window cleaning",
+    /** Follows the title; the city in the right grammatical case. */
+    inCity: "in Pori",
     lead: "Let us take care of your home while you enjoy more time for the things that matter.",
     fromPrice: "from",
     perHour: "/h",
@@ -115,7 +117,7 @@ export const en: Dictionary = {
     addonsBody:
       "The oven, fridge, microwave, sauna and windows are priced by the time they take, at the same hourly rate.",
     suppliesTitle: "Supplies and travel",
-    suppliesBody: "{supplies}",
+    suppliesBody: "{supplies} {travel}",
     note: "*Indicative price once your yearly €150 own share is used up. The calculator shows your own estimate. We confirm the final price before the cleaning.",
   },
   steps: {
@@ -146,7 +148,7 @@ export const en: Dictionary = {
     lead: "In Finland, the household tax credit (kotitalousvähennys) is 40% of the labour cost including VAT. You pay the first €150 a year yourself, and the credit is at most €2,100 per person. If you pay taxes in Finland, you can claim it too.",
     exampleTitle: "Example ({date})",
     exampleSetup:
-      "{size} m² home, cleaned every two weeks, {hours} h a visit ({visits} visits a year)",
+      "Two-room apartment, cleaned every two weeks, {hours} h a visit ({visits} visits a year)",
     rows: {
       perVisit: "Price per visit (incl. VAT)",
       annual: "Labour cost per year",
@@ -166,8 +168,7 @@ export const en: Dictionary = {
   about: {
     eyebrow: "About us",
     title: "Who cleans your home?",
-    body: "We are a small local cleaning service. We listen to your preferences and clean just the way you want. We respect your home, your privacy and your time.",
-    bio: "Cleaner introduction: name, experience and languages",
+    body: "We are a small, dedicated cleaning team committed to providing reliable and personal cleaning services. We believe every home deserves care and attention. Our goal is to make your everyday life easier by providing cleaning services you can trust.",
     image: "Cleaner, natural portrait",
     why: [
       {
@@ -189,7 +190,9 @@ export const en: Dictionary = {
       },
     ],
     areaTitle: "Service area",
-    area: "Municipalities and districts we cover",
+    area: "Pori and the surrounding area.",
+    travel:
+      "For locations more than 20 km away, an additional travel fee may apply. We will always discuss and agree on any extra costs with the customer before starting the work.",
   },
   promise: {
     eyebrow: "Our promise",
@@ -199,7 +202,10 @@ export const en: Dictionary = {
         title: "You approve any extra work first",
         body: "We never charge for anything we haven't agreed.",
       },
-      { title: "We put it right for free", body: "If something was missed, we fix it. {terms}" },
+      {
+        title: "Satisfaction guarantee",
+        body: "If you are not satisfied with our cleaning, please contact us within 24 hours. We will discuss how we can make it right.",
+      },
       { title: "Quick replies", body: "We reply to quote requests {response}." },
     ],
     reviewsNote: "Customer reviews will appear here once we have them.",
@@ -210,7 +216,7 @@ export const en: Dictionary = {
     items: [
       {
         q: "Can I get the household tax credit for the cleaning?",
-        a: "Yes, if you pay taxes in Finland and order the cleaning for your own home or holiday home. We are in the prepayment register. In 2026–2027 the credit is 40% of the labour cost, with a €150 own share and a maximum of €2,100 per person.",
+        a: "Yes, if you pay taxes in Finland and order the cleaning for your own home or holiday home. {register} In 2026–2027 the credit is 40% of the labour cost, with a €150 own share and a maximum of €2,100 per person.",
       },
       {
         q: "How do I claim the credit?",
@@ -241,8 +247,10 @@ export const en: Dictionary = {
     title: "See your price in a minute",
     lead: "Choose the service and the size of your home. No contact details needed.",
     serviceLegend: "Service",
-    sizeLabel: { m2: "Size of the home", windows: "Number of windows" },
-    sizeUnit: { m2: "m²", windows: "windows" },
+    sizeLabel: { m2: "Size of the home", windows: "Number of windows", rooms: "Type of home" },
+    sizeUnit: { m2: "m²", windows: "windows", rooms: "" },
+    homeTypes: ["Studio", "Two-room apartment", "Three-room apartment", "More than 3 rooms"],
+    typicalHours: "Usually {min}–{max} h",
     sizeError: "Enter a whole number from {min} to {max}.",
     less: "Less",
     more: "More",
@@ -296,8 +304,9 @@ export const en: Dictionary = {
     step1Title: "Your home",
     step2Title: "Your contact details",
     serviceLegend: "Service",
-    sizeLabel: { m2: "Size of the home (m²)", windows: "Number of windows" },
-    sizeUnit: { m2: "m²", windows: "windows" },
+    sizeLabel: { m2: "Size of the home (m²)", windows: "Number of windows", rooms: "Type of home" },
+    sizeUnit: { m2: "m²", windows: "windows", rooms: "" },
+    homeTypes: ["Studio", "Two-room apartment", "Three-room apartment", "More than 3 rooms"],
     estimateLabel: "Estimate – we confirm the final price",
     postalLabel: "Postal code",
     postalHint: "Five digits, for example 00100",
@@ -338,15 +347,18 @@ export const en: Dictionary = {
       "Online quote requests aren't switched on yet. Please call or email us and mention the details above.",
     retry: "Try again",
   },
+  terms: {
+    response: "within 24 hours on business days",
+    cancellation:
+      "Please inform us at least 24 hours in advance if you need to cancel or reschedule your booking.",
+    register: "We are in the prepayment register.",
+  },
   placeholders: {
     insurer: "insurer's name",
     terms: "terms to be confirmed",
-    supplies:
-      "Here we will say whether cleaning products, a vacuum cleaner and travel are included.",
-    response: "the same working day",
+    supplies: "Here we will say whether cleaning products and a vacuum cleaner are included.",
     keys: "key policy to be confirmed",
     pets: "pet policy to be confirmed",
-    cancellation: "cancellation terms to be confirmed",
     insurance: "insurance details to be confirmed",
     minimum: "to be confirmed",
   },

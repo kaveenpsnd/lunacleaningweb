@@ -10,6 +10,11 @@ export function TrustStrip({ t }: { t: Dictionary }) {
     {
       icon: ReceiptIcon,
       ...items.register,
+      title: business.prepaymentRegisterConfirmed ? (
+        items.register.title
+      ) : (
+        <Placeholder>{items.register.title}</Placeholder>
+      ),
       body: fill(items.register.body, { id: <FieldText field={business.businessId} /> }),
     },
     {
@@ -33,8 +38,8 @@ export function TrustStrip({ t }: { t: Dictionary }) {
           {t.trust.title}
         </h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {list.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="flex gap-3">
+          {list.map(({ icon: Icon, title, body }, i) => (
+            <li key={i} className="flex gap-3">
               <Icon className="text-trust mt-0.5 size-7 shrink-0" />
               <div>
                 <h3 className="text-deep font-bold">{title}</h3>

@@ -1,5 +1,6 @@
 // Validation for the 2-step quote form. Messages are keys, translated by the form, so the same
 // schema serves both languages. Personal data in here never goes into the page address.
+import { sizeLimits } from "@/lib/pricing/calculator-state";
 import { z } from "zod";
 import type { PricingConfig, ServiceId } from "@/lib/pricing/types";
 
@@ -31,11 +32,7 @@ export function makeJobSchema(config: PricingConfig) {
         .refine(isPostalCode, { error: "postalCode" satisfies QuoteErrorKey }),
     })
     .superRefine((value, ctx) => {
-      const { sizing } = config.services[value.service];
-      const [min, max] =
-        sizing.kind === "area"
-          ? [sizing.minM2, sizing.maxM2]
-          : [sizing.minWindows, sizing.maxWindows];
+      const { min, max } = sizeLimits(value.service, config);
       if (!Number.isInteger(value.size) || value.size < min || value.size > max) {
         ctx.addIssue({ code: "custom", path: ["size"], message: "size" satisfies QuoteErrorKey });
       }

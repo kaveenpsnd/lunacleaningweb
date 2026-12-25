@@ -23,6 +23,10 @@ export function suggestHours(service: ServiceConfig, size: number, config: Prici
     // The size is already checked against maxM2, and the last band ends there.
     return sizing.bands.find((b) => size <= b.maxM2)!.hours;
   }
+  if (sizing.kind === "rooms") {
+    // The size is already checked to be one of the options.
+    return sizing.options.find((o) => o.rooms === size)!.hours;
+  }
   const raw = (size * sizing.minutesPerWindow) / 60;
   const stepped = Math.ceil(raw / config.hourStep - 1e-9) * config.hourStep;
   return Math.min(config.maxHours, Math.max(config.minHours, stepped));
@@ -31,9 +35,9 @@ export function suggestHours(service: ServiceConfig, size: number, config: Prici
 function sizeIsValid(service: ServiceConfig, size: number): boolean {
   if (!Number.isFinite(size)) return false;
   const { sizing } = service;
-  return sizing.kind === "area"
-    ? size >= sizing.minM2 && size <= sizing.maxM2
-    : Number.isInteger(size) && size >= sizing.minWindows && size <= sizing.maxWindows;
+  if (sizing.kind === "area") return size >= sizing.minM2 && size <= sizing.maxM2;
+  if (sizing.kind === "rooms") return sizing.options.some((o) => o.rooms === size);
+  return Number.isInteger(size) && size >= sizing.minWindows && size <= sizing.maxWindows;
 }
 
 /**
