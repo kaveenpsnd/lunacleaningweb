@@ -66,30 +66,33 @@ test.describe("price calculator", () => {
     await expect(result(page)).toContainText("€282.75"); // (6 h + 30 min) × €43.50
   });
 
-  test("a service card link opens the right service", async ({ page }) => {
-    await page.goto("/en/");
+  test("a Services page button opens the calculator page with that service", async ({ page }) => {
+    await page.goto("/en/services/");
     await page
-      .locator("#services")
-      .getByRole("link", { name: "Calculate your price" })
-      .last()
+      .locator("#windows")
+      .getByRole("link", { name: "Calculate the price for this service" })
       .click();
-    await expect(page).toHaveURL(/service=windows/);
+    await expect(page).toHaveURL(/\/en\/price-calculator\/\?service=windows#calculator$/);
     await expect(calc(page).getByLabel("Window cleaning", { exact: true })).toBeChecked();
     await expect(
       calc(page).getByRole("spinbutton", { name: "Number of windows", exact: true }),
     ).toHaveValue("10");
   });
 
-  test("the quote button carries only IDs and numbers", async ({ page }) => {
-    await page.goto("/en/");
+  test("the quote button opens the Contact page and carries only IDs and numbers", async ({
+    page,
+  }) => {
+    await page.goto("/en/price-calculator/");
     await calc(page).getByLabel("Sauna").check();
     await calc(page).getByRole("link", { name: "Request a quote with this estimate" }).click();
-    await expect(page).toHaveURL(/\?service=regular&size=2&freq=biweekly&addons=sauna#quote$/);
-    await expect(calc(page).getByLabel("Sauna")).toBeChecked();
+    await expect(page).toHaveURL(
+      /\/en\/contact\/\?service=regular&size=2&freq=biweekly&addons=sauna#quote$/,
+    );
+    await expect(page.locator("#quote form")).toContainText("From the calculator");
   });
 
   test("has no accessibility violations with options open", async ({ page }) => {
-    await page.goto("/en/?service=moving&size=45&addons=oven,windows:3");
+    await page.goto("/en/price-calculator/?service=moving&size=45&addons=oven,windows:3");
     const results = await new AxeBuilder({ page })
       .include("#calculator")
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

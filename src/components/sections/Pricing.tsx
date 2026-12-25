@@ -1,3 +1,4 @@
+import { routes } from "@/i18n/routes";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
@@ -48,7 +49,7 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
               <tr key={row.service} className="border-line border-t">
                 <th scope="row" className="text-deep px-4 py-4 font-bold">
                   <a
-                    href={`#included-${row.service}`}
+                    href={`${routes.services[locale]}#${row.service}`}
                     className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
                   >
                     {t.services.items[row.service].title}

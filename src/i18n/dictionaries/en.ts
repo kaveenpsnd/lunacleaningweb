@@ -213,16 +213,10 @@ export const en: Dictionary = {
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Questions and answers",
+    title: "Practical questions",
+    pricesNote: "Questions about prices and the household tax credit are on the {link}.",
+    pricesLink: "price calculator page",
     items: [
-      {
-        q: "Can I get the household tax credit for the cleaning?",
-        a: "Yes, if you pay taxes in Finland and order the cleaning for your own home or holiday home. {register} In 2026–2027 the credit is 40% of the labour cost, with a €150 own share and a maximum of €2,100 per person.",
-      },
-      {
-        q: "How do I claim the credit?",
-        a: "Our invoice shows the labour cost separately. You can claim it in MyTax (OmaVero) during the year, or later on your pre-completed tax return. The payment date decides the tax year.",
-      },
       { q: "Do you bring your own cleaning equipment and products?", a: "{supplies}" },
       {
         q: "Do I need to be at home during the cleaning?",
@@ -241,6 +235,37 @@ export const en: Dictionary = {
         q: "What should I do before a move-out cleaning?",
         a: "Empty the home, cupboards and fridge, and defrost the freezer. Window cleaning, the oven and the sauna are booked separately.",
       },
+    ],
+  },
+  calcFaq: {
+    eyebrow: "Prices and the tax credit",
+    title: "Questions about the price",
+    items: [
+      {
+        q: "How is the estimate worked out?",
+        a: "The estimate is the hourly rate times the hours. We suggest hours based on the size of your home, and you can change them. Add-ons are priced by the time they take, at the same hourly rate. All prices include 25.5% VAT.",
+      },
+      {
+        q: "Is the estimate the final price?",
+        a: "No. The calculator gives a preliminary estimate. We confirm the final price before the cleaning, once we know the size of your home and what you would like done.",
+      },
+      {
+        q: "Can I get the household tax credit for the cleaning?",
+        a: "Yes, if you pay taxes in Finland and order the cleaning for your own home or holiday home. {register} In 2026–2027 the credit is 40% of the labour cost, with a €150 own share and a maximum of €2,100 per person.",
+      },
+      {
+        q: "Why does a single small job show no credit?",
+        a: "The credit has a €150 own share each year. If your labour costs for the year stay small, 40% of them does not exceed it. Other household work you pay for in the same year counts toward the same total, though.",
+      },
+      {
+        q: "What counts toward the credit?",
+        a: "Only the labour cost. With us the whole hourly rate is labour, add-ons included, because they are priced by the time they take. Travel costs do not count.",
+      },
+      {
+        q: "How do I claim the credit?",
+        a: "Our invoice shows the labour cost separately. You can claim it in MyTax (OmaVero) during the year, or later on your pre-completed tax return. The payment date decides the tax year.",
+      },
+      { q: "Is there a travel fee?", a: "{travel}" },
     ],
   },
   calculator: {
@@ -347,6 +372,79 @@ export const en: Dictionary = {
     notConfigured:
       "Online quote requests aren't switched on yet. Please call or email us and mention the details above.",
     retry: "Try again",
+  },
+  nav: {
+    label: "Main menu",
+    menu: "Menu",
+    home: "Home",
+    services: "Services",
+    calculator: "Price calculator",
+    about: "About",
+    faq: "FAQ",
+    faqShort: "FAQ",
+    contact: "Contact",
+    footerTitle: "Pages",
+  },
+  pages: {
+    services: {
+      title: "Services and prices",
+      lead: "Regular home cleaning, move-out cleaning and window cleaning in Pori. See the task list and hourly rate for each service.",
+      description:
+        "Home, move-out and window cleaning in Pori: room-by-room task lists, add-ons and hourly rates incl. VAT.",
+    },
+    calculator: {
+      title: "Price calculator",
+      lead: "Estimate the price of your cleaning and see what the household tax credit does to it. No contact details needed.",
+      description:
+        "Estimate the price of home, move-out or window cleaning in Pori and see the price after the household tax credit.",
+    },
+    about: {
+      title: "About us",
+      lead: "A small, dedicated cleaning team from Pori.",
+      description:
+        "Luna Home Cleaning is a small cleaning team in Pori. Read our promises, satisfaction guarantee and service area.",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      lead: "Answers to practical questions about cleaning, keys, pets and cancellations.",
+      description:
+        "FAQ for Luna Home Cleaning: equipment, keys, pets, cancellations and move-out cleaning.",
+    },
+    contact: {
+      title: "Contact and quote request",
+      lead: "Request a free quote, or reach us by phone, WhatsApp or email.",
+      description:
+        "Request a free quote for home, move-out or window cleaning in Pori. We reply within 24 hours on business days.",
+    },
+  },
+  home: {
+    readMore: "Read more",
+    allServices: "All services and task lists",
+    aboutTitle: "A small team that cares about your home",
+    aboutBody:
+      "We are a small, dedicated cleaning team committed to providing reliable and personal cleaning services.",
+    aboutLink: "Meet the team",
+    quoteTitle: "Ready for a clean home?",
+    quoteBody: "Send a quote request and we will reply {response}.",
+    quoteButton: "Request a free quote",
+    quoteOr: "or call",
+  },
+  serviceDetail: {
+    calculate: "Calculate the price for this service",
+    quote: "Request a quote",
+    included: "What's included",
+  },
+  contactPage: {
+    eyebrow: "Other ways to reach us",
+    title: "Call, message or email",
+    phone: "Phone",
+    whatsapp: "WhatsApp",
+    whatsappAction: "Send a message on WhatsApp",
+    email: "Email",
+    responseTitle: "Reply time",
+    response: "We reply to quote requests {response}.",
+    cancellationTitle: "Cancellations",
+    areaTitle: "Service area",
   },
   terms: {
     response: "within 24 hours on business days",

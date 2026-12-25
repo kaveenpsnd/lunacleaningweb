@@ -1,3 +1,4 @@
+import { routes } from "@/i18n/routes";
 import { business, whatsappLink } from "@/config/business";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -34,7 +35,7 @@ export function MobileBar({ locale, t }: { locale: Locale; t: Dictionary }) {
           </a>
         </li>
         <li className="flex flex-1">
-          <a href={`/${locale}/#quote`} className={`${item} bg-moon text-deep`}>
+          <a href={`${routes.contact[locale]}#quote`} className={`${item} bg-moon text-deep`}>
             <QuoteIcon className="size-5 shrink-0" />
             {t.contact.quote}
           </a>

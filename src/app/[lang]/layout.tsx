@@ -37,7 +37,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer t={t} />
+        <Footer locale={lang} t={t} />
         <MobileBar locale={lang} t={t} />
       </body>
     </html>

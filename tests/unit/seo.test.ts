@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pricing } from "@/config/pricing";
-import { counterpart } from "@/i18n/routes";
+import { contentPages, counterpart, pageForSlug, routes, slugOf } from "@/i18n/routes";
 import { cleaningServiceJsonLd, jsonLdScript } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -13,6 +13,24 @@ describe("language counterparts", () => {
     expect(counterpart("/fi/tietosuojaseloste/", "en")).toBe("/en/privacy/");
     expect(counterpart("/en/privacy", "fi")).toBe("/fi/tietosuojaseloste/");
     expect(counterpart("/somewhere/else/", "fi")).toBe("/fi/");
+    expect(counterpart("/fi/hintalaskuri/", "en")).toBe("/en/price-calculator/");
+    expect(counterpart("/en/contact/", "fi")).toBe("/fi/yhteystiedot/");
+  });
+});
+
+describe("page slugs", () => {
+  it("finds each content page from its slug in its own language only", () => {
+    for (const page of contentPages) {
+      expect(pageForSlug("fi", slugOf(page, "fi"))).toBe(page);
+      expect(pageForSlug("en", slugOf(page, "en"))).toBe(page);
+    }
+    expect(pageForSlug("en", "palvelut")).toBeUndefined();
+    expect(slugOf("home", "fi")).toBe("");
+  });
+
+  it("gives every page a distinct address in each language", () => {
+    const all = Object.values(routes).flatMap((paths) => [paths.fi, paths.en]);
+    expect(new Set(all).size).toBe(all.length);
   });
 });
 

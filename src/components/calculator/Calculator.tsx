@@ -1,5 +1,6 @@
 "use client";
 
+import { routes } from "@/i18n/routes";
 import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
@@ -126,8 +127,9 @@ function CalculatorForm({ locale, t, serviceNames, search }: Props & { search: s
     return () => window.clearTimeout(timer);
   }, [announcement]);
 
+  // The quote form is on the Contact page; the choices travel in the address.
   const quoteHref = estimate
-    ? `?${selectionToQuery(toEstimateInput(state, pricing))}#quote`
+    ? `${routes.contact[locale]}?${selectionToQuery(toEstimateInput(state, pricing))}#quote`
     : undefined;
   const sizeId = `${ids}-size`;
   const sizeHintId = `${ids}-size-hint`;

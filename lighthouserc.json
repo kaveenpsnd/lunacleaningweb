@@ -2,7 +2,22 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "url": ["/fi/", "/en/", "/fi/tietosuojaseloste/", "/en/privacy/"],
+      "url": [
+        "/fi/",
+        "/en/",
+        "/fi/palvelut/",
+        "/en/services/",
+        "/fi/hintalaskuri/",
+        "/en/price-calculator/",
+        "/fi/meista/",
+        "/en/about/",
+        "/fi/usein-kysyttya/",
+        "/en/faq/",
+        "/fi/yhteystiedot/",
+        "/en/contact/",
+        "/fi/tietosuojaseloste/",
+        "/en/privacy/"
+      ],
       "numberOfRuns": 3
     },
     "assert": {
