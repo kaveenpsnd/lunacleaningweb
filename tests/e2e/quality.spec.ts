@@ -190,3 +190,24 @@ test("the phone menu opens without JavaScript", async ({ browser }) => {
   await expect(menu.getByRole("link")).toHaveCount(6);
   await context.close();
 });
+
+test.describe("unconfirmed client details", () => {
+  for (const path of PAGES) {
+    test(`${path} shows no placeholders`, async ({ page }) => {
+      await page.goto(path);
+      // Missing details are left out, never shown as a lilac [placeholder].
+      await expect(page.locator(".bg-placeholder")).toHaveCount(0);
+      await expect(page.locator("body")).not.toContainText("0000000-0");
+    });
+  }
+
+  test("the header and footer show the logo", async ({ page }) => {
+    await page.goto("/en/");
+    await expect(
+      page.getByRole("banner").getByRole("img", { name: "Luna cleaning service" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("contentinfo").getByRole("img", { name: "Luna cleaning service" }),
+    ).toBeVisible();
+  });
+});

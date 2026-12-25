@@ -1,9 +1,11 @@
 // Privacy notice (tietosuojaseloste) for the quote form and the site, in both languages.
 // A template based on the compliance research, not legal advice: the client should review it
-// before launch. Slots in {braces} are filled by the page with placeholders or business details.
+// before launch. Slots in {braces} are filled by the page with business details. While a detail
+// is unconfirmed, the page shows a paragraph's `fallback` instead, or leaves the paragraph out.
 import type { Text } from "./included";
 
-export type PrivacySection = { id: string; title: Text; body: Text[]; list?: Text[] };
+export type PrivacyText = Text & { fallback?: Text };
+export type PrivacySection = { id: string; title: Text; body: PrivacyText[]; list?: Text[] };
 
 export const privacyUpdated = "2026-12-19";
 
@@ -15,6 +17,10 @@ export const privacySections: PrivacySection[] = [
       {
         fi: "{name}, Y-tunnus {businessId}. Tietosuojaa koskevat kysymykset: {email}, {phone}.",
         en: "{name}, business ID (Y-tunnus) {businessId}. Questions about your data: {email}, {phone}.",
+        fallback: {
+          fi: "{name}. Tietosuojaa koskevat kysymykset: {email}, {phone}.",
+          en: "{name}. Questions about your data: {email}, {phone}.",
+        },
       },
     ],
   },
@@ -57,10 +63,18 @@ export const privacySections: PrivacySection[] = [
       {
         fi: "Lomake lähetetään Web3Forms-palvelun (web3forms.com) kautta, joka välittää sen sähköpostiimme. Sähköpostimme säilyttää {emailProvider}. Sivusto toimii Cloudflaren palvelimilla, jotka voivat tallentaa teknisiä lokitietoja, kuten IP-osoitteen, tietoturvan vuoksi.",
         en: "The form is sent through Web3Forms (web3forms.com), which forwards it to our email. Our email is stored by {emailProvider}. The site runs on Cloudflare's servers, which may keep technical logs such as IP addresses for security.",
+        fallback: {
+          fi: "Lomake lähetetään Web3Forms-palvelun (web3forms.com) kautta, joka välittää sen sähköpostiimme. Sivusto toimii Cloudflaren palvelimilla, jotka voivat tallentaa teknisiä lokitietoja, kuten IP-osoitteen, tietoturvan vuoksi.",
+          en: "The form is sent through Web3Forms (web3forms.com), which forwards it to our email. The site runs on Cloudflare's servers, which may keep technical logs such as IP addresses for security.",
+        },
       },
       {
         fi: "Osa näistä palveluista voi käsitellä tietoja EU:n ja ETA:n ulkopuolella. Siirrot perustuvat {transfers}.",
         en: "Some of these services may handle data outside the EU and EEA. Such transfers rely on {transfers}.",
+        fallback: {
+          fi: "Osa näistä palveluista voi käsitellä tietoja EU:n ja ETA:n ulkopuolella.",
+          en: "Some of these services may handle data outside the EU and EEA.",
+        },
       },
     ],
   },
@@ -71,6 +85,10 @@ export const privacySections: PrivacySection[] = [
       {
         fi: "Tarjouspyynnöt säilytetään {retention}. Asiakkaiden laskutustiedot säilytetään kirjanpitolain mukaan kuusi vuotta.",
         en: "Quote requests are kept for {retention}. Customer invoicing records are kept for six years, as the Finnish Accounting Act requires.",
+        fallback: {
+          fi: "Asiakkaiden laskutustiedot säilytetään kirjanpitolain mukaan kuusi vuotta.",
+          en: "Customer invoicing records are kept for six years, as the Finnish Accounting Act requires.",
+        },
       },
     ],
   },

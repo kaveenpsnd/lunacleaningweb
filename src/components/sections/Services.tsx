@@ -45,9 +45,11 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                   </span>
                   <span className="text-muted text-base">{t.services.perHourVat}</span>
                 </p>
-                <p className="text-muted text-base">
-                  {fill(t.services.typical, { hours: typicalHours(service, t) })}
-                </p>
+                {typicalHours(service) && (
+                  <p className="text-muted text-base">
+                    {fill(t.services.typical, { hours: typicalHours(service) })}
+                  </p>
+                )}
                 <a
                   href={`${routes.services[locale]}#${service}`}
                   className="text-deep mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"

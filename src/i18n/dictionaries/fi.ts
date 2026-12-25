@@ -11,7 +11,7 @@ export const fi = {
     noScript:
       "Hintalaskuri ja tarjouslomake tarvitsevat JavaScriptin. Voit myös soittaa tai lähettää sähköpostia: yhteystiedot ovat sivun alalaidassa.",
     skipToContent: "Siirry sisältöön",
-    logoDescriptor: "kotisiivous",
+    logoAlt: "Luna-siivouspalvelu",
     homeLink: "etusivu",
     placeholderNote: "Paikkamerkki, odottaa asiakkaan tietoa",
   },
@@ -58,6 +58,14 @@ export const fi = {
       sameCleaner: {
         title: "Aina sama tuttu siivooja",
         body: "Asioit suoraan niiden ihmisten kanssa, jotka huolehtivat kodistasi.",
+      },
+      reply: {
+        title: "Vastaus 24 tunnissa",
+        body: "Vastaamme tarjouspyyntöihin arkipäivisin 24 tunnin sisällä.",
+      },
+      local: {
+        title: "Paikallinen Porissa",
+        body: "Pieni porilainen tiimi. Yli 20 km:n matkoista sovitaan etukäteen.",
       },
       noLockIn: {
         title: "Ei sitoutumista",
@@ -120,6 +128,7 @@ export const fi = {
     addonsBody:
       "Uuni, jääkaappi, mikroaaltouuni, sauna ja ikkunat hinnoitellaan käytetyn ajan mukaan samalla tuntihinnalla.",
     suppliesTitle: "Tarvikkeet ja matkat",
+    travelTitle: "Matkat",
     suppliesBody: "{supplies} {travel}",
     note: "*Suuntaa-antava hinta, kun vuoden 150 €:n omavastuu on täyttynyt. Laskuri näyttää oman arviosi. Vahvistamme lopullisen hinnan ennen siivousta.",
   },

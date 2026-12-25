@@ -1,7 +1,6 @@
-import { FieldText, Placeholder } from "@/components/ui/Placeholder";
 import { fill } from "@/components/ui/fill";
 import { business } from "@/config/business";
-import { privacySections, privacyUpdated } from "@/content/privacy";
+import { privacySections, privacyUpdated, type PrivacyText } from "@/content/privacy";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
@@ -10,22 +9,30 @@ export function PrivacyPage({ locale, t }: { locale: Locale; t: Dictionary }) {
   const date = new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : "en-GB", {
     dateStyle: "long",
   }).format(new Date(privacyUpdated));
-  const slots = {
+  const c = business.confirmed;
+  const link = "text-deep underline underline-offset-4";
+  // null: not confirmed yet, so the paragraph's fallback wording is used instead.
+  const slots: Record<string, React.ReactNode | null> = {
     name: business.legalName.value,
-    businessId: <FieldText field={business.businessId} />,
+    businessId: business.businessId.placeholder ? null : business.businessId.value,
     email: (
-      <a href={`mailto:${business.email.value}`} className="text-deep underline underline-offset-4">
-        <FieldText field={business.email} />
+      <a href={`mailto:${business.email.value}`} className={link}>
+        {business.email.value}
       </a>
     ),
     phone: (
-      <a href={`tel:${business.phoneE164}`} className="text-deep underline underline-offset-4">
-        <FieldText field={business.phoneDisplay} />
+      <a href={`tel:${business.phoneE164}`} className={link}>
+        {business.phoneDisplay.value}
       </a>
     ),
-    emailProvider: <Placeholder>{p.emailProvider}</Placeholder>,
-    transfers: <Placeholder>{p.transfers}</Placeholder>,
-    retention: <Placeholder>{p.retention}</Placeholder>,
+    emailProvider: c.privacyEmailProvider ? p.emailProvider : null,
+    transfers: c.privacyTransfers ? p.transfers : null,
+    retention: c.privacyRetention ? p.retention : null,
+  };
+  const textFor = (text: PrivacyText): string | null => {
+    const missing = [...text[locale].matchAll(/\{(\w+)\}/g)].some(([, n]) => slots[n] === null);
+    if (!missing) return text[locale];
+    return text.fallback ? text.fallback[locale] : null;
   };
 
   return (
@@ -66,11 +73,16 @@ export function PrivacyPage({ locale, t }: { locale: Locale; t: Dictionary }) {
           <h2 id={`${section.id}-title`} className="font-display text-deep text-2xl font-semibold">
             {index + 1}. {section.title[locale]}
           </h2>
-          {section.body.map((paragraph) => (
-            <p key={paragraph.en} className="mt-3">
-              {fill(paragraph[locale], slots)}
-            </p>
-          ))}
+          {section.body.map((paragraph) => {
+            const text = textFor(paragraph);
+            return (
+              text && (
+                <p key={paragraph.en} className="mt-3">
+                  {fill(text, slots)}
+                </p>
+              )
+            );
+          })}
           {section.list && (
             <ul className="mt-3 list-disc space-y-1 pl-6">
               {section.list.map((item) => (

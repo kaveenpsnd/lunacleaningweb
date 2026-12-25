@@ -16,6 +16,24 @@ export const business = {
   whatsappNumber: "3584577354985", // same number as the phone; digits only for wa.me links
   email: { value: "infolunasiivous@gmail.com", placeholder: false },
   city: { value: "Pori", placeholder: false },
+  /**
+   * Details the client has not confirmed yet. While a value is false (or null), the site
+   * leaves out every sentence, question or badge that depends on it, rather than showing
+   * a placeholder. When the client confirms one, write the real text in the dictionaries
+   * (`placeholders` keys) and flip it here. See docs/launch-checklist.md.
+   */
+  confirmed: {
+    insurer: false, // liability insurance and the insurer's name
+    noLockInTerms: false,
+    supplies: false, // whether products and a vacuum cleaner are included
+    keyPolicy: false,
+    petPolicy: false,
+    minimumVisit: false,
+    // Privacy notice details: the client must supply these before launch.
+    privacyEmailProvider: false,
+    privacyTransfers: false,
+    privacyRetention: false,
+  },
   /** Finnish business register search, where anyone can check the Y-tunnus. */
   ytjUrl: "https://tietopalvelu.ytj.fi/",
 } as const;

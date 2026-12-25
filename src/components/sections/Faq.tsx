@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
 import { business } from "@/config/business";
@@ -7,22 +6,29 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 
 type Item = { q: string; a: string };
 
-/** The values FAQ answers can use: placeholders until the client confirms them. */
-function answerSlots(t: Dictionary) {
+/**
+ * The values FAQ answers can use. `null` means the client hasn't confirmed it yet:
+ * a question whose answer rests on it is left out, and an optional extra sentence is dropped.
+ */
+function answerSlots(t: Dictionary): Record<string, string | null> {
   const p = t.placeholders;
+  const c = business.confirmed;
   return {
-    supplies: <Placeholder>{p.supplies}</Placeholder>,
-    keys: <Placeholder>{p.keys}</Placeholder>,
-    pets: <Placeholder>{p.pets}</Placeholder>,
+    supplies: c.supplies ? p.supplies : null,
+    keys: c.keyPolicy ? p.keys : "",
+    pets: c.petPolicy ? p.pets : null,
     cancellation: t.terms.cancellation,
-    register: business.prepaymentRegisterConfirmed ? (
-      t.terms.register
-    ) : (
-      <Placeholder>{t.terms.register}</Placeholder>
-    ),
-    insurance: <Placeholder>{p.insurance}</Placeholder>,
+    register: business.prepaymentRegisterConfirmed ? t.terms.register : "",
+    insurance: c.insurer ? p.insurance : null,
     travel: t.about.travel,
   };
+}
+
+/** Questions whose answers depend on something not confirmed yet are hidden. */
+export function visibleItems<T extends Item>(items: T[], slots: Record<string, string | null>) {
+  return items.filter(
+    (item) => ![...item.a.matchAll(/\{(\w+)\}/g)].some(([, name]) => slots[name] === null),
+  );
 }
 
 type Props = {
@@ -41,7 +47,7 @@ export function Faq({ id, eyebrow, title, items, t, note, tone }: Props) {
   return (
     <Section id={id} eyebrow={eyebrow} title={title} tone={tone}>
       <div className="max-w-[760px] space-y-3">
-        {items.map((item) => (
+        {visibleItems(items, slots).map((item) => (
           <details key={item.q} className="group rounded-card bg-card ring-line ring-1">
             <summary className="rounded-card text-deep flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 py-3 font-bold [&::-webkit-details-marker]:hidden">
               <span className="flex-1">{item.q}</span>

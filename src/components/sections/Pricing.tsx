@@ -1,5 +1,5 @@
 import { routes } from "@/i18n/routes";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { business } from "@/config/business";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
 import { pricing } from "@/config/pricing";
@@ -10,6 +10,9 @@ import { fromPrices } from "@/lib/pricing/from-prices";
 
 export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
   const rows = fromPrices(pricing);
+  // The minimum visit length and what's included are left out until the client confirms them.
+  const showMinimum = business.confirmed.minimumVisit;
+  const showSupplies = business.confirmed.supplies;
   return (
     <Section
       id="pricing"
@@ -39,9 +42,11 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
               <th scope="col" className="px-4 py-3 font-bold">
                 {t.pricing.afterCredit}
               </th>
-              <th scope="col" className="px-4 py-3 font-bold">
-                {t.pricing.minimum}
-              </th>
+              {showMinimum && (
+                <th scope="col" className="px-4 py-3 font-bold">
+                  {t.pricing.minimum}
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -64,10 +69,11 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <td className="text-muted px-4 py-4">
                   ~{formatPrice(row.afterCreditHourlyCents / 100, locale)}
                 </td>
-                <td className="text-muted px-4 py-4">
-                  {t.pricing.hours.replace("{hours}", String(pricing.minHours))}{" "}
-                  <Placeholder>{t.placeholders.minimum}</Placeholder>
-                </td>
+                {showMinimum && (
+                  <td className="text-muted px-4 py-4">
+                    {t.pricing.hours.replace("{hours}", String(pricing.minHours))}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -79,12 +85,16 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
           <p className="text-muted mt-1 text-base">{t.pricing.addonsBody}</p>
         </div>
         <div className="rounded-card bg-sage p-5">
-          <h3 className="text-deep font-bold">{t.pricing.suppliesTitle}</h3>
+          <h3 className="text-deep font-bold">
+            {showSupplies ? t.pricing.suppliesTitle : t.pricing.travelTitle}
+          </h3>
           <p className="text-muted mt-1 text-base">
-            {fill(t.pricing.suppliesBody, {
-              supplies: <Placeholder>{t.placeholders.supplies}</Placeholder>,
-              travel: t.about.travel,
-            })}
+            {showSupplies
+              ? fill(t.pricing.suppliesBody, {
+                  supplies: t.placeholders.supplies,
+                  travel: t.about.travel,
+                })
+              : t.about.travel}
           </p>
         </div>
       </div>

@@ -12,14 +12,19 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="mx-auto flex max-w-[1120px] items-center gap-2 px-5 py-3 sm:gap-3 sm:px-8">
         <a
           href={routes.home[locale]}
-          className="rounded-control mr-auto flex min-h-11 items-baseline gap-2"
+          className="rounded-control mr-auto flex min-h-11 items-center"
         >
-          <span className="font-display text-deep text-[1.75rem] leading-none font-semibold">
-            luna
-          </span>
-          <span className="text-muted hidden text-xs font-medium tracking-[0.08em] uppercase min-[400px]:inline lg:hidden xl:inline">
-            {t.common.logoDescriptor}
-          </span>
+          {/* Static export serves images as they are, so a plain img is right here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-320.webp"
+            srcSet="/images/logo-320.webp 320w, /images/logo-480.webp 480w"
+            sizes="150px"
+            width={150}
+            height={48}
+            alt={t.common.logoAlt}
+            className="h-11 w-auto sm:h-12"
+          />
           <span className="sr-only">, {t.common.homeLink}</span>
         </a>
 

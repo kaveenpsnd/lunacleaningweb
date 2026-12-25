@@ -107,7 +107,10 @@ Phases:
 - No tracking cookies, so no cookie banner. Cloudflare Web Analytics is fine.
 - WCAG 2.2 AA, 44×44 px touch targets, Finnish text must wrap without clipping.
 
-## Missing client content (use placeholders)
+## Missing client content
+
+- **No visible placeholders (decided 2026-12-25).** Chamika asked to remove every detail we don't have from the pages. Unconfirmed items are flags in `business.confirmed` (and `businessId.placeholder`, `prepaymentRegisterConfirmed`) in `src/config/business.ts`; while a flag is off, the site leaves out the badge, FAQ question, table column or sentence that needs it. The privacy notice uses each paragraph's `fallback` wording. To add a detail: write the text in the dictionaries (`placeholders`), then flip the flag. An e2e test fails if any page shows a lilac placeholder.
+- **Logo (received 2026-12-25):** `public/images/logo-320.webp` / `logo-480.webp` (trimmed, transparent), in the header and on a white card in the footer. Favicon and app icons use the logo's two leaves; the share image carries the logo.
 
 - **Site address:** `src/config/site.ts` uses a placeholder domain until the client's is known (or set `NEXT_PUBLIC_SITE_URL` at build). Canonicals, hreflang, sitemap and JSON-LD use it.
 - **Privacy notice placeholders** (`src/content/privacy.ts`, dictionaries): email provider, transfer safeguards, retention period. The client must review the notice before launch.

@@ -11,7 +11,7 @@ export const en: Dictionary = {
     noScript:
       "The calculator and the quote form need JavaScript. You can also call or email us: the details are at the bottom of the page.",
     skipToContent: "Skip to content",
-    logoDescriptor: "home cleaning",
+    logoAlt: "Luna cleaning service",
     homeLink: "home page",
     placeholderNote: "Placeholder, waiting for client details",
   },
@@ -58,6 +58,14 @@ export const en: Dictionary = {
       sameCleaner: {
         title: "The same familiar cleaner",
         body: "You deal directly with the people who take care of your home.",
+      },
+      reply: {
+        title: "Reply within 24 hours",
+        body: "We answer quote requests within 24 hours on business days.",
+      },
+      local: {
+        title: "Local in Pori",
+        body: "A small team based in Pori. Trips beyond 20 km are agreed in advance.",
       },
       noLockIn: { title: "No lock-in", body: "Pause or stop whenever you like. {terms}" },
     },
@@ -117,6 +125,7 @@ export const en: Dictionary = {
     addonsBody:
       "The oven, fridge, microwave, sauna and windows are priced by the time they take, at the same hourly rate.",
     suppliesTitle: "Supplies and travel",
+    travelTitle: "Travel",
     suppliesBody: "{supplies} {travel}",
     note: "*Indicative price once your yearly €150 own share is used up. The calculator shows your own estimate. We confirm the final price before the cleaning.",
   },
