@@ -213,16 +213,10 @@ export const fi = {
   },
   faq: {
     eyebrow: "Usein kysyttyä",
-    title: "Kysymyksiä ja vastauksia",
+    title: "Käytännön kysymyksiä",
+    pricesNote: "Hintaan ja kotitalousvähennykseen liittyvät kysymykset löydät {link}.",
+    pricesLink: "hintalaskurin sivulta",
     items: [
-      {
-        q: "Saanko siivouksesta kotitalousvähennyksen?",
-        a: "Kyllä, jos maksat veroja Suomessa ja tilaat siivouksen omaan kotiisi tai vapaa-ajan asuntoosi. {register} Vuosina 2026–2027 vähennys on 40 % työn osuudesta, omavastuu 150 € ja enimmäismäärä 2 100 € henkilöä kohden.",
-      },
-      {
-        q: "Miten haen vähennystä?",
-        a: "Laskullamme työn osuus on eritelty. Voit hakea vähennystä OmaVerossa jo vuoden aikana tai myöhemmin esitäytetyllä veroilmoituksella. Laskun maksupäivä ratkaisee verovuoden.",
-      },
       { q: "Tuotteko omat siivousvälineet ja -aineet?", a: "{supplies}" },
       {
         q: "Pitääkö minun olla kotona siivouksen aikana?",
@@ -244,6 +238,37 @@ export const fi = {
         q: "Mitä minun pitää tehdä ennen muuttosiivousta?",
         a: "Tyhjennä asunto, kaapit ja jääkaappi. Pakastimen pitää olla sulatettu. Ikkunanpesu, uuni ja sauna tilataan erikseen.",
       },
+    ],
+  },
+  calcFaq: {
+    eyebrow: "Hinnat ja vähennys",
+    title: "Kysymyksiä hinnasta",
+    items: [
+      {
+        q: "Miten hinta-arvio lasketaan?",
+        a: "Arvio on tuntihinta kerrottuna tunneilla. Ehdotamme tunnit kodin koon mukaan, ja voit muuttaa niitä. Lisäpalvelut hinnoitellaan käytetyn ajan mukaan samalla tuntihinnalla. Kaikki hinnat sisältävät arvonlisäveron 25,5 %.",
+      },
+      {
+        q: "Onko arvio lopullinen hinta?",
+        a: "Ei. Laskurin luku on alustava arvio. Vahvistamme lopullisen hinnan ennen siivousta, kun tiedämme kotisi koon ja toiveesi.",
+      },
+      {
+        q: "Saanko siivouksesta kotitalousvähennyksen?",
+        a: "Kyllä, jos maksat veroja Suomessa ja tilaat siivouksen omaan kotiisi tai vapaa-ajan asuntoosi. {register} Vuosina 2026–2027 vähennys on 40 % työn osuudesta, omavastuu 150 € ja enimmäismäärä 2 100 € henkilöä kohden.",
+      },
+      {
+        q: "Miksi yksittäinen pieni siivous ei näytä vähennystä?",
+        a: "Vähennyksessä on 150 €:n vuotuinen omavastuu. Jos vuoden työn osuus jää pieneksi, sen 40 % ei ylitä omavastuuta. Muut samana vuonna teetetyt kotitaloustyöt kerryttävät kuitenkin samaa summaa.",
+      },
+      {
+        q: "Mikä kerryttää vähennystä?",
+        a: "Vain työn osuus. Meillä koko tuntihinta on työtä, myös lisäpalvelut, koska ne hinnoitellaan käytetyn ajan mukaan. Matkakulut eivät kerrytä vähennystä.",
+      },
+      {
+        q: "Miten haen vähennystä?",
+        a: "Laskullamme työn osuus on eritelty. Voit hakea vähennystä OmaVerossa jo vuoden aikana tai myöhemmin esitäytetyllä veroilmoituksella. Laskun maksupäivä ratkaisee verovuoden.",
+      },
+      { q: "Peritäänkö matkakuluja?", a: "{travel}" },
     ],
   },
   calculator: {
@@ -350,6 +375,79 @@ export const fi = {
     notConfigured:
       "Sähköiset tarjouspyynnöt eivät ole vielä käytössä. Soita tai lähetä sähköpostia ja kerro yllä olevat tiedot.",
     retry: "Yritä uudelleen",
+  },
+  nav: {
+    label: "Päävalikko",
+    menu: "Valikko",
+    home: "Etusivu",
+    services: "Palvelut",
+    calculator: "Hintalaskuri",
+    about: "Meistä",
+    faq: "Usein kysyttyä",
+    faqShort: "UKK",
+    contact: "Yhteystiedot",
+    footerTitle: "Sivut",
+  },
+  pages: {
+    services: {
+      title: "Palvelut ja hinnat",
+      lead: "Säännöllinen kotisiivous, muuttosiivous ja ikkunanpesu Porissa. Näet jokaisen palvelun tehtävälistan ja tuntihinnan.",
+      description:
+        "Kotisiivous, muuttosiivous ja ikkunanpesu Porissa: tehtävälistat huoneittain, lisäpalvelut ja tuntihinnat sis. ALV.",
+    },
+    calculator: {
+      title: "Hintalaskuri",
+      lead: "Laske siivouksen hinta-arvio ja kotitalousvähennyksen vaikutus. Yhteystietoja ei tarvita.",
+      description:
+        "Laske kotisiivouksen, muuttosiivouksen tai ikkunanpesun hinta-arvio Porissa ja näe hinta kotitalousvähennyksen jälkeen.",
+    },
+    about: {
+      title: "Meistä",
+      lead: "Pieni ja omistautunut siivoustiimi Porista.",
+      description:
+        "Luna-siivouspalvelu on pieni porilainen siivoustiimi. Lue lupauksemme, tyytyväisyystakuu ja palvelualue.",
+    },
+    faq: {
+      title: "Usein kysyttyä",
+      lead: "Vastauksia käytännön kysymyksiin siivouksesta, avaimista, lemmikeistä ja peruutuksista.",
+      description:
+        "Usein kysyttyä Luna-siivouspalvelusta: siivousvälineet, avaimet, lemmikit, peruutukset ja muuttosiivous.",
+    },
+    contact: {
+      title: "Yhteystiedot ja tarjouspyyntö",
+      lead: "Pyydä ilmainen tarjous tai ota yhteyttä puhelimella, WhatsAppilla tai sähköpostilla.",
+      description:
+        "Pyydä ilmainen tarjous kotisiivouksesta, muuttosiivouksesta tai ikkunanpesusta Porissa. Vastaamme 24 tunnin kuluessa arkipäivinä.",
+    },
+  },
+  home: {
+    readMore: "Lue lisää",
+    allServices: "Kaikki palvelut ja tehtävälistat",
+    aboutTitle: "Pieni tiimi, joka välittää kodistasi",
+    aboutBody:
+      "Olemme pieni ja omistautunut siivoustiimi, joka tarjoaa luotettavaa ja henkilökohtaista palvelua.",
+    aboutLink: "Tutustu meihin",
+    quoteTitle: "Valmis siistiin kotiin?",
+    quoteBody: "Lähetä tarjouspyyntö, niin vastaamme {response}.",
+    quoteButton: "Pyydä ilmainen tarjous",
+    quoteOr: "tai soita",
+  },
+  serviceDetail: {
+    calculate: "Laske tämän palvelun hinta",
+    quote: "Pyydä tarjous",
+    included: "Mitä hintaan sisältyy",
+  },
+  contactPage: {
+    eyebrow: "Muut yhteystavat",
+    title: "Soita, viestitä tai lähetä sähköpostia",
+    phone: "Puhelin",
+    whatsapp: "WhatsApp",
+    whatsappAction: "Lähetä viesti WhatsAppissa",
+    email: "Sähköposti",
+    responseTitle: "Vastausaika",
+    response: "Vastaamme tarjouspyyntöihin {response}.",
+    cancellationTitle: "Peruutukset",
+    areaTitle: "Palvelualue",
   },
   terms: {
     response: "24 tunnin kuluessa arkipäivinä",

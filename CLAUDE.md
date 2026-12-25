@@ -58,24 +58,22 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
 
 ## Build plan (approved 2026-12-19; phases 1–7 done; launch checklist in `docs/launch-checklist.md`)
 
-Homepage order:
+**Site structure (decided 2026-12-25, replaces the one-page layout).** Seven pages in each language. Each piece of content has one home page, and other pages only link to it. Addresses are in `src/i18n/routes.ts`. The content pages are built by `src/app/[lang]/[page]/page.tsx`.
 
-1. Header
-2. Hero ("Laske hinta" as the primary button, "Pyydä tarjous" as secondary, from-price and after-credit price)
-3. Calculator
-4. Trust strip
-5. 3 service cards
-6. "What's included": 3 tabs, each with room accordions (✓ included, ○ add-on with time)
-7. Pricing table
-8. How it works
-9. Tax credit explainer
-10. About
-11. 2-step quote form (step 1: service, m², postal code; step 2: name, email, optional phone, notes), pre-filled from the calculator through URL params (no personal data in the URL)
-12. FAQ
-13. Footer (Y-tunnus, ytj.fi link, contact details, privacy notice)
-14. Sticky mobile bar: Soita · WhatsApp · Tarjouspyyntö
+| Page             | FI                       | EN                      | Holds                                                                                                                                                        |
+| ---------------- | ------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Home             | `/fi/`                   | `/en/`                  | Hero, calculator, trust strip, short service cards (to Services), how it works, about teaser, quote band                                                     |
+| Services         | `/fi/palvelut/`          | `/en/services/`         | One section per service (`#regular`, `#moving`, `#windows`): price, photo, room checklist, "Calculate" and "Request a quote" buttons; then the pricing table |
+| Price calculator | `/fi/hintalaskuri/`      | `/en/price-calculator/` | Calculator, tax credit explainer, price FAQ (`#price-faq`)                                                                                                   |
+| About            | `/fi/meista/`            | `/en/about/`            | Team text and portrait, five promises, guarantee, service area and travel fee                                                                                |
+| FAQ              | `/fi/usein-kysyttya/`    | `/en/faq/`              | Practical questions only; links to the price FAQ                                                                                                             |
+| Contact          | `/fi/yhteystiedot/`      | `/en/contact/`          | 2-step quote form (`#quote`), then phone, WhatsApp, email, reply time, cancellation                                                                          |
+| Privacy          | `/fi/tietosuojaseloste/` | `/en/privacy/`          | Privacy notice                                                                                                                                               |
 
-Pages: `/fi/`, `/en/`, `/fi/tietosuojaseloste/`, `/en/privacy/` and a 404 page.
+- The calculator is on Home and on its own page. Its "Request a quote" goes to Contact with the choices in the URL (no personal data).
+- Menu: desktop links from 1024 px; below that a native `<details>` menu button (works without JS). The sticky mobile bar (Soita · WhatsApp · Tarjouspyyntö) goes to Contact.
+- Price and tax questions live only on the calculator page; never repeat a question across pages.
+- Every page has its own title, description, hreflang pair and sitemap entry. A new page needs a route, dictionary texts (`pages`), tests and Lighthouse URLs.
 
 Phases:
 

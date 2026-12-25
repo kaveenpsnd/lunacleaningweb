@@ -1,6 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/fi/", "/en/", "/fi/tietosuojaseloste/", "/en/privacy/"];
+const PAGES = [
+  "/fi/",
+  "/en/",
+  "/fi/palvelut/",
+  "/en/services/",
+  "/fi/hintalaskuri/",
+  "/en/price-calculator/",
+  "/fi/meista/",
+  "/en/about/",
+  "/fi/usein-kysyttya/",
+  "/en/faq/",
+  "/fi/yhteystiedot/",
+  "/en/contact/",
+  "/fi/tietosuojaseloste/",
+  "/en/privacy/",
+];
 
 const sidewaysScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -35,7 +50,7 @@ test.describe("narrow screens and zoom", () => {
 });
 
 test("every visible link and button is at least 44 × 44 px", async ({ page }) => {
-  for (const path of ["/fi/", "/en/privacy/"]) {
+  for (const path of ["/fi/", "/en/services/", "/en/contact/", "/en/faq/", "/en/privacy/"]) {
     await page.goto(path);
     const small = await page.evaluate(() =>
       [
@@ -88,7 +103,7 @@ test("keyboard only: calculator to a sent quote request", async ({ page, isMobil
   const quoteLink = page.getByRole("link", { name: "Request a quote with this estimate" });
   await quoteLink.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#quote$/);
+  await expect(page).toHaveURL(/\/en\/contact\/\?.*#quote$/);
   // The form picks up the calculator's choices once the page has loaded.
   await expect(page.locator("#quote")).toContainText("From the calculator");
 
@@ -126,24 +141,52 @@ test("without JavaScript, prices and contact details still show", async ({ brows
   const page = await context.newPage();
   await page.goto("/fi/");
   await expect(page.locator("#calculator")).toContainText("100,50");
-  await expect(page.locator("#pricing tbody tr")).toHaveCount(3);
   await expect(page.locator("footer a[href^='tel:']")).toBeVisible();
   await expect(page.locator("noscript").first()).toBeAttached();
+  await page.goto("/fi/palvelut/");
+  await expect(page.locator("#pricing tbody tr")).toHaveCount(3);
   await context.close();
 });
 
 test("both languages have the same sections, and every after-credit price has the €150 note", async ({
   page,
 }) => {
-  const sections: string[][] = [];
-  for (const path of ["/fi/", "/en/"]) {
-    await page.goto(path);
-    sections.push(
-      await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id)),
-    );
-    const text = await page.locator("main").innerText();
-    expect(text).not.toMatch(/kustannusarvio/i);
-    expect(text).toMatch(/150/);
+  const pairs = [
+    ["/fi/", "/en/"],
+    ["/fi/palvelut/", "/en/services/"],
+    ["/fi/hintalaskuri/", "/en/price-calculator/"],
+    ["/fi/meista/", "/en/about/"],
+    ["/fi/usein-kysyttya/", "/en/faq/"],
+    ["/fi/yhteystiedot/", "/en/contact/"],
+  ];
+  for (const pair of pairs) {
+    const sections: string[][] = [];
+    for (const path of pair) {
+      await page.goto(path);
+      sections.push(
+        await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id)),
+      );
+      const text = await page.locator("main").innerText();
+      expect(text).not.toMatch(/kustannusarvio/i);
+      // Pages that show an after-credit price also say the €150 own share applies.
+      if (/(vähennyksen jälkeen|after the (household )?(tax )?credit)/i.test(text)) {
+        expect(text, path).toMatch(/150/);
+      }
+    }
+    expect(sections[0], pair.join(" vs ")).toEqual(sections[1]);
   }
-  expect(sections[0]).toEqual(sections[1]);
+});
+
+test("the phone menu opens without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 800 },
+  });
+  const page = await context.newPage();
+  await page.goto("/fi/");
+  const menu = page.getByRole("navigation", { name: "Päävalikko" }).filter({ visible: true });
+  await expect(menu).toHaveCount(0);
+  await page.getByText("Valikko", { exact: true }).click();
+  await expect(menu.getByRole("link")).toHaveCount(6);
+  await context.close();
 });

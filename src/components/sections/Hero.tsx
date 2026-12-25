@@ -1,3 +1,4 @@
+import { routes } from "@/i18n/routes";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Photo } from "@/components/ui/Photo";
 import { fill } from "@/components/ui/fill";
@@ -38,7 +39,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             <ButtonLink href="#calculator" variant="primaryOnDark">
               {t.hero.calculate}
             </ButtonLink>
-            <ButtonLink href="#quote" variant="secondaryOnDark">
+            <ButtonLink href={`${routes.contact[locale]}#quote`} variant="secondaryOnDark">
               {t.hero.requestQuote}
             </ButtonLink>
           </div>

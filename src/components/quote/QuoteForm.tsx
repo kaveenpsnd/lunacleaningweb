@@ -55,9 +55,11 @@ export function QuoteForm(props: Props) {
     () => window.location.search,
     () => "",
   );
-  return (
-    <Form key={search} selection={search ? queryToSelection(search, pricing) : null} {...props} />
-  );
+  const selection = search ? queryToSelection(search, pricing) : null;
+  // "Request a quote" on the Services page names only the service.
+  const named = new URLSearchParams(search).get("service");
+  const initialService = selection?.service ?? SERVICES.find((s) => s === named) ?? "regular";
+  return <Form key={search} selection={selection} initialService={initialService} {...props} />;
 }
 
 const input =
@@ -78,7 +80,8 @@ function Form({
   privacyHref,
   response,
   selection,
-}: Props & { selection: EstimateInput | null }) {
+  initialService,
+}: Props & { selection: EstimateInput | null; initialService: ServiceId }) {
   const ids = useId();
   const id = (name: string) => `${ids}-${name}`;
   const [step, setStep] = useState<1 | 2>(1);
@@ -101,8 +104,8 @@ function Form({
   } = useForm<QuoteValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      service: selection?.service ?? "regular",
-      size: selection?.size ?? DEFAULT_SIZE[selection?.service ?? "regular"],
+      service: initialService,
+      size: selection?.size ?? DEFAULT_SIZE[initialService],
       postalCode: "",
       name: "",
       email: "",
@@ -290,7 +293,7 @@ function Form({
                   type="radio"
                   value={s}
                   id={index === 0 ? id("service") : undefined}
-                  defaultChecked={s === (selection?.service ?? "regular")}
+                  defaultChecked={s === initialService}
                   {...register("service")}
                   className="sr-only"
                 />

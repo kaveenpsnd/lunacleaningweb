@@ -5,7 +5,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 
 export function About({ t }: { t: Dictionary }) {
   return (
-    <Section id="about" eyebrow={t.about.eyebrow} title={t.about.title}>
+    <Section id="team" title={t.about.title}>
       <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div>
           <figure>

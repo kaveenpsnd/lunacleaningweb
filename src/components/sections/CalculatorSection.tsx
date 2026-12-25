@@ -3,7 +3,16 @@ import { Section } from "@/components/ui/Section";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
-export function CalculatorSection({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function CalculatorSection({
+  locale,
+  t,
+  standalone = false,
+}: {
+  locale: Locale;
+  t: Dictionary;
+  /** On its own page the page heading already says "Price calculator". */
+  standalone?: boolean;
+}) {
   const serviceNames = {
     regular: t.services.items.regular.title,
     moving: t.services.items.moving.title,
@@ -12,7 +21,7 @@ export function CalculatorSection({ locale, t }: { locale: Locale; t: Dictionary
   return (
     <Section
       id="calculator"
-      eyebrow={t.calculator.eyebrow}
+      eyebrow={standalone ? undefined : t.calculator.eyebrow}
       title={t.calculator.title}
       lead={t.calculator.lead}
       tone="card"

@@ -6,12 +6,25 @@ const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const pages = [
   { path: "/fi/", lang: "fi", other: "/en/" },
   { path: "/en/", lang: "en", other: "/fi/" },
+  { path: "/fi/palvelut/", lang: "fi", other: "/en/services/" },
+  { path: "/en/services/", lang: "en", other: "/fi/palvelut/" },
+  { path: "/fi/hintalaskuri/", lang: "fi", other: "/en/price-calculator/" },
+  { path: "/en/price-calculator/", lang: "en", other: "/fi/hintalaskuri/" },
+  { path: "/fi/meista/", lang: "fi", other: "/en/about/" },
+  { path: "/en/about/", lang: "en", other: "/fi/meista/" },
+  { path: "/fi/usein-kysyttya/", lang: "fi", other: "/en/faq/" },
+  { path: "/en/faq/", lang: "en", other: "/fi/usein-kysyttya/" },
+  { path: "/fi/yhteystiedot/", lang: "fi", other: "/en/contact/" },
+  { path: "/en/contact/", lang: "en", other: "/fi/yhteystiedot/" },
   { path: "/fi/tietosuojaseloste/", lang: "fi", other: "/en/privacy/" },
   { path: "/en/privacy/", lang: "en", other: "/fi/tietosuojaseloste/" },
 ] as const;
 
 for (const { path, lang, other } of pages) {
   test(`${path} has its own title, canonical and hreflang`, async ({ page }) => {
+    // Every page has a title of its own.
+    await page.goto(other);
+    const otherTitle = await page.title();
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{40,}/);
@@ -28,8 +41,18 @@ for (const { path, lang, other } of pages) {
     ).toHaveAttribute("href", new RegExp(`${other}$`));
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+    expect(await page.title()).not.toBe(otherTitle);
   });
 }
+
+test("no two pages share a title", async ({ page }) => {
+  const titles = new Set<string>();
+  for (const { path } of pages) {
+    await page.goto(path);
+    titles.add(await page.title());
+  }
+  expect(titles.size).toBe(pages.length);
+});
 
 test("the home page has CleaningService data without placeholder details", async ({ page }) => {
   await page.goto("/fi/");
@@ -57,7 +80,7 @@ test.describe("privacy notice", () => {
     await page.locator("footer").getByRole("link", { name: "Privacy notice" }).click();
     await expect(page).toHaveURL(/\/en\/privacy\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy notice");
-    await page.goto("/fi/");
+    await page.goto("/fi/yhteystiedot/");
     // The form's link sits in step 2, which stays hidden until step 1 is done.
     await expect(page.locator('#quote a[href="/fi/tietosuojaseloste/"]')).toHaveCount(1);
   });
@@ -90,7 +113,7 @@ test.describe("privacy notice", () => {
     await page.goto("/en/privacy/");
     await expect(
       page.getByRole("navigation", { name: "Quick contact" }).getByRole("link").last(),
-    ).toHaveAttribute("href", "/en/#quote");
+    ).toHaveAttribute("href", "/en/contact/#quote");
   });
 
   for (const path of ["/fi/tietosuojaseloste/", "/en/privacy/"]) {

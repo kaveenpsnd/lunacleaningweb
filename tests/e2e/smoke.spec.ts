@@ -3,11 +3,24 @@ import { expect, test } from "@playwright/test";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-for (const [path, lang] of [
-  ["/fi/", "fi"],
-  ["/en/", "en"],
-] as const) {
-  test.describe(`home page ${path}`, () => {
+const PAGES = [
+  "/fi/",
+  "/en/",
+  "/fi/palvelut/",
+  "/en/services/",
+  "/fi/hintalaskuri/",
+  "/en/price-calculator/",
+  "/fi/meista/",
+  "/en/about/",
+  "/fi/usein-kysyttya/",
+  "/en/faq/",
+  "/fi/yhteystiedot/",
+  "/en/contact/",
+] as const;
+
+for (const path of PAGES) {
+  const lang = path.slice(1, 3);
+  test.describe(`page ${path}`, () => {
     test("loads with a heading and the right language tag", async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
@@ -44,9 +57,9 @@ test.describe("language", () => {
     page,
     context,
   }) => {
-    await page.goto("/fi/#quote");
+    await page.goto("/fi/yhteystiedot/#quote");
     await page.getByRole("link", { name: /^en\b/i }).click();
-    await expect(page).toHaveURL(/\/en\/#quote$/);
+    await expect(page).toHaveURL(/\/en\/contact\/#quote$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const cookies = await context.cookies();
     expect(cookies.find((c) => c.name === "lang")?.value).toBe("en");
@@ -63,9 +76,29 @@ test.describe("language", () => {
 });
 
 test.describe("contact paths", () => {
-  test("header shows a phone link", async ({ page }) => {
+  test("a phone link is always in view: header on larger screens, bar on phones", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto("/fi/");
-    await expect(page.locator('header a[href^="tel:"]')).toBeVisible();
+    const where = isMobile ? 'nav[aria-label="Pikayhteydet"]' : "header";
+    await expect(page.locator(`${where} a[href^="tel:"]`)).toBeVisible();
+  });
+
+  test("the menu marks the current page and reaches every page", async ({ page, isMobile }) => {
+    await page.goto("/en/services/");
+    if (isMobile) await page.getByText("Menu", { exact: true }).click();
+    const menu = page.getByRole("navigation", { name: "Main menu" }).filter({ visible: true });
+    await expect(menu.getByRole("link", { name: "Services" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await menu
+      .getByRole("link", { name: /^(FAQ|Contact)$/ })
+      .last()
+      .click();
+    await expect(page).toHaveURL(/\/en\/contact\/$/);
+    await expect(page.locator("h1")).toHaveText("Contact and quote request");
   });
 
   test("sticky bar shows on phones only, with 3 actions", async ({ page, isMobile }) => {
@@ -81,7 +114,7 @@ test.describe("contact paths", () => {
 
   test("every visible link in the header and bar is at least 44 × 44 px", async ({ page }) => {
     await page.goto("/fi/");
-    const links = page.locator('header a, nav[aria-label="Pikayhteydet"] a');
+    const links = page.locator('header a, header summary, nav[aria-label="Pikayhteydet"] a');
     for (const link of await links.all()) {
       if (!(await link.isVisible())) continue;
       const box = await link.boundingBox();

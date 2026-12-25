@@ -1,14 +1,16 @@
 import { Photo } from "@/components/ui/Photo";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
-import { roomOptions } from "@/lib/pricing/calculator-state";
 import { fromPrices } from "@/lib/pricing/from-prices";
+import { routes } from "@/i18n/routes";
+import { typicalHours } from "./ServiceDetails";
 
+/** Home: a short card per service, linking to its section on the Services page. */
 export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <Section
@@ -21,13 +23,6 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
       <ul className="grid gap-6 md:grid-cols-3">
         {fromPrices(pricing).map(({ service, hourlyRateCents }) => {
           const item = t.services.items[service];
-          // The client gave hours per home type for regular cleaning; the rest are still estimates.
-          const rooms = roomOptions(service, pricing);
-          const typical = rooms ? (
-            `${rooms[0].typicalMin}–${rooms[rooms.length - 1].typicalMax} h`
-          ) : (
-            <Placeholder>{item.typical}</Placeholder>
-          );
           return (
             <li
               key={service}
@@ -51,27 +46,25 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                   <span className="text-muted text-base">{t.services.perHourVat}</span>
                 </p>
                 <p className="text-muted text-base">
-                  {fill(t.services.typical, { hours: typical })}
+                  {fill(t.services.typical, { hours: typicalHours(service, t) })}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-x-5">
-                  <a
-                    href={`#included-${service}`}
-                    className="text-deep inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-                  >
-                    {t.services.seeIncluded}
-                  </a>
-                  <a
-                    href={`?service=${service}#calculator`}
-                    className="text-deep inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-                  >
-                    {t.services.calculate}
-                  </a>
-                </div>
+                <a
+                  href={`${routes.services[locale]}#${service}`}
+                  className="text-deep mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  {t.home.readMore}
+                  <span className="sr-only">: {item.title}</span>
+                </a>
               </div>
             </li>
           );
         })}
       </ul>
+      <p className="mt-8">
+        <ButtonLink variant="secondary" href={routes.services[locale]}>
+          {t.home.allServices}
+        </ButtonLink>
+      </p>
     </Section>
   );
 }
