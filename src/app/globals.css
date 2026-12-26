@@ -70,9 +70,9 @@
     outline-color: var(--color-moon);
   }
 
-  /* Anchored sections stop clear of the viewport edge. */
+  /* Anchored sections stop clear of the fixed menu bar when it shows. */
   [id] {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 6rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -29,22 +29,13 @@ export const fi = {
     quote: "Tarjouspyyntö",
   },
   hero: {
-    title: "Kotisiivous, muuttosiivous ja ikkunanpesu",
-    /** Follows the title; the city in the right grammatical case. */
-    inCity: "Porissa",
-    /** Typed in turn on Home; the first one is the real heading and where it ends. */
-    headlines: [
-      "Enemmän aikaa sinulle. Siivous kuuluu meille.",
-      "Puhdas koti, kevyempi arki.",
-      "Siivousapua, johon voit luottaa.",
-    ],
+    /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
+    tagline: "Siivouspalvelu Porissa",
+    headline: "Enemmän aikaa sinulle. Siivous kuuluu meille.",
     points: ["Vastaus 24 tunnissa", "Tyytyväisyystakuu", "Paikallinen tiimi Porissa"],
     fromPrice: "alk.",
     perHour: "/h",
     vatNote: "sis. ALV 25,5 %",
-    afterCredit: "noin {price}/h kotitalousvähennyksen jälkeen*",
-    afterCreditNote:
-      "*Suuntaa-antava. Vähennys on 40 % työn hinnasta, kun vuoden 150 €:n omavastuu on täyttynyt. Yksittäinen pieni siivous ei välttämättä yksin oikeuta vähennykseen.",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
     image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",

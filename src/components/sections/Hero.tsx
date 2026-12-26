@@ -1,8 +1,6 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Photo } from "@/components/ui/Photo";
-import { fill } from "@/components/ui/fill";
 import { CheckIcon } from "@/components/ui/icons";
-import { TypedHeadline } from "@/components/motion/TypedHeadline";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -35,10 +33,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-40 md:pb-20">
         <h1 id="hero-title">
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
-            {t.hero.title} {t.hero.inCity}
+            {t.hero.tagline}
           </span>
           <span className="font-display block max-w-[16ch] text-[2.5rem] leading-[1.08] font-semibold md:text-[3.75rem]">
-            <TypedHeadline lines={t.hero.headlines} />
+            {t.hero.headline}
           </span>
         </h1>
         <p className="tabular mt-6">
@@ -46,12 +44,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.hero.fromPrice} {formatPrice(regular.hourlyRateCents / 100, locale)}
             {t.hero.perHour}
           </span>{" "}
-          <span className="text-on-dark-muted">
-            {t.hero.vatNote} ·{" "}
-            {fill(t.hero.afterCredit, {
-              price: formatPrice(regular.afterCreditHourlyCents / 100, locale),
-            })}
-          </span>
+          <span className="text-on-dark-muted">{t.hero.vatNote}</span>
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#calculator" variant="primaryOnDark">
@@ -71,9 +64,6 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             </li>
           ))}
         </ul>
-        <p className="text-on-dark-muted mt-6 max-w-[60ch] text-sm leading-relaxed">
-          {t.hero.afterCreditNote}
-        </p>
       </div>
     </section>
   );

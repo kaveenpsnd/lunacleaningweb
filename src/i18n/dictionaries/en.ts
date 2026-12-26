@@ -29,21 +29,13 @@ export const en: Dictionary = {
     quote: "Get a quote",
   },
   hero: {
-    title: "Home cleaning, move-out cleaning and window cleaning",
-    /** Follows the title; the city in the right grammatical case. */
-    inCity: "in Pori",
-    headlines: [
-      "More time for you. Leave the cleaning to us.",
-      "A clean home, a lighter everyday life.",
-      "Cleaning help you can trust.",
-    ],
+    /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
+    tagline: "Cleaning service in Pori",
+    headline: "More time for you. Leave the cleaning to us.",
     points: ["Reply within 24 h", "Satisfaction guarantee", "Local team in Pori"],
     fromPrice: "from",
     perHour: "/h",
     vatNote: "incl. 25.5% VAT",
-    afterCredit: "about {price}/h after the household tax credit*",
-    afterCreditNote:
-      "*Indicative. The credit is 40% of the labour cost once your yearly €150 own share is used up. A single small job may not qualify on its own.",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
     image: "A cleaner wiping the counter in a bright kitchen",
