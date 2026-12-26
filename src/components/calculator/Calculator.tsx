@@ -152,7 +152,7 @@ function CalculatorForm({
   const visits = estimate?.taxCredit.visitsPerYear ?? 1;
 
   return (
-    <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-start lg:gap-8">
+    <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-8">
       <form
         className="rounded-panel bg-card ring-line space-y-8 p-5 shadow-[0_10px_30px_rgba(23,33,26,0.06)] ring-1 sm:p-7"
         onSubmit={(event) => event.preventDefault()}
@@ -410,7 +410,7 @@ function CalculatorForm({
       <section
         id={`${ids}-result`}
         aria-labelledby={`${ids}-result-title`}
-        className="rounded-panel on-dark bg-night text-on-dark scroll-mt-24 p-6 md:sticky md:top-6 md:p-7"
+        className="rounded-panel on-dark bg-night text-on-dark scroll-mt-24 p-6 md:p-7 lg:sticky lg:top-6"
       >
         <h3 id={`${ids}-result-title`} className="text-on-dark-muted text-base font-semibold">
           {t.resultTitle}

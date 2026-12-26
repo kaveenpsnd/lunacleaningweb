@@ -58,18 +58,26 @@ export function ServiceChecklist({
 }) {
   const list = checklists.find((l) => l.service === service);
   if (!list) return null;
+  // Window cleaning has no add-ons, so its key shows only "Included".
+  const hasAddons = list.rooms.some((room) => room.items.some((item) => item.mark === "addon"));
   return (
-    <div className="grid gap-6 md:grid-cols-[1fr_1.6fr]">
-      <div className="rounded-card bg-card ring-line self-start p-5 ring-1">
-        <p className="text-deep font-bold">{t.included.noteTitle}</p>
-        <p className="text-muted mt-1 text-base">{list.notIncluded[locale]}</p>
-        <ul className="text-muted mt-4 space-y-1 text-base">
+    // The note runs full width above the room lists, so the two never sit side by side at
+    // different heights (Chamika, 2026-12-26).
+    <div className="space-y-3">
+      <div className="rounded-card bg-card ring-line flex flex-col gap-4 p-5 ring-1 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div>
+          <p className="text-deep font-bold">{t.included.noteTitle}</p>
+          <p className="text-muted mt-1 max-w-[60ch] text-base">{list.notIncluded[locale]}</p>
+        </div>
+        <ul className="text-muted flex shrink-0 gap-5 text-base md:flex-col md:gap-1">
           <li className="flex items-center gap-2">
             <CheckIcon className="text-included size-5" /> {t.included.legendIncluded}
           </li>
-          <li className="flex items-center gap-2">
-            <AddonIcon className="text-muted size-5" /> {t.included.legendAddon}
-          </li>
+          {hasAddons && (
+            <li className="flex items-center gap-2">
+              <AddonIcon className="text-muted size-5" /> {t.included.legendAddon}
+            </li>
+          )}
         </ul>
       </div>
       <div className="space-y-3">
@@ -116,7 +124,7 @@ export function ServiceChecklist({
                       <span className={item.mark === "addon" ? "text-muted" : "text-ink"}>
                         {item.text[locale]}
                         {item.icon && <ItemPicture icon={item.icon} />}
-                        {note && <span className="ml-2 text-sm whitespace-nowrap">({note})</span>}
+                        {note && <span className="ml-2 text-sm">({note})</span>}
                       </span>
                     </li>
                   );

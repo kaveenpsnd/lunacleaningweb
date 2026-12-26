@@ -87,12 +87,14 @@ test.describe("contact paths", () => {
 
   test("the menu marks the current page and reaches every page", async ({ page, isMobile }) => {
     await page.goto("/en/services/");
-    if (isMobile) await page.getByText("Menu", { exact: true }).click();
+    if (isMobile) await page.locator("summary", { hasText: "Menu" }).click();
     const menu = page.getByRole("navigation", { name: "Main menu" }).filter({ visible: true });
     await expect(menu.getByRole("link", { name: "Services" })).toHaveAttribute(
       "aria-current",
       "page",
     );
+    // Home is the first link on every screen size (Chamika, 2026-12-26).
+    await expect(menu.getByRole("link").first()).toHaveAttribute("href", "/en/");
     await menu
       .getByRole("link", { name: /^(FAQ|Contact)$/ })
       .last()

@@ -59,6 +59,8 @@ test("every visible link and button is at least 44 × 44 px", async ({ page }) =
         ),
       ]
         .filter((el) => el.offsetParent !== null && !el.closest(".sr-only"))
+        // The links inside a closed menu aren't shown (Chrome may still report a layout box).
+        .filter((el) => !el.closest("details:not([open]) > :not(summary)"))
         .filter((el) => {
           // Links inside running text are exempt (WCAG 2.5.8 inline exception).
           if (
@@ -186,7 +188,7 @@ test("the phone menu opens without JavaScript", async ({ browser }) => {
   await page.goto("/fi/");
   const menu = page.getByRole("navigation", { name: "Päävalikko" }).filter({ visible: true });
   await expect(menu).toHaveCount(0);
-  await page.getByText("Valikko", { exact: true }).click();
+  await page.locator("summary", { hasText: "Valikko" }).click();
   await expect(menu.getByRole("link")).toHaveCount(6);
   await context.close();
 });
@@ -210,4 +212,94 @@ test.describe("unconfirmed client details", () => {
       page.getByRole("contentinfo").getByRole("img", { name: "Luna cleaning service" }),
     ).toBeVisible();
   });
+});
+
+test("on small phones the logo keeps its shape and the quick-contact bar fits", async ({
+  browser,
+}) => {
+  for (const width of [320, 360, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 700 }, isMobile: true });
+    const page = await context.newPage();
+    await page.goto("/fi/");
+    const logo = await page.getByRole("banner").getByRole("img").boundingBox();
+    // The logo file is 320 × 102: its shown width must follow its height.
+    expect(logo!.width / logo!.height).toBeGreaterThan(3);
+    const bar = page.getByRole("navigation", { name: "Pikayhteydet" });
+    for (const link of await bar.getByRole("link").all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    await expect(bar.getByRole("link", { name: "Tarjouspyyntö" })).toBeVisible();
+    await context.close();
+  }
+});
+
+test("the header call button says 'call us now' and stays inside the menu bar", async ({
+  browser,
+}) => {
+  for (const [path, label] of [
+    ["/fi/", "Soita nyt"],
+    ["/en/", "Call us now"],
+  ]) {
+    for (const width of [768, 1024, 1280, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 700 } });
+      const page = await context.newPage();
+      await page.goto(path);
+      const button = page.getByRole("banner").getByRole("link", { name: new RegExp(label) });
+      await expect(button).toHaveAttribute("href", /^tel:/);
+      const pill = (await page.getByRole("banner").locator("div").first().boundingBox())!;
+      const box = (await button.boundingBox())!;
+      // Inside the bar's own 8 px right padding, with room for font differences.
+      expect(box.x + box.width).toBeLessThanOrEqual(pill.x + pill.width - 6);
+      expect(box.height).toBeLessThan(60); // one line
+      await context.close();
+    }
+  }
+});
+
+test("the 'What's included' boxes share the same edges", async ({ page }) => {
+  await page.goto("/en/services/");
+  for (const id of ["regular", "moving", "windows"]) {
+    const section = page.locator(`section#${id}`);
+    const boxes = section.locator(".rounded-card.ring-1");
+    const count = await boxes.count();
+    expect(count).toBeGreaterThan(1);
+    const first = (await boxes.first().boundingBox())!;
+    for (let i = 1; i < count; i++) {
+      const box = (await boxes.nth(i).boundingBox())!;
+      expect(Math.abs(box.x - first.x)).toBeLessThan(1);
+      expect(Math.abs(box.width - first.width)).toBeLessThan(1);
+    }
+  }
+});
+
+test("the price table keeps its words apart and fits a phone", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/en/services/");
+  const table = page.getByRole("table");
+  await expect(table.getByRole("link", { name: "Move-in and move-out cleaning" })).toBeVisible();
+  const scroller = table.locator("xpath=..");
+  const fits = await scroller.evaluate((el) => el.scrollWidth <= el.clientWidth);
+  expect(fits).toBe(true);
+  await context.close();
+});
+
+test("the two buttons under each service are the same width when stacked", async ({ browser }) => {
+  for (const [path, width] of [
+    ["/en/services/", 1024],
+    ["/en/services/", 390],
+    ["/fi/palvelut/", 768],
+  ] as const) {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(path);
+    for (const id of ["regular", "moving", "windows"]) {
+      const links = page.locator(`section#${id} h2 ~ div a`);
+      const [a, b] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
+      if (Math.abs(a.y - b.y) > 1) expect(Math.abs(a.width - b.width)).toBeLessThan(1);
+    }
+    await context.close();
+  }
 });

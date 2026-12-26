@@ -107,6 +107,16 @@ test.describe("page contents", () => {
   });
 });
 
+test("hero photos stay still for reduced motion", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/en/");
+  const photos = page.locator("section[aria-labelledby=hero-title] picture img");
+  await expect(photos).toHaveCount(4);
+  await page.clock.runFor(13000);
+  await expect(photos.nth(0)).toHaveClass(/opacity-100/);
+  await expect(photos.nth(0)).toHaveAttribute("alt", "");
+});
+
 test("cards fill green on hover where the device can hover", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no hover, so their cards stay plain");
   await page.goto("/en/");

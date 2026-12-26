@@ -22,6 +22,8 @@ export const en: Dictionary = {
     switchTo: "Vaihda suomeksi",
   },
   contact: {
+    /** The phone buttons in the header and the Home quote band (Chamika, 2026-12-26). */
+    callNow: "Call us now",
     call: "Call",
     callNumber: "Call",
     whatsapp: "WhatsApp",
@@ -32,10 +34,8 @@ export const en: Dictionary = {
     /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
     tagline: "Cleaning service in Pori",
     headline: "More time for you. Leave the cleaning to us.",
-    points: ["Reply within 24 h", "Satisfaction guarantee", "Local team in Pori"],
     fromPrice: "from",
     perHour: "/h",
-    vatNote: "incl. 25.5% VAT",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
     image: "A cleaner wiping the counter in a bright kitchen",
@@ -432,7 +432,6 @@ export const en: Dictionary = {
     quoteTitle: "Ready for a clean home?",
     quoteBody: "Send a quote request and we will reply {response}.",
     quoteButton: "Request a free quote",
-    quoteOr: "or call",
   },
   serviceDetail: {
     calculate: "Calculate the price for this service",
@@ -489,6 +488,8 @@ export const en: Dictionary = {
     privacyHref: "/en/privacy/",
     accessibility: "Accessibility feedback",
     accessibilityHref: "/en/privacy/#accessibility",
+    /** The * after the from-price in the Home hero points here (Chamika, 2026-12-26). */
+    vatNote: "All prices include 25.5% VAT.",
     rights: "All rights reserved.",
   },
   mobileBar: {

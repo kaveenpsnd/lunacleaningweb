@@ -18,10 +18,11 @@ function useCurrent() {
 /** Page links in the header from 1024px up. */
 export function DesktopNav({ locale, t }: Props) {
   const isCurrent = useCurrent();
+  const pages = ["home", ...navPages] as const;
   return (
     <nav aria-label={t.label} className="hidden lg:block">
       <ul className="flex items-center">
-        {navPages.map((page) => {
+        {pages.map((page) => {
           const href = routes[page][locale];
           const current = isCurrent(href);
           return (
@@ -60,10 +61,11 @@ export function MobileNav({ locale, t }: Props) {
   const pages = ["home", ...navPages] as const;
   return (
     <details className="group lg:hidden">
-      <summary className="rounded-card border-line text-deep hover:border-deep inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="rounded-card border-line text-deep hover:border-deep inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 border-2 px-3 font-semibold max-[419px]:px-2 [&::-webkit-details-marker]:hidden">
         <MenuIcon className="size-5 group-open:hidden" />
         <CloseIcon className="hidden size-5 group-open:block" />
-        {t.menu}
+        {/* On the smallest phones the button shows its icon only, so the logo keeps its shape. */}
+        <span className="sr-only min-[420px]:not-sr-only">{t.menu}</span>
       </summary>
       <nav
         aria-label={t.label}

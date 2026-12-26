@@ -22,6 +22,8 @@ export const fi = {
     switchTo: "Switch to English",
   },
   contact: {
+    /** The phone buttons in the header and the Home quote band (Chamika, 2026-12-26). */
+    callNow: "Soita nyt",
     call: "Soita",
     callNumber: "Soita numeroon",
     whatsapp: "WhatsApp",
@@ -32,10 +34,8 @@ export const fi = {
     /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
     tagline: "Siivouspalvelu Porissa",
     headline: "Enemmän aikaa sinulle. Siivous kuuluu meille.",
-    points: ["Vastaus 24 tunnissa", "Tyytyväisyystakuu", "Paikallinen tiimi Porissa"],
     fromPrice: "alk.",
     perHour: "/h",
-    vatNote: "sis. ALV 25,5 %",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
     image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",
@@ -437,7 +437,6 @@ export const fi = {
     quoteTitle: "Valmis siistiin kotiin?",
     quoteBody: "Lähetä tarjouspyyntö, niin vastaamme {response}.",
     quoteButton: "Pyydä ilmainen tarjous",
-    quoteOr: "tai soita",
   },
   serviceDetail: {
     calculate: "Laske tämän palvelun hinta",
@@ -493,6 +492,8 @@ export const fi = {
     privacyHref: "/fi/tietosuojaseloste/",
     accessibility: "Saavutettavuuspalaute",
     accessibilityHref: "/fi/tietosuojaseloste/#accessibility",
+    /** The * after the from-price in the Home hero points here (Chamika, 2026-12-26). */
+    vatNote: "Kaikki hinnat sisältävät ALV:n 25,5 %.",
     rights: "Kaikki oikeudet pidätetään.",
   },
   mobileBar: {

@@ -13,8 +13,34 @@ test.describe("Home headline", () => {
     await expect(h1).toHaveText(`Cleaning service in Pori${FIRST}`);
     await page.waitForTimeout(2500);
     await expect(h1).toHaveText(`Cleaning service in Pori${FIRST}`);
-    // No indicative note or after-credit price in the hero (Chamika, 2026-12-26).
-    await expect(page.locator("section[aria-labelledby=hero-title]")).not.toContainText("*");
+    // A minimal hero: the price carries a * that points to the VAT note, and no list of points.
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    await expect(hero).toContainText("from €33.50/h*");
+    await expect(hero).not.toContainText("VAT");
+    await expect(page.locator("footer")).toContainText("* All prices include 25.5% VAT.");
+    await expect(hero.locator("ul")).toHaveCount(0);
+  });
+});
+
+test.describe("hero photos", () => {
+  test("change by themselves, with no controls, and hold while pointed at", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.clock.install();
+    await page.goto("/en/");
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    const photos = hero.locator("picture img");
+    await expect(photos).toHaveCount(4);
+    // No dots or pause button (Chamika, 2026-12-26).
+    await expect(hero.getByRole("button")).toHaveCount(0);
+    await expect(photos.nth(0)).toHaveClass(/opacity-100/);
+    await page.clock.runFor(6500);
+    await expect(photos.nth(1)).toHaveClass(/opacity-100/);
+    if (isMobile) return;
+    await hero.getByRole("heading", { level: 1 }).hover();
+    await page.clock.runFor(13000);
+    await expect(photos.nth(1)).toHaveClass(/opacity-100/);
   });
 });
 
