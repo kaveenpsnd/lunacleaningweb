@@ -17,7 +17,7 @@ import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
 import { contentPages, pageForSlug, routes, slugOf, type ContentPage } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
-import type { HeroPhoto } from "@/components/ui/hero-photos";
+import type { PagePhoto } from "@/components/ui/page-photos";
 
 // Each language has its own slugs (/fi/palvelut/, /en/services/); anything else is a 404.
 export const dynamicParams = false;
@@ -48,12 +48,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[page]">):
 }
 
 // The photo behind each page's heading band.
-const headerPhoto: Record<ContentPage, HeroPhoto> = {
+const headerPhoto: Record<ContentPage, PagePhoto> = {
   services: "hero-vacuum",
-  calculator: "hero-relax",
-  about: "hero-windows",
-  faq: "hero-kitchen",
-  contact: "hero-relax",
+  calculator: "header-calculator",
+  about: "header-about",
+  faq: "header-faq",
+  contact: "header-contact",
 };
 
 function body(page: ContentPage, locale: Locale, t: Dictionary): ReactNode {
