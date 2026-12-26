@@ -1,4 +1,5 @@
 import { Section } from "@/components/ui/Section";
+import { fill as cardFill } from "@/components/ui/card-fill";
 import { CalendarIcon, PinIcon, SmileIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
@@ -14,12 +15,14 @@ export function ContactDetails({ t }: { t: Dictionary }) {
     <Section id="contact" title={c.title} tone="soft">
       <ul data-stagger className="grid gap-4 md:grid-cols-3">
         {cards.map(({ icon: Icon, title, body }) => (
-          <li key={title} className="rounded-card bg-card p-6">
-            <span className="bg-soft text-trust grid size-11 place-items-center rounded-[10px]">
+          <li key={title} className={`rounded-card bg-card p-6 ${cardFill.card}`}>
+            <span
+              className={`bg-soft text-trust grid size-11 place-items-center rounded-[10px] ${cardFill.icon}`}
+            >
               <Icon className="size-6" />
             </span>
-            <h3 className="text-ink mt-5 text-lg font-bold">{title}</h3>
-            <p className="text-muted mt-1 text-base">{body}</p>
+            <h3 className={`text-ink mt-5 text-lg font-bold ${cardFill.title}`}>{title}</h3>
+            <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
           </li>
         ))}
       </ul>

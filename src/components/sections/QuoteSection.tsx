@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { fill as cardFill } from "@/components/ui/card-fill";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { SectionHeading } from "@/components/ui/Section";
 import { fill } from "@/components/ui/fill";
@@ -53,23 +54,25 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
             {ways.map(({ icon: Icon, title, body, href }) => {
               const inner = (
                 <>
-                  <span className="bg-butter text-deep grid size-11 shrink-0 place-items-center rounded-full">
+                  <span
+                    className={`bg-butter text-deep grid size-11 shrink-0 place-items-center rounded-full ${cardFill.icon}`}
+                  >
                     <Icon className="size-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="text-ink block font-bold">{title}</span>
-                    <span className="text-muted block text-base">{body}</span>
+                    <span className={`text-ink block font-bold ${cardFill.title}`}>{title}</span>
+                    <span className={`text-muted block text-base ${cardFill.body}`}>{body}</span>
                   </span>
                 </>
               );
-              const box = "rounded-card ring-line flex items-center gap-4 p-4 ring-1";
+              const box = `rounded-card ring-line flex items-center gap-4 p-4 ring-1 hover:ring-deep ${cardFill.card}`;
               return (
                 <li key={title}>
                   {href ? (
                     <a
                       href={href}
                       rel={href.startsWith("http") ? "noopener" : undefined}
-                      className={`${box} ease-calm hover:ring-deep transition-shadow duration-200`}
+                      className={box}
                     >
                       {inner}
                     </a>

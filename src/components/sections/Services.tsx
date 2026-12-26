@@ -1,5 +1,5 @@
 import { Photo } from "@/components/ui/Photo";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { fill as cardFill } from "@/components/ui/card-fill";
 import { Section } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
@@ -19,7 +19,7 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
           return (
             <li
               key={service}
-              className="rounded-panel bg-card ease-calm group flex flex-col overflow-hidden shadow-[0_6px_24px_rgba(23,33,26,0.06)] transition-[box-shadow,translate] duration-300 hover:shadow-[0_16px_36px_rgba(23,33,26,0.12)] motion-safe:hover:-translate-y-0.5"
+              className={`rounded-panel bg-card flex flex-col overflow-hidden shadow-[0_6px_24px_rgba(23,33,26,0.06)] motion-safe:hover:-translate-y-0.5 ${cardFill.card}`}
             >
               <Photo
                 name={`service-${service}`}
@@ -29,26 +29,30 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                 sizes="(min-width: 768px) 352px, calc(100vw - 40px)"
               />
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-ink text-2xl font-semibold">{item.title}</h3>
+                <h3 className={`font-display text-ink text-2xl font-semibold ${cardFill.title}`}>
+                  {item.title}
+                </h3>
                 <p className="tabular mt-1">
-                  <span className="text-ink text-xl font-bold">
+                  <span className={`text-ink text-xl font-bold ${cardFill.title}`}>
                     {service !== "windows" && `${t.pricing.from} `}
                     {formatPrice(hourlyRateCents / 100, locale)}
                   </span>
-                  <span className="text-muted text-base">{t.services.perHourVat}</span>
+                  <span className={`text-muted text-base ${cardFill.body}`}>
+                    {t.services.perHourVat}
+                  </span>
                 </p>
-                <ul className="mt-4 flex-1 space-y-2 text-base">
+                <ul className={`text-ink mt-4 flex-1 space-y-2 text-base ${cardFill.title}`}>
                   {item.points.map((point) => (
                     <li key={point} className="flex gap-2.5">
-                      <CheckIcon className="text-trust mt-1 size-4 shrink-0" />
+                      <CheckIcon className={`text-trust mt-1 size-4 shrink-0 ${cardFill.check}`} />
                       {point}
                     </li>
                   ))}
                 </ul>
-                <ButtonLink
-                  variant="secondary"
+                {/* On the green card the outline button turns yellow, so it stays the thing to press. */}
+                <a
                   href={`${routes.services[locale]}#${service}`}
-                  className="mt-6"
+                  className="rounded-card border-deep text-deep ease-calm group-hover:border-moon group-hover:bg-moon group-hover:text-ink mt-6 inline-flex min-h-12 items-center justify-center gap-2 border-2 px-6 py-2 text-center text-base leading-snug font-semibold transition-colors duration-300"
                 >
                   {t.home.readMore}
                   <span
@@ -58,7 +62,7 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                     →
                   </span>
                   <span className="sr-only">: {item.title}</span>
-                </ButtonLink>
+                </a>
               </div>
             </li>
           );

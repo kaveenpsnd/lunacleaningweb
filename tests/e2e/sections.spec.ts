@@ -106,3 +106,12 @@ test.describe("page contents", () => {
     }
   });
 });
+
+test("cards fill green on hover where the device can hover", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover, so their cards stay plain");
+  await page.goto("/en/");
+  const card = page.locator("#trust li").first();
+  await card.hover();
+  await expect(card).toHaveCSS("background-color", "rgb(43, 99, 0)");
+  await expect(card.locator("h3")).toHaveCSS("color", "rgb(255, 255, 255)");
+});

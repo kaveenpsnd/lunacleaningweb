@@ -108,6 +108,14 @@
     translate: none;
   }
 
+  /* Cards that fill green on hover (src/components/ui/card-fill.ts): their text and icons
+     fade to the new colours together with the card. */
+  .card-fill :where(h3, p, span, li, svg) {
+    transition:
+      color 0.3s var(--ease-calm),
+      background-color 0.3s var(--ease-calm);
+  }
+
   /* How it works: numbered bubbles joined by a line. Filled by default; when ScrollReveal
      holds a step back (.reveal), its bubble and line start empty and fill in turn once it
      comes into view (.revealed). */

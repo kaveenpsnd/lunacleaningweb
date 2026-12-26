@@ -1,4 +1,5 @@
 import { fill } from "@/components/ui/fill";
+import { fill as cardFill } from "@/components/ui/card-fill";
 import { SectionHeading } from "@/components/ui/Section";
 import {
   ClockIcon,
@@ -52,12 +53,14 @@ export function TrustStrip({ t }: { t: Dictionary }) {
         <SectionHeading id="trust" eyebrow={t.trust.eyebrow} title={t.trust.title} />
         <ul data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {list.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="rounded-card bg-soft p-6">
-              <span className="bg-card text-trust grid size-11 place-items-center rounded-[10px] shadow-[0_2px_8px_rgba(23,33,26,0.06)]">
+            <li key={title} className={`rounded-card bg-soft p-6 ${cardFill.card}`}>
+              <span
+                className={`bg-card text-trust grid size-11 place-items-center rounded-[10px] shadow-[0_2px_8px_rgba(23,33,26,0.06)] ${cardFill.icon}`}
+              >
                 <Icon className="size-6" />
               </span>
-              <h3 className="text-ink mt-5 text-lg font-bold">{title}</h3>
-              <p className="text-muted mt-1 text-base">{body}</p>
+              <h3 className={`text-ink mt-5 text-lg font-bold ${cardFill.title}`}>{title}</h3>
+              <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
             </li>
           ))}
         </ul>
