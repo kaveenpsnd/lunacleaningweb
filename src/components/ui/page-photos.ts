@@ -9,12 +9,12 @@ import { wideWidths } from "./hero-photos";
  * value matters on phones, the y value on wide screens.
  */
 export const pagePhotos = {
-  "page-services": { ratio: [2688, 1966], focus: "object-[72%_30%]" },
-  "page-calculator": { ratio: [2986, 1664], focus: "object-[78%_80%]" },
-  "page-about": { ratio: [2986, 1664], focus: "object-[76%_40%]" },
+  "page-services": { ratio: [2688, 1966], focus: "object-[72%_26%]" },
+  "page-calculator": { ratio: [2986, 1664], focus: "object-[78%_95%]" },
+  "page-about": { ratio: [2986, 1664], focus: "object-[76%_24%]" },
   "page-faq": { ratio: [2986, 1664], focus: "object-[70%_100%]" },
-  "page-contact": { ratio: [2986, 1664], focus: "object-[72%_55%]" },
-  "page-privacy": { ratio: [2688, 1966], focus: "object-[66%_60%]" },
+  "page-contact": { ratio: [2986, 1664], focus: "object-[72%_40%]" },
+  "page-privacy": { ratio: [2688, 1966], focus: "object-[66%_52%]" },
 } as const satisfies Record<string, { ratio: readonly [number, number]; focus: string }>;
 
 export type PagePhoto = keyof typeof pagePhotos;

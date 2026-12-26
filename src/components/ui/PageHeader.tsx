@@ -18,7 +18,7 @@ export function PageHeader({
 }) {
   const { ratio, focus } = pagePhotos[photo];
   return (
-    <div className="on-dark bg-night text-on-dark relative isolate flex flex-col justify-center overflow-hidden md:min-h-[clamp(26rem,calc(100vw/2.8+6rem),42rem)]">
+    <div className="on-dark bg-night text-on-dark relative isolate flex flex-col justify-center overflow-hidden md:min-h-[clamp(24rem,calc(100vw/3.6+3rem),32rem)]">
       <div className="absolute inset-0 -z-20">
         <Photo
           name={photo}
@@ -36,7 +36,7 @@ export function PageHeader({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-36 md:pb-16">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-32 md:pb-14">
         <h1 className="font-display text-[2.5rem] leading-[1.1] font-semibold md:text-[3.5rem]">
           {title}
         </h1>
