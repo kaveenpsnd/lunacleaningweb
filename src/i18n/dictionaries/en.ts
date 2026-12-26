@@ -22,6 +22,8 @@ export const en: Dictionary = {
     switchTo: "Vaihda suomeksi",
   },
   contact: {
+    /** The phone buttons in the header and the Home quote band (Chamika, 2026-12-26). */
+    callNow: "Call us now",
     call: "Call",
     callNumber: "Call",
     whatsapp: "WhatsApp",
@@ -430,7 +432,6 @@ export const en: Dictionary = {
     quoteTitle: "Ready for a clean home?",
     quoteBody: "Send a quote request and we will reply {response}.",
     quoteButton: "Request a free quote",
-    quoteOr: "or call",
   },
   serviceDetail: {
     calculate: "Calculate the price for this service",

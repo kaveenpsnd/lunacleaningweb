@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
 import { fromPrices } from "@/lib/pricing/from-prices";
+import { KeepHyphens } from "@/components/ui/KeepHyphens";
 
 export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
   const rows = fromPrices(pricing);
@@ -25,25 +26,26 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
         role="region"
         aria-labelledby="pricing-caption"
         tabIndex={0}
+        // Fits a phone without sideways scrolling, so the after-credit column is never hidden.
         className="rounded-card ring-line overflow-x-auto ring-1"
       >
-        <table className="tabular w-full min-w-[34rem] border-collapse text-left">
+        <table className="tabular w-full border-collapse text-left sm:min-w-[34rem]">
           <caption id="pricing-caption" className="sr-only">
             {t.pricing.caption}
           </caption>
           <thead className="bg-soft text-muted text-sm">
             <tr>
-              <th scope="col" className="px-4 py-3 font-bold">
+              <th scope="col" className="px-3 py-3 font-bold sm:px-4">
                 {t.pricing.service}
               </th>
-              <th scope="col" className="px-4 py-3 font-bold">
+              <th scope="col" className="px-3 py-3 font-bold sm:px-4">
                 {t.pricing.rate}
               </th>
-              <th scope="col" className="px-4 py-3 font-bold">
+              <th scope="col" className="hidden px-3 py-3 font-bold sm:table-cell sm:px-4">
                 {t.pricing.afterCredit}
               </th>
               {showMinimum && (
-                <th scope="col" className="px-4 py-3 font-bold">
+                <th scope="col" className="px-3 py-3 font-bold sm:px-4">
                   {t.pricing.minimum}
                 </th>
               )}
@@ -52,25 +54,32 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.service} className="border-line border-t">
-                <th scope="row" className="text-deep px-4 py-4 font-bold">
+                <th scope="row" className="text-deep px-3 py-4 font-bold sm:px-4">
                   <a
                     href={`${routes.services[locale]}#${row.service}`}
                     className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
                   >
-                    {t.services.items[row.service].title}
+                    <KeepHyphens text={t.services.items[row.service].title} />
                   </a>
                 </th>
-                <td className="text-ink px-4 py-4 text-lg font-bold">
+                <td className="text-ink px-3 py-4 text-base font-bold sm:px-4 sm:text-lg">
                   {row.service !== "windows" && (
-                    <span className="text-muted text-base font-normal">{t.pricing.from} </span>
+                    <span className="text-muted block text-base font-normal sm:inline">
+                      {t.pricing.from}{" "}
+                    </span>
                   )}
                   {formatPrice(row.hourlyRateCents / 100, locale)}
+                  {/* Phones: the after-credit price sits under the rate instead of a third column. */}
+                  <span className="text-muted block text-sm font-normal sm:hidden">
+                    ~{formatPrice(row.afterCreditHourlyCents / 100, locale)}{" "}
+                    {t.pricing.afterCredit.toLowerCase()}
+                  </span>
                 </td>
-                <td className="text-muted px-4 py-4">
+                <td className="text-muted hidden px-3 py-4 sm:table-cell sm:px-4">
                   ~{formatPrice(row.afterCreditHourlyCents / 100, locale)}
                 </td>
                 {showMinimum && (
-                  <td className="text-muted px-4 py-4">
+                  <td className="text-muted px-3 py-4 sm:px-4">
                     {t.pricing.hours.replace("{hours}", String(pricing.minHours))}
                   </td>
                 )}

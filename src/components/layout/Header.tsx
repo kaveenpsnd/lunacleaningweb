@@ -42,9 +42,8 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           className="rounded-card bg-moon text-ink ease-calm hover:bg-deep hover:text-on-dark hidden min-h-11 items-center gap-2 px-4 text-base font-bold whitespace-nowrap transition-colors duration-200 md:inline-flex"
         >
           <PhoneIcon className="size-5 shrink-0" />
-          <span className="xl:hidden">{t.contact.call}</span>
-          <span className="sr-only xl:hidden">: </span>
-          <span className="tabular sr-only xl:not-sr-only">{business.phoneDisplay.value}</span>
+          {t.contact.callNow}
+          <span className="sr-only">: {business.phoneDisplay.value}</span>
         </a>
 
         <MobileNav locale={locale} t={t.nav} />

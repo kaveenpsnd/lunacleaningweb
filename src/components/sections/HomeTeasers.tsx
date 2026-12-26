@@ -70,17 +70,16 @@ export function QuoteBand({ locale, t }: { locale: Locale; t: Dictionary }) {
         <p className="text-muted mx-auto mt-3 max-w-[48ch]">
           {fill(t.home.quoteBody, { response: t.terms.response })}
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        {/* Two equal buttons side by side, stacked on phones. */}
+        <div className="mx-auto mt-8 grid max-w-[32rem] gap-3 sm:grid-cols-2">
           <ButtonLink variant="primary" href={`${routes.contact[locale]}#quote`}>
             {t.home.quoteButton}
           </ButtonLink>
-          <a
-            href={`tel:${business.phoneE164}`}
-            className="tabular text-deep inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
-          >
+          <ButtonLink variant="secondary" href={`tel:${business.phoneE164}`}>
             <PhoneIcon className="size-5 shrink-0" />
-            {t.home.quoteOr} {business.phoneDisplay.value}
-          </a>
+            {t.contact.callNow}
+            <span className="sr-only">: {business.phoneDisplay.value}</span>
+          </ButtonLink>
         </div>
       </div>
     </section>

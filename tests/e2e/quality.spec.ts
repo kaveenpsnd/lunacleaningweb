@@ -234,3 +234,41 @@ test("on small phones the logo keeps its shape and the quick-contact bar fits", 
     await context.close();
   }
 });
+
+test("the header call button says 'call us now' and stays inside the menu bar", async ({
+  browser,
+}) => {
+  for (const [path, label] of [
+    ["/fi/", "Soita nyt"],
+    ["/en/", "Call us now"],
+  ]) {
+    for (const width of [768, 1024, 1280, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 700 } });
+      const page = await context.newPage();
+      await page.goto(path);
+      const button = page.getByRole("banner").getByRole("link", { name: new RegExp(label) });
+      await expect(button).toHaveAttribute("href", /^tel:/);
+      const pill = (await page.getByRole("banner").locator("div").first().boundingBox())!;
+      const box = (await button.boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(pill.x + pill.width);
+      expect(box.height).toBeLessThan(60); // one line
+      await context.close();
+    }
+  }
+});
+
+test("the 'What's included' boxes share the same edges", async ({ page }) => {
+  await page.goto("/en/services/");
+  for (const id of ["regular", "moving", "windows"]) {
+    const section = page.locator(`section#${id}`);
+    const boxes = section.locator(".rounded-card.ring-1");
+    const count = await boxes.count();
+    expect(count).toBeGreaterThan(1);
+    const first = (await boxes.first().boundingBox())!;
+    for (let i = 1; i < count; i++) {
+      const box = (await boxes.nth(i).boundingBox())!;
+      expect(Math.abs(box.x - first.x)).toBeLessThan(1);
+      expect(Math.abs(box.width - first.width)).toBeLessThan(1);
+    }
+  }
+});

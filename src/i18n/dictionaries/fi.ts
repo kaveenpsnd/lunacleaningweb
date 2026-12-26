@@ -22,6 +22,8 @@ export const fi = {
     switchTo: "Switch to English",
   },
   contact: {
+    /** The phone buttons in the header and the Home quote band (Chamika, 2026-12-26). */
+    callNow: "Soita nyt",
     call: "Soita",
     callNumber: "Soita numeroon",
     whatsapp: "WhatsApp",
@@ -435,7 +437,6 @@ export const fi = {
     quoteTitle: "Valmis siistiin kotiin?",
     quoteBody: "Lähetä tarjouspyyntö, niin vastaamme {response}.",
     quoteButton: "Pyydä ilmainen tarjous",
-    quoteOr: "tai soita",
   },
   serviceDetail: {
     calculate: "Laske tämän palvelun hinta",

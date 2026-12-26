@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { KeepHyphens } from "@/components/ui/KeepHyphens";
 import { Photo } from "@/components/ui/Photo";
 import { fill } from "@/components/ui/fill";
 import { pricing } from "@/config/pricing";
@@ -36,7 +37,7 @@ export function ServiceDetails({ locale, t }: { locale: Locale; t: Dictionary })
                     id={`${service}-title`}
                     className="font-display text-deep text-[1.75rem] leading-tight font-semibold md:text-[2.375rem]"
                   >
-                    {item.title}
+                    <KeepHyphens text={item.title} />
                   </h2>
                   <p className="mt-4 max-w-[60ch]">{item.body}</p>
                   <p className="tabular mt-5">
@@ -51,7 +52,8 @@ export function ServiceDetails({ locale, t }: { locale: Locale; t: Dictionary })
                       {fill(t.services.typical, { hours: typicalHours(service) })}
                     </p>
                   )}
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  {/* Equal full-width buttons until they fit side by side. */}
+                  <div className="mt-6 grid gap-3 lg:flex lg:flex-wrap">
                     <ButtonLink href={`${routes.calculator[locale]}?service=${service}#calculator`}>
                       {t.serviceDetail.calculate}
                     </ButtonLink>
