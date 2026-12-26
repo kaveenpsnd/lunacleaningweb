@@ -57,12 +57,10 @@ test.describe("page contents", () => {
     await expect(rows.first()).toContainText("33,50");
   });
 
-  test("photos load with alt text, and the team photo is marked as illustrative", async ({
-    page,
-  }) => {
+  test("photos load with alt text; background photos are decorative", async ({ page }) => {
     for (const [path, selector, count] of [
       ["/en/", "#services img, #about img", 4],
-      ["/en/services/", "main img", 3],
+      ["/en/services/", "main section img", 3],
       ["/en/about/", "#team img", 1],
     ] as const) {
       await page.goto(path);
@@ -76,8 +74,14 @@ test.describe("page contents", () => {
           .toBeGreaterThan(1);
       }
     }
-    await expect(page.locator("#team figcaption")).toHaveText("Illustrative image");
-    await expect(page.locator("footer")).toContainText("Photos on this site are illustrative.");
+    // Chamika's choice (2026-12-26): no "illustrative" captions anywhere.
+    await expect(page.locator("figcaption")).toHaveCount(0);
+    await expect(page.locator("footer")).not.toContainText("illustrative");
+    // The photos behind the hero and page headings carry no text of their own.
+    for (const path of ["/en/", "/en/contact/"]) {
+      await page.goto(path);
+      await expect(page.locator("main img").first()).toHaveAttribute("alt", "");
+    }
   });
 
   test("price questions live on the calculator page, practical ones on the FAQ page", async ({
@@ -101,4 +105,13 @@ test.describe("page contents", () => {
       await expect(page.locator("body")).not.toContainText(/kustannusarvio/i);
     }
   });
+});
+
+test("cards fill green on hover where the device can hover", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover, so their cards stay plain");
+  await page.goto("/en/");
+  const card = page.locator("#trust li").first();
+  await card.hover();
+  await expect(card).toHaveCSS("background-color", "rgb(43, 99, 0)");
+  await expect(card.locator("h3")).toHaveCSS("color", "rgb(255, 255, 255)");
 });

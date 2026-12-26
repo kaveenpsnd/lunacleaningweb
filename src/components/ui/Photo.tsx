@@ -15,6 +15,8 @@ type Props = {
    * phones never download it.
    */
   media?: string;
+  /** Cover the nearest positioned parent instead of keeping its own ratio (photo backgrounds). */
+  cover?: boolean;
   className?: string;
 };
 
@@ -22,7 +24,17 @@ type Props = {
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /** A responsive WebP photo from /public/images. Static export, so no Next image optimiser. */
-export function Photo({ name, widths, ratio, alt, sizes, priority, media, className = "" }: Props) {
+export function Photo({
+  name,
+  widths,
+  ratio,
+  alt,
+  sizes,
+  priority,
+  media,
+  cover,
+  className = "",
+}: Props) {
   const srcSet = widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
   const fallback = `/images/${name}-${widths[widths.length - 1]}.webp`;
   const [w, h] = ratio;
@@ -39,8 +51,8 @@ export function Photo({ name, widths, ratio, alt, sizes, priority, media, classN
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "sync" : "async"}
       fetchPriority={priority ? "high" : "auto"}
-      style={{ aspectRatio: `${w} / ${h}` }}
-      className={`h-auto w-full object-cover ${className}`}
+      style={cover ? undefined : { aspectRatio: `${w} / ${h}` }}
+      className={`${cover ? "absolute inset-0 size-full" : "h-auto w-full"} object-cover ${className}`}
     />
   );
   if (!media) return img;

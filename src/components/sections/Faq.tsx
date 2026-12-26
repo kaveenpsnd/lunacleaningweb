@@ -38,7 +38,7 @@ type Props = {
   items: Item[];
   t: Dictionary;
   note?: ReactNode;
-  tone?: "plain" | "card";
+  tone?: "plain" | "soft";
 };
 
 /** Questions as native disclosures, so they open without JavaScript. */
@@ -46,10 +46,10 @@ export function Faq({ id, eyebrow, title, items, t, note, tone }: Props) {
   const slots = answerSlots(t);
   return (
     <Section id={id} eyebrow={eyebrow} title={title} tone={tone}>
-      <div className="max-w-[760px] space-y-3">
+      <div className="mx-auto max-w-[760px] space-y-3">
         {visibleItems(items, slots).map((item) => (
           <details key={item.q} className="group rounded-card bg-card ring-line ring-1">
-            <summary className="rounded-card text-deep flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 py-3 font-bold [&::-webkit-details-marker]:hidden">
+            <summary className="rounded-card text-ink hover:text-deep flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 py-3 font-bold [&::-webkit-details-marker]:hidden">
               <span className="flex-1">{item.q}</span>
               <span
                 aria-hidden="true"

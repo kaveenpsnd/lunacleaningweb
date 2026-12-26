@@ -6,44 +6,29 @@ test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
 const FIRST = "More time for you. Leave the cleaning to us.";
 
-test.describe("typed headline", () => {
-  test("starts on the real heading and keeps it for screen readers", async ({ page }) => {
+test.describe("Home headline", () => {
+  test("is one fixed line under a short service line", async ({ page }) => {
     await page.goto("/en/");
     const h1 = page.getByRole("heading", { level: 1 });
-    await expect(h1).toContainText(FIRST);
-    await expect(page.getByTestId("typed-headline")).toHaveText(FIRST);
-    // The accessible name stays the same while other lines are typed.
-    await page.waitForTimeout(5000);
-    await expect(h1).toHaveAccessibleName(/More time for you\. Leave the cleaning to us\./);
+    await expect(h1).toHaveText(`Cleaning service in Pori${FIRST}`);
+    await page.waitForTimeout(2500);
+    await expect(h1).toHaveText(`Cleaning service in Pori${FIRST}`);
+    // No indicative note or after-credit price in the hero (Chamika, 2026-12-26).
+    await expect(page.locator("section[aria-labelledby=hero-title]")).not.toContainText("*");
   });
+});
 
-  test("types the other lines without moving the page", async ({ page }) => {
+test.describe("menu bar", () => {
+  test("hides while scrolling down and comes back when scrolling up", async ({ page }) => {
     await page.goto("/en/");
-    const box = page.getByRole("heading", { level: 1 });
-    const before = (await box.boundingBox())!.height;
-    await expect(page.getByTestId("typed-headline")).toHaveText(
-      "A clean home, a lighter everyday life.",
-      { timeout: 9000 },
-    );
-    expect((await box.boundingBox())!.height).toBe(before);
-  });
-
-  test("a tap finishes it on the real heading", async ({ page }) => {
-    await page.goto("/en/");
-    await expect(page.getByTestId("typed-headline")).not.toHaveText(FIRST, { timeout: 9000 });
-    await page.getByTestId("typed-headline").click();
-    await expect(page.getByTestId("typed-headline")).toHaveText(FIRST);
-  });
-
-  test("stays still for reduced motion", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await context.newPage();
-    await page.goto("/fi/");
-    await page.waitForTimeout(5500);
-    await expect(page.getByTestId("typed-headline")).toHaveText(
-      "Enemmän aikaa sinulle. Siivous kuuluu meille.",
-    );
-    await context.close();
+    const header = page.locator("body > header");
+    await expect(header).toHaveAttribute("data-hidden", "false");
+    await page.mouse.wheel(0, 1200);
+    await expect(header).toHaveAttribute("data-hidden", "true");
+    await expect.poll(async () => (await header.boundingBox())!.y).toBeLessThan(-40);
+    await page.mouse.wheel(0, -300);
+    await expect(header).toHaveAttribute("data-hidden", "false");
+    await expect.poll(async () => (await header.boundingBox())!.y).toBe(0);
   });
 });
 
@@ -59,6 +44,25 @@ test.describe("scroll fade-ins", () => {
     await card.scrollIntoViewIfNeeded();
     await expect(card).toHaveClass(/revealed/);
     await expect(card).toHaveCSS("opacity", "1");
+  });
+
+  test("the step bubbles start empty and fill in turn when reached", async ({ page }) => {
+    await page.goto("/en/");
+    const steps = page.locator("#how .step");
+    await expect(steps).toHaveCount(4);
+    const fillScale = (i: number) =>
+      steps
+        .nth(i)
+        .locator(".step-bubble")
+        .evaluate((el) => getComputedStyle(el, "::before").scale);
+    await expect(steps.first()).toHaveClass(/reveal/);
+    expect(await fillScale(0)).toBe("0");
+    for (const i of [0, 1, 2, 3]) {
+      // On phones the steps stack, so each one is reached on its own.
+      await steps.nth(i).scrollIntoViewIfNeeded();
+      await expect(steps.nth(i)).toHaveClass(/revealed/);
+      await expect.poll(() => fillScale(i), { timeout: 4000 }).toBe("none");
+    }
   });
 
   test("the page passes axe once everything has faded in", async ({ page }) => {

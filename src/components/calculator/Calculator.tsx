@@ -54,10 +54,10 @@ const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
 const stepButton =
-  "grid size-12 shrink-0 place-items-center rounded-control border-2 border-control text-2xl leading-none text-deep transition-colors duration-200 ease-calm hover:bg-sage disabled:cursor-not-allowed disabled:opacity-40";
+  "grid size-12 shrink-0 place-items-center rounded-control border-2 border-control text-2xl leading-none text-deep transition-colors duration-200 ease-calm hover:bg-soft disabled:cursor-not-allowed disabled:opacity-40";
 
 const choice =
-  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
+  "flex min-h-12 cursor-pointer items-center justify-center rounded-control border-2 border-control px-3 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-soft has-[:checked]:border-deep has-[:checked]:bg-deep has-[:checked]:text-on-dark has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-deep";
 
 function Stepper({
   label,
@@ -152,10 +152,14 @@ function CalculatorForm({
   const visits = estimate?.taxCredit.visitsPerYear ?? 1;
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-start">
-      <form className="space-y-8" onSubmit={(event) => event.preventDefault()} noValidate>
+    <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-start lg:gap-8">
+      <form
+        className="rounded-panel bg-card ring-line space-y-8 p-5 shadow-[0_10px_30px_rgba(23,33,26,0.06)] ring-1 sm:p-7"
+        onSubmit={(event) => event.preventDefault()}
+        noValidate
+      >
         <fieldset>
-          <legend className="text-deep mb-3 font-bold">{t.serviceLegend}</legend>
+          <legend className="text-ink mb-3 font-bold">{t.serviceLegend}</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {SERVICES.map((id) => (
               <label key={id} className={choice}>
@@ -175,7 +179,7 @@ function CalculatorForm({
 
         {rooms ? (
           <fieldset>
-            <legend className="text-deep mb-3 font-bold">{sizeLabel}</legend>
+            <legend className="text-ink mb-3 font-bold">{sizeLabel}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {rooms.map((option, index) => (
                 <label key={option.rooms} className={choice}>
@@ -202,7 +206,7 @@ function CalculatorForm({
           </fieldset>
         ) : (
           <div>
-            <label htmlFor={sizeId} className="text-deep mb-3 block font-bold">
+            <label htmlFor={sizeId} className="text-ink mb-3 block font-bold">
               {sizeLabel}
             </label>
             <Stepper
@@ -253,7 +257,7 @@ function CalculatorForm({
         )}
 
         <div role="group" aria-labelledby={`${hoursId}-label`}>
-          <p id={`${hoursId}-label`} className="text-deep mb-3 font-bold">
+          <p id={`${hoursId}-label`} className="text-ink mb-3 font-bold">
             {t.hoursLabel}
           </p>
           <Stepper
@@ -266,7 +270,7 @@ function CalculatorForm({
           >
             <output
               id={hoursId}
-              className="rounded-control bg-sage text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold"
+              className="rounded-control bg-soft text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold"
             >
               {hoursText(hours)} {t.hoursUnit}
             </output>
@@ -289,7 +293,7 @@ function CalculatorForm({
 
         {service.frequencies.length > 1 && (
           <fieldset>
-            <legend className="text-deep mb-3 font-bold">{t.frequencyLegend}</legend>
+            <legend className="text-ink mb-3 font-bold">{t.frequencyLegend}</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {FREQUENCIES.filter((f) => service.frequencies.includes(f)).map((f) => (
                 <label key={f} className={choice}>
@@ -310,7 +314,7 @@ function CalculatorForm({
 
         {service.addons.length > 0 && (
           <fieldset>
-            <legend className="text-deep mb-3 font-bold">{t.addonsLegend}</legend>
+            <legend className="text-ink mb-3 font-bold">{t.addonsLegend}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {service.addons.map((addon) => {
                 const chosen = state.addons[state.service][addon.id] ?? 0;
@@ -388,7 +392,7 @@ function CalculatorForm({
         <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 md:hidden">
           <a
             href={`#${ids}-result`}
-            className="rounded-card bg-deep text-on-dark flex min-h-12 items-center justify-between gap-3 px-4 py-2 shadow-lg"
+            className="rounded-card bg-night text-on-dark flex min-h-12 items-center justify-between gap-3 px-4 py-2 shadow-lg"
           >
             <span className="text-base">
               {t.mobileTotal}{" "}
@@ -406,23 +410,27 @@ function CalculatorForm({
       <section
         id={`${ids}-result`}
         aria-labelledby={`${ids}-result-title`}
-        className="rounded-card bg-butter ring-line scroll-mt-24 p-5 ring-1 md:sticky md:top-24 md:p-6"
+        className="rounded-panel on-dark bg-night text-on-dark scroll-mt-24 p-6 md:sticky md:top-6 md:p-7"
       >
-        <h3 id={`${ids}-result-title`} className="font-display text-deep text-2xl font-semibold">
+        <h3 id={`${ids}-result-title`} className="text-on-dark-muted text-base font-semibold">
           {t.resultTitle}
         </h3>
-        <p className="text-trust mt-1 text-sm font-bold">{t.estimateLabel}</p>
+        <p className="bg-moon text-ink mt-2 inline-block rounded-full px-3 py-1 text-sm font-bold">
+          {t.estimateLabel}
+        </p>
 
         {estimate ? (
           <>
             <p className="tabular mt-4">
-              <span className="text-ink block text-4xl font-bold">
+              <span className="font-display block text-5xl font-semibold">
                 <CountUpPrice cents={estimate.totalCents} format={eur} />
                 {recurring && (
-                  <span className="text-muted ml-1 text-base font-normal">{t.perVisit}</span>
+                  <span className="text-on-dark-muted ml-2 font-sans text-base font-normal">
+                    {t.perVisit}
+                  </span>
                 )}
               </span>
-              <span className="text-muted mt-1 block text-sm">
+              <span className="text-on-dark-muted mt-2 block text-sm">
                 {t.vatIncluded} ·{" "}
                 {fill(t.workTime, { hours: hoursText(estimate.totalMinutes / 60) })}
               </span>
@@ -432,28 +440,28 @@ function CalculatorForm({
               {estimate.lines.map((line) => (
                 <div
                   key={line.kind === "base" ? "base" : line.id}
-                  className="border-line flex justify-between gap-4 border-t py-2"
+                  className="flex justify-between gap-4 border-t border-white/15 py-2"
                 >
                   <dt>
                     {line.kind === "base" ? t.lineBase : t.addons[line.id]}{" "}
-                    <span className="text-muted">({hoursText(line.minutes / 60)} h)</span>
+                    <span className="text-on-dark-muted">({hoursText(line.minutes / 60)} h)</span>
                   </dt>
                   <dd className="whitespace-nowrap">{eur(line.cents)}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="rounded-control bg-card mt-4 p-4 text-base">
+            <div className="rounded-card mt-4 bg-white/8 p-4 text-base">
               {estimate.taxCredit.noCreditFromThisAlone ? (
                 <p>{t.noCredit}</p>
               ) : (
                 <>
-                  <p className="text-deep font-bold">
+                  <p className="text-moon font-bold">
                     {fill(recurring ? t.afterCreditPerVisit : t.afterCredit, {
                       price: eur(estimate.taxCredit.afterCreditPerVisitCents),
                     })}
                   </p>
-                  <p className="text-muted mt-2 text-sm">
+                  <p className="text-on-dark-muted mt-2 text-sm">
                     {fill(t.creditNote, {
                       visits: visits === 1 ? t.visits.one : fill(t.visits.other, { count: visits }),
                     })}
@@ -469,12 +477,12 @@ function CalculatorForm({
         {quoteHref ? (
           <a
             href={quoteHref}
-            className="rounded-card bg-deep text-on-dark ease-calm hover:bg-ink mt-6 flex min-h-12 w-full items-center justify-center px-6 py-2 text-center text-base leading-snug font-semibold transition-colors duration-200"
+            className="rounded-card bg-moon text-ink ease-calm hover:bg-deep hover:text-on-dark mt-6 flex min-h-12 w-full items-center justify-center px-6 py-2 text-center text-base leading-snug font-bold transition-colors duration-200"
           >
             {t.quoteButton}
           </a>
         ) : null}
-        <p className="text-muted mt-2 text-center text-sm">{t.quoteNote}</p>
+        <p className="text-on-dark-muted mt-3 text-center text-sm">{t.quoteNote}</p>
         <p className="sr-only" aria-live="polite">
           {announced}
         </p>

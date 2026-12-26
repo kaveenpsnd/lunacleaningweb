@@ -1,32 +1,25 @@
 import { Photo } from "@/components/ui/Photo";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { fill as cardFill } from "@/components/ui/card-fill";
 import { Section } from "@/components/ui/Section";
-import { fill } from "@/components/ui/fill";
+import { CheckIcon } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
 import { fromPrices } from "@/lib/pricing/from-prices";
 import { routes } from "@/i18n/routes";
-import { typicalHours } from "./ServiceDetails";
 
 /** Home: a short card per service, linking to its section on the Services page. */
 export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <Section
-      id="services"
-      eyebrow={t.services.eyebrow}
-      title={t.services.title}
-      lead={t.services.lead}
-      tone="tinted"
-    >
+    <Section id="services" eyebrow={t.services.eyebrow} title={t.services.title} tone="soft">
       <ul data-stagger className="grid gap-6 md:grid-cols-3">
         {fromPrices(pricing).map(({ service, hourlyRateCents }) => {
           const item = t.services.items[service];
           return (
             <li
               key={service}
-              className="rounded-card border-line bg-card ease-calm group flex flex-col overflow-hidden border transition-[box-shadow,translate] duration-300 hover:shadow-[0_12px_28px_rgba(23,33,26,0.12)] motion-safe:hover:-translate-y-0.5"
+              className={`rounded-panel bg-card flex flex-col overflow-hidden shadow-[0_6px_24px_rgba(23,33,26,0.06)] motion-safe:hover:-translate-y-0.5 ${cardFill.card}`}
             >
               <Photo
                 name={`service-${service}`}
@@ -36,23 +29,30 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
                 sizes="(min-width: 768px) 352px, calc(100vw - 40px)"
               />
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-deep text-2xl font-semibold">{item.title}</h3>
-                <p className="text-muted mt-2 flex-1 text-base">{item.body}</p>
-                <p className="tabular mt-4">
-                  <span className="text-ink text-xl font-bold">
+                <h3 className={`font-display text-ink text-2xl font-semibold ${cardFill.title}`}>
+                  {item.title}
+                </h3>
+                <p className="tabular mt-1">
+                  <span className={`text-ink text-xl font-bold ${cardFill.title}`}>
                     {service !== "windows" && `${t.pricing.from} `}
                     {formatPrice(hourlyRateCents / 100, locale)}
                   </span>
-                  <span className="text-muted text-base">{t.services.perHourVat}</span>
+                  <span className={`text-muted text-base ${cardFill.body}`}>
+                    {t.services.perHourVat}
+                  </span>
                 </p>
-                {typicalHours(service) && (
-                  <p className="text-muted text-base">
-                    {fill(t.services.typical, { hours: typicalHours(service) })}
-                  </p>
-                )}
+                <ul className={`text-ink mt-4 flex-1 space-y-2 text-base ${cardFill.title}`}>
+                  {item.points.map((point) => (
+                    <li key={point} className="flex gap-2.5">
+                      <CheckIcon className={`text-trust mt-1 size-4 shrink-0 ${cardFill.check}`} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                {/* On the green card the outline button turns yellow, so it stays the thing to press. */}
                 <a
                   href={`${routes.services[locale]}#${service}`}
-                  className="text-deep mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"
+                  className="rounded-card border-deep text-deep ease-calm group-hover:border-moon group-hover:bg-moon group-hover:text-ink mt-6 inline-flex min-h-12 items-center justify-center gap-2 border-2 px-6 py-2 text-center text-base leading-snug font-semibold transition-colors duration-300"
                 >
                   {t.home.readMore}
                   <span
@@ -68,11 +68,6 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
           );
         })}
       </ul>
-      <p className="mt-8">
-        <ButtonLink variant="secondary" href={routes.services[locale]}>
-          {t.home.allServices}
-        </ButtonLink>
-      </p>
     </Section>
   );
 }

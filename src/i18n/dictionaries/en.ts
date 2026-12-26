@@ -29,21 +29,13 @@ export const en: Dictionary = {
     quote: "Get a quote",
   },
   hero: {
-    title: "Home cleaning, move-out cleaning and window cleaning",
-    /** Follows the title; the city in the right grammatical case. */
-    inCity: "in Pori",
-    headlines: [
-      "More time for you. Leave the cleaning to us.",
-      "A clean home, a lighter everyday life.",
-      "Cleaning help you can trust.",
-    ],
-    lead: "Let us take care of your home while you enjoy more time for the things that matter.",
+    /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
+    tagline: "Cleaning service in Pori",
+    headline: "More time for you. Leave the cleaning to us.",
+    points: ["Reply within 24 h", "Satisfaction guarantee", "Local team in Pori"],
     fromPrice: "from",
     perHour: "/h",
     vatNote: "incl. 25.5% VAT",
-    afterCredit: "about {price}/h after the household tax credit*",
-    afterCreditNote:
-      "*Indicative. The credit is 40% of the labour cost once your yearly €150 own share is used up. A single small job may not qualify on its own.",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
     image: "A cleaner wiping the counter in a bright kitchen",
@@ -53,7 +45,8 @@ export const en: Dictionary = {
     alt: "Photo placeholder",
   },
   trust: {
-    title: "Why Luna?",
+    eyebrow: "Why Luna",
+    title: "Cleaning you don't have to think about",
     items: {
       register: {
         title: "In the prepayment register",
@@ -62,22 +55,23 @@ export const en: Dictionary = {
       insured: { title: "Liability insured", body: "Insurer: {insurer}." },
       guarantee: {
         title: "Satisfaction guarantee",
-        body: "Not happy with the cleaning? Contact us within 24 hours and we'll find a fix together.",
+        body: "Not happy? Tell us within 24 hours and we'll find a fix together.",
       },
       reply: {
-        title: "Reply within 24 hours",
-        body: "We answer quote requests within 24 hours on business days.",
+        title: "Quick replies",
+        body: "An answer within 24 hours on business days.",
       },
       local: {
         title: "Local in Pori",
-        body: "A small team based in Pori. Trips beyond 20 km are agreed in advance.",
+        body: "A small team that knows the area.",
       },
       noLockIn: { title: "No lock-in", body: "Pause or stop whenever you like. {terms}" },
+      prices: { title: "Clear prices", body: "Hourly rates up front, VAT included." },
     },
   },
   services: {
     eyebrow: "Services",
-    title: "What do we do?",
+    title: "What we do",
     lead: "We offer regular home cleaning, move-in and move-out cleaning, and window cleaning.",
     perHourVat: "/h incl. VAT",
     typical: "Typically {hours}",
@@ -88,18 +82,33 @@ export const en: Dictionary = {
         title: "Regular home cleaning",
         body: "Make your everyday life easier with our regular cleaning. We clean according to your preferences and help keep your home fresh, tidy and comfortable.",
         image: "A cleaner vacuuming the wooden floor of a living room",
+        points: [
+          "Weekly, every 2 weeks or monthly",
+          "Kitchen, bathroom and every room",
+          "Oven, fridge and sauna as extras",
+        ],
         typical: "2–4 h",
       },
       moving: {
         title: "Move-in and move-out cleaning",
         body: "Moving can be stressful. Let us take care of the cleaning! We prepare your new home before you move in, or clean your previous home after you move out.",
         image: "A cleaner wiping empty cupboards next to moving boxes",
+        points: [
+          "Before you move in or after you move out",
+          "Fridge cleaning included",
+          "Windows, oven and sauna as extras",
+        ],
         typical: "4–9 h",
       },
       windows: {
         title: "Window cleaning",
         body: "Enjoy brighter rooms and clear views. We clean your windows carefully so they shine.",
         image: "A cleaner washing a window with a squeegee",
+        points: [
+          "Glass inside and out, where reachable",
+          "Frames, sills and edges",
+          "Brighter rooms and clear views",
+        ],
         typical: "2–3 h",
       },
     },
@@ -136,24 +145,12 @@ export const en: Dictionary = {
   },
   steps: {
     eyebrow: "How it works",
-    title: "Four clear steps",
+    title: "Four simple steps",
     items: [
-      {
-        title: "Get a price or send a request",
-        body: "See an estimate straight away, before you give any contact details.",
-      },
-      {
-        title: "We confirm the scope and price",
-        body: "We reply {response} and agree a time. No commitment.",
-      },
-      {
-        title: "Cleaning day",
-        body: "Our cleaner arrives at the agreed time and follows the task list.",
-      },
-      {
-        title: "An itemised invoice",
-        body: "The labour cost is shown separately, so claiming the household tax credit in MyTax (OmaVero) is easy.",
-      },
+      { title: "Get a price", body: "Use the calculator or ask us." },
+      { title: "We confirm", body: "Scope, price and time, {response}." },
+      { title: "We clean", body: "On time, by the task list." },
+      { title: "Clear invoice", body: "Labour shown for the tax credit." },
     ],
   },
   tax: {
@@ -184,7 +181,6 @@ export const en: Dictionary = {
     title: "Who cleans your home?",
     body: "We are a small, dedicated cleaning team committed to providing reliable and personal cleaning services. We believe every home deserves care and attention. Our goal is to make your everyday life easier by providing cleaning services you can trust.",
     image: "Five cleaners in Luna uniforms in a bright living room",
-    imageCaption: "Illustrative image",
     why: [
       {
         title: "Experienced cleaners",
@@ -337,8 +333,11 @@ export const en: Dictionary = {
     invalid: "Check the size to see the price.",
   },
   quote: {
+    eyebrow: "Contact",
+    blockTitle: "Let's make your home shine",
+    blockLead: "Tell us what you need. We confirm the price before anything is booked.",
     title: "Request a free quote",
-    lead: "Leave your phone number or email and we will get back to you {response}. The quote is free and with no obligation.",
+    lead: "Free and with no obligation. We reply {response}.",
     nameLabel: "Name",
     phoneLabel: "Phone",
     emailLabel: "Email",
@@ -421,10 +420,14 @@ export const en: Dictionary = {
   },
   home: {
     readMore: "Read more",
-    allServices: "All services and task lists",
     aboutTitle: "A small team that cares about your home",
-    aboutBody:
-      "We are a small, dedicated cleaning team committed to providing reliable and personal cleaning services.",
+    aboutBody: "A small local team in Pori. Fair prices, careful work and quick answers.",
+    aboutPoints: [
+      "Satisfaction guarantee",
+      "Reply within 24 h",
+      "Local in Pori",
+      "Clear hourly prices",
+    ],
     aboutLink: "Meet the team",
     quoteTitle: "Ready for a clean home?",
     quoteBody: "Send a quote request and we will reply {response}.",
@@ -437,16 +440,15 @@ export const en: Dictionary = {
     included: "What's included",
   },
   contactPage: {
-    eyebrow: "Other ways to reach us",
-    title: "Call, message or email",
-    phone: "Phone",
+    title: "Good to know",
+    phone: "Call us",
     whatsapp: "WhatsApp",
-    whatsappAction: "Send a message on WhatsApp",
+    whatsappHint: "Send a message or photos",
     email: "Email",
     responseTitle: "Reply time",
-    response: "We reply to quote requests {response}.",
-    cancellationTitle: "Cancellations",
+    cancellationTitle: "Cancelling",
     areaTitle: "Service area",
+    travelShort: "Trips beyond 20 km are agreed in advance.",
   },
   terms: {
     response: "within 24 hours on business days",
@@ -481,7 +483,8 @@ export const en: Dictionary = {
     businessId: "Business ID (Y-tunnus)",
     checkBusinessId: "Check the business ID in the YTJ register",
     serviceArea: "Service area",
-    illustrative: "Photos on this site are illustrative.",
+    tagline: "Home, move-out and window cleaning in Pori.",
+    socialLabel: "Luna on social media",
     privacy: "Privacy notice",
     privacyHref: "/en/privacy/",
     accessibility: "Accessibility feedback",

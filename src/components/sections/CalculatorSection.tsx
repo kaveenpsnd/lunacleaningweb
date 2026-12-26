@@ -27,7 +27,7 @@ export function CalculatorSection({
       eyebrow={standalone ? undefined : t.calculator.eyebrow}
       title={t.calculator.title}
       lead={t.calculator.lead}
-      tone="card"
+      tone="soft"
     >
       <noscript>
         <p className="rounded-control bg-butter text-ink mb-6 p-4">{t.common.noScript}</p>

@@ -60,16 +60,16 @@ export function MobileNav({ locale, t }: Props) {
   const pages = ["home", ...navPages] as const;
   return (
     <details className="group lg:hidden">
-      <summary className="rounded-card border-control text-deep inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="rounded-card border-line text-deep hover:border-deep inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
         <MenuIcon className="size-5 group-open:hidden" />
         <CloseIcon className="hidden size-5 group-open:block" />
         {t.menu}
       </summary>
       <nav
         aria-label={t.label}
-        className="bg-canvas border-line absolute inset-x-0 top-full z-50 border-t shadow-lg"
+        className="bg-canvas absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 rounded-[18px] shadow-[0_12px_30px_rgba(10,16,12,0.2)]"
       >
-        <ul className="mx-auto max-w-[1120px] px-5 py-3 sm:px-8">
+        <ul className="px-5 py-2">
           {pages.map((page) => {
             const href = routes[page][locale];
             const current = isCurrent(href);

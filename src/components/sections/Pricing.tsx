@@ -19,7 +19,7 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
       eyebrow={t.pricing.eyebrow}
       title={t.pricing.title}
       lead={t.pricing.lead}
-      tone="card"
+      tone="plain"
     >
       <div
         role="region"
@@ -31,7 +31,7 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
           <caption id="pricing-caption" className="sr-only">
             {t.pricing.caption}
           </caption>
-          <thead className="bg-sage text-muted text-sm">
+          <thead className="bg-soft text-muted text-sm">
             <tr>
               <th scope="col" className="px-4 py-3 font-bold">
                 {t.pricing.service}
@@ -80,11 +80,11 @@ export function Pricing({ locale, t }: { locale: Locale; t: Dictionary }) {
         </table>
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-card bg-sage p-5">
+        <div className="rounded-card bg-soft p-5">
           <h3 className="text-deep font-bold">{t.pricing.addonsTitle}</h3>
           <p className="text-muted mt-1 text-base">{t.pricing.addonsBody}</p>
         </div>
-        <div className="rounded-card bg-sage p-5">
+        <div className="rounded-card bg-soft p-5">
           <h3 className="text-deep font-bold">
             {showSupplies ? t.pricing.suppliesTitle : t.pricing.travelTitle}
           </h3>

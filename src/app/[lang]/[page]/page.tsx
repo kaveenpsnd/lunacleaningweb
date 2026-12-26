@@ -46,6 +46,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[page]">):
   });
 }
 
+// The photo behind each page's heading band.
+const headerPhoto: Record<ContentPage, string> = {
+  services: "service-moving",
+  calculator: "service-regular",
+  about: "service-windows",
+  faq: "service-regular",
+  contact: "service-windows",
+};
+
 function body(page: ContentPage, locale: Locale, t: Dictionary): ReactNode {
   switch (page) {
     case "services":
@@ -66,6 +75,7 @@ function body(page: ContentPage, locale: Locale, t: Dictionary): ReactNode {
             title={t.calcFaq.title}
             items={t.calcFaq.items}
             t={t}
+            tone="soft"
           />
         </>
       );
@@ -114,7 +124,7 @@ export default async function ContentPageView({ params }: PageProps<"/[lang]/[pa
   const t = getDictionary(locale);
   return (
     <>
-      <PageHeader title={t.pages[page].title} lead={t.pages[page].lead} />
+      <PageHeader title={t.pages[page].title} lead={t.pages[page].lead} photo={headerPhoto[page]} />
       {body(page, locale, t)}
     </>
   );
