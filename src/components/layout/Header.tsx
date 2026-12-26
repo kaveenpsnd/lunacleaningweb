@@ -41,7 +41,8 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           href={`tel:${business.phoneE164}`}
           className="rounded-card bg-moon text-ink ease-calm hover:bg-deep hover:text-on-dark hidden min-h-11 items-center gap-2 px-4 text-base font-bold whitespace-nowrap transition-colors duration-200 md:inline-flex"
         >
-          <PhoneIcon className="size-5 shrink-0" />
+          {/* 1024–1279 px: no icon, so "Soita nyt" fits beside the full Finnish menu. */}
+          <PhoneIcon className="size-5 shrink-0 lg:max-xl:hidden" />
           {t.contact.callNow}
           <span className="sr-only">: {business.phoneDisplay.value}</span>
         </a>

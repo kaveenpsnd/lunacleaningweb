@@ -250,7 +250,8 @@ test("the header call button says 'call us now' and stays inside the menu bar", 
       await expect(button).toHaveAttribute("href", /^tel:/);
       const pill = (await page.getByRole("banner").locator("div").first().boundingBox())!;
       const box = (await button.boundingBox())!;
-      expect(box.x + box.width).toBeLessThanOrEqual(pill.x + pill.width);
+      // Inside the bar's own 8 px right padding, with room for font differences.
+      expect(box.x + box.width).toBeLessThanOrEqual(pill.x + pill.width - 6);
       expect(box.height).toBeLessThan(60); // one line
       await context.close();
     }
