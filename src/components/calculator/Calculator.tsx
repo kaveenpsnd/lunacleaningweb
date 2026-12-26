@@ -379,7 +379,8 @@ function CalculatorForm({
                       className="accent-deep size-5 shrink-0"
                     />
                     <span className="text-deep min-w-0 flex-1 font-semibold max-sm:text-[0.9rem] max-sm:leading-snug">
-                      {t.addons[addon.id]}
+                      {/* A soft hyphen, so narrow phones break it as "Mikroaalto-uuni". */}
+                      {t.addons[addon.id].replace("aaltouuni", "aalto\u00aduuni")}
                       <span className="text-muted block text-sm font-normal sm:hidden">
                         {fill(t.addonMinutes, { minutes: addon.minutes })}
                       </span>
