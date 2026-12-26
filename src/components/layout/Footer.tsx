@@ -140,6 +140,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
 
         <p className="text-on-dark-muted border-t border-white/15 pt-6 text-sm sm:col-span-2 lg:col-span-4">
           © {new Date().getFullYear()} {business.legalName.value}. {t.footer.rights}
+          <span className="mt-1 block">* {t.footer.vatNote}</span>
         </p>
       </div>
     </footer>

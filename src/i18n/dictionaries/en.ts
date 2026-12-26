@@ -34,7 +34,6 @@ export const en: Dictionary = {
     headline: "More time for you. Leave the cleaning to us.",
     fromPrice: "from",
     perHour: "/h",
-    vatNote: "incl. 25.5% VAT",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
     image: "A cleaner wiping the counter in a bright kitchen",
@@ -488,6 +487,8 @@ export const en: Dictionary = {
     privacyHref: "/en/privacy/",
     accessibility: "Accessibility feedback",
     accessibilityHref: "/en/privacy/#accessibility",
+    /** The * after the from-price in the Home hero points here (Chamika, 2026-12-26). */
+    vatNote: "All prices include 25.5% VAT.",
     rights: "All rights reserved.",
   },
   mobileBar: {

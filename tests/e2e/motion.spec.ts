@@ -16,7 +16,8 @@ test.describe("Home headline", () => {
     // A minimal hero: the price carries a * that points to the VAT note, and no list of points.
     const hero = page.locator("section[aria-labelledby=hero-title]");
     await expect(hero).toContainText("from €33.50/h*");
-    await expect(hero).toContainText("* incl. 25.5% VAT");
+    await expect(hero).not.toContainText("VAT");
+    await expect(page.locator("footer")).toContainText("* All prices include 25.5% VAT.");
     await expect(hero.locator("ul")).toHaveCount(0);
   });
 });

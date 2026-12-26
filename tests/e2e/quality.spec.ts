@@ -59,6 +59,8 @@ test("every visible link and button is at least 44 × 44 px", async ({ page }) =
         ),
       ]
         .filter((el) => el.offsetParent !== null && !el.closest(".sr-only"))
+        // The links inside a closed menu aren't shown (Chrome may still report a layout box).
+        .filter((el) => !el.closest("details:not([open]) > :not(summary)"))
         .filter((el) => {
           // Links inside running text are exempt (WCAG 2.5.8 inline exception).
           if (
@@ -186,7 +188,7 @@ test("the phone menu opens without JavaScript", async ({ browser }) => {
   await page.goto("/fi/");
   const menu = page.getByRole("navigation", { name: "Päävalikko" }).filter({ visible: true });
   await expect(menu).toHaveCount(0);
-  await page.getByText("Valikko", { exact: true }).click();
+  await page.locator("summary", { hasText: "Valikko" }).click();
   await expect(menu.getByRole("link")).toHaveCount(6);
   await context.close();
 });
@@ -210,4 +212,25 @@ test.describe("unconfirmed client details", () => {
       page.getByRole("contentinfo").getByRole("img", { name: "Luna cleaning service" }),
     ).toBeVisible();
   });
+});
+
+test("on small phones the logo keeps its shape and the quick-contact bar fits", async ({
+  browser,
+}) => {
+  for (const width of [320, 360, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 700 }, isMobile: true });
+    const page = await context.newPage();
+    await page.goto("/fi/");
+    const logo = await page.getByRole("banner").getByRole("img").boundingBox();
+    // The logo file is 320 × 102: its shown width must follow its height.
+    expect(logo!.width / logo!.height).toBeGreaterThan(3);
+    const bar = page.getByRole("navigation", { name: "Pikayhteydet" });
+    for (const link of await bar.getByRole("link").all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    await expect(bar.getByRole("link", { name: "Tarjouspyyntö" })).toBeVisible();
+    await context.close();
+  }
 });

@@ -25,13 +25,20 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
             {t.hero.tagline}
           </span>
-          <span className="font-display block max-w-[16ch] text-[2.5rem] leading-[1.08] font-semibold md:text-[3.25rem]">
-            {t.hero.headline}
+          {/* Two lines on desktop, one sentence each (Chamika, 2026-12-26). */}
+          <span className="font-display block max-w-[16ch] text-[2.5rem] leading-[1.08] font-semibold md:text-[3.25rem] lg:max-w-none">
+            {t.hero.headline.split(/(?<=\.)\s+/).map((sentence, i) => (
+              <span key={i} className="lg:block">
+                {i > 0 && " "}
+                {sentence}
+              </span>
+            ))}
           </span>
         </h1>
         <p className="tabular mt-6 text-2xl font-bold md:text-[1.75rem]">
           {t.hero.fromPrice} {formatPrice(regular.hourlyRateCents / 100, locale)}
           {t.hero.perHour}
+          {/* The * points to the VAT note in the footer. */}
           <span aria-hidden="true">*</span>
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -42,11 +49,6 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.hero.requestQuote}
           </ButtonLink>
         </div>
-        {/* Consumer prices must say they include VAT: kept as a small footnote (Chamika, 2026-12-26). */}
-        <p className="text-on-dark-muted mt-6 text-sm">
-          <span aria-hidden="true">* </span>
-          {t.hero.vatNote}
-        </p>
       </div>
     </section>
   );

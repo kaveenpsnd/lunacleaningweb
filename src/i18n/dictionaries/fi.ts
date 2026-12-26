@@ -34,7 +34,6 @@ export const fi = {
     headline: "Enemmän aikaa sinulle. Siivous kuuluu meille.",
     fromPrice: "alk.",
     perHour: "/h",
-    vatNote: "sis. ALV 25,5 %",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
     image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",
@@ -492,6 +491,8 @@ export const fi = {
     privacyHref: "/fi/tietosuojaseloste/",
     accessibility: "Saavutettavuuspalaute",
     accessibilityHref: "/fi/tietosuojaseloste/#accessibility",
+    /** The * after the from-price in the Home hero points here (Chamika, 2026-12-26). */
+    vatNote: "Kaikki hinnat sisältävät ALV:n 25,5 %.",
     rights: "Kaikki oikeudet pidätetään.",
   },
   mobileBar: {
