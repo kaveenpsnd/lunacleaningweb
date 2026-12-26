@@ -93,6 +93,8 @@ test.describe("contact paths", () => {
       "aria-current",
       "page",
     );
+    // Home is the first link on every screen size (Chamika, 2026-12-26).
+    await expect(menu.getByRole("link").first()).toHaveAttribute("href", "/en/");
     await menu
       .getByRole("link", { name: /^(FAQ|Contact)$/ })
       .last()

@@ -32,19 +32,11 @@ export const fi = {
     /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
     tagline: "Siivouspalvelu Porissa",
     headline: "Enemmän aikaa sinulle. Siivous kuuluu meille.",
-    points: ["Vastaus 24 tunnissa", "Tyytyväisyystakuu", "Paikallinen tiimi Porissa"],
     fromPrice: "alk.",
     perHour: "/h",
     vatNote: "sis. ALV 25,5 %",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
-    /** The hero photo controls (the photos themselves are decorative). */
-    slides: {
-      group: "Kuvat",
-      photo: "Kuva {n}/{total}",
-      pause: "Pysäytä kuvien vaihtuminen",
-      play: "Jatka kuvien vaihtumista",
-    },
     image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",
   },
   image: {

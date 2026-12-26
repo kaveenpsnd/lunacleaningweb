@@ -18,10 +18,11 @@ function useCurrent() {
 /** Page links in the header from 1024px up. */
 export function DesktopNav({ locale, t }: Props) {
   const isCurrent = useCurrent();
+  const pages = ["home", ...navPages] as const;
   return (
     <nav aria-label={t.label} className="hidden lg:block">
       <ul className="flex items-center">
-        {navPages.map((page) => {
+        {pages.map((page) => {
           const href = routes[page][locale];
           const current = isCurrent(href);
           return (

@@ -1,5 +1,4 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { CheckIcon } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -15,13 +14,13 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
       className="on-dark bg-night text-on-dark relative isolate overflow-hidden"
       aria-labelledby="hero-title"
     >
-      <HeroSlides labels={t.hero.slides} />
+      <HeroSlides />
       {/* Darkens the photo so the white text keeps its contrast. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-20 sm:px-8 md:pt-[7.5rem] md:pb-20">
+      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-[7.5rem] md:pb-16">
         <h1 id="hero-title">
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
             {t.hero.tagline}
@@ -30,12 +29,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.hero.headline}
           </span>
         </h1>
-        <p className="tabular mt-6">
-          <span className="text-2xl font-bold md:text-[1.75rem]">
-            {t.hero.fromPrice} {formatPrice(regular.hourlyRateCents / 100, locale)}
-            {t.hero.perHour}
-          </span>{" "}
-          <span className="text-on-dark-muted">{t.hero.vatNote}</span>
+        <p className="tabular mt-6 text-2xl font-bold md:text-[1.75rem]">
+          {t.hero.fromPrice} {formatPrice(regular.hourlyRateCents / 100, locale)}
+          {t.hero.perHour}
+          <span aria-hidden="true">*</span>
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#calculator" variant="primaryOnDark">
@@ -45,16 +42,11 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.hero.requestQuote}
           </ButtonLink>
         </div>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-base font-semibold">
-          {t.hero.points.map((point) => (
-            <li key={point} className="flex items-center gap-2">
-              <span className="bg-moon text-ink grid size-6 shrink-0 place-items-center rounded-full">
-                <CheckIcon className="size-3.5" />
-              </span>
-              {point}
-            </li>
-          ))}
-        </ul>
+        {/* Consumer prices must say they include VAT: kept as a small footnote (Chamika, 2026-12-26). */}
+        <p className="text-on-dark-muted mt-6 text-sm">
+          <span aria-hidden="true">* </span>
+          {t.hero.vatNote}
+        </p>
       </div>
     </section>
   );

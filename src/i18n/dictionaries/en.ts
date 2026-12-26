@@ -32,19 +32,11 @@ export const en: Dictionary = {
     /** The small line above the headline: short, no hyphens (Chamika, 2026-12-26). */
     tagline: "Cleaning service in Pori",
     headline: "More time for you. Leave the cleaning to us.",
-    points: ["Reply within 24 h", "Satisfaction guarantee", "Local team in Pori"],
     fromPrice: "from",
     perHour: "/h",
     vatNote: "incl. 25.5% VAT",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
-    /** The hero photo controls (the photos themselves are decorative). */
-    slides: {
-      group: "Photos",
-      photo: "Photo {n} of {total}",
-      pause: "Pause the photos",
-      play: "Play the photos",
-    },
     image: "A cleaner wiping the counter in a bright kitchen",
   },
   image: {
