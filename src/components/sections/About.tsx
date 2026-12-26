@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function About({ t }: { t: Dictionary }) {
   return (
     <Section id="team" eyebrow={t.about.eyebrow} title={t.about.title}>
-      <div className="grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-14">
+      <div className="grid gap-7 md:grid-cols-[1fr_1.3fr] md:gap-10 lg:gap-14">
         <div>
           <div className="rounded-panel overflow-hidden">
             <Photo
@@ -16,6 +16,7 @@ export function About({ t }: { t: Dictionary }) {
               alt={t.about.image}
               sizes="(min-width: 768px) 420px, calc(100vw - 40px)"
               priority
+              className="max-md:max-h-80 max-md:object-[50%_38%]"
             />
           </div>
         </div>

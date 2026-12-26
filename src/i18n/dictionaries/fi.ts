@@ -219,7 +219,6 @@ export const fi = {
       },
       { title: "Vastaamme nopeasti", body: "Vastaamme tarjouspyyntöihin {response}." },
     ],
-    reviewsNote: "Asiakasarviot lisätään tähän, kun niitä on kertynyt.",
   },
   faq: {
     eyebrow: "Usein kysyttyä",
@@ -490,7 +489,7 @@ export const fi = {
     socialLabel: "Luna sosiaalisessa mediassa",
     privacy: "Tietosuojaseloste",
     privacyHref: "/fi/tietosuojaseloste/",
-    accessibility: "Saavutettavuuspalaute",
+    accessibility: "Saavutettavuus\u00adpalaute",
     accessibilityHref: "/fi/tietosuojaseloste/#accessibility",
     /** The * after the from-price in the Home hero points here (Chamika, 2026-12-26). */
     vatNote: "Kaikki hinnat sisältävät ALV:n 25,5 %.",

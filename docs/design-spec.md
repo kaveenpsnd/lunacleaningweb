@@ -75,7 +75,7 @@ Pastels (`sage`, `butter`, `moon`, `mist`, `line`) are never used for text on li
 
 ## 3. Space, shape, depth
 
-- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px. Sections: 64px mobile, 96px desktop.
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px. Sections: 48px mobile, 64px tablet, 96px desktop.
 - Content width: 1120px max; text blocks 65ch max.
 - Radius: 10px cards and buttons, 6px inputs and chips, full round for pills.
 - Shadow: one soft level only, `0 1px 2px rgb(8 16 13 / 0.06)`. Cards rely on `line` borders.

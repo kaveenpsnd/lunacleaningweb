@@ -77,7 +77,7 @@ function Stepper({
   children: ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 max-sm:justify-between">
       <button
         type="button"
         className={stepButton}
@@ -154,7 +154,8 @@ function CalculatorForm({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-8">
       <form
-        className="rounded-panel bg-card ring-line space-y-8 p-5 shadow-[0_10px_30px_rgba(23,33,26,0.06)] ring-1 sm:p-7"
+        data-quiet-bar-zone
+        className="rounded-panel bg-card ring-line space-y-7 p-5 shadow-[0_10px_30px_rgba(23,33,26,0.06)] ring-1 sm:p-7 lg:space-y-8"
         onSubmit={(event) => event.preventDefault()}
         noValidate
       >
@@ -180,7 +181,7 @@ function CalculatorForm({
         {rooms ? (
           <fieldset>
             <legend className="text-ink mb-3 font-bold">{sizeLabel}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2">
               {rooms.map((option, index) => (
                 <label key={option.rooms} className={choice}>
                   <input
@@ -217,7 +218,7 @@ function CalculatorForm({
               lessDisabled={sizeValid && size <= limits.min}
               moreDisabled={sizeValid && size >= limits.max}
             >
-              <div className="relative w-36">
+              <div className="relative w-36 max-sm:flex-1">
                 <input
                   id={sizeId}
                   type="number"
@@ -270,7 +271,7 @@ function CalculatorForm({
           >
             <output
               id={hoursId}
-              className="rounded-control bg-soft text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold"
+              className="rounded-control bg-soft text-ink tabular grid h-12 w-36 place-items-center text-lg font-bold max-sm:flex-1"
             >
               {hoursText(hours)} {t.hoursUnit}
             </output>
@@ -315,7 +316,7 @@ function CalculatorForm({
         {service.addons.length > 0 && (
           <fieldset>
             <legend className="text-ink mb-3 font-bold">{t.addonsLegend}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2">
               {service.addons.map((addon) => {
                 const chosen = state.addons[state.service][addon.id] ?? 0;
                 if (addon.kind === "perUnit") {
@@ -323,7 +324,7 @@ function CalculatorForm({
                   return (
                     <div
                       key={addon.id}
-                      className="rounded-control border-line border-2 p-3 sm:col-span-2"
+                      className="rounded-control border-line col-span-2 border-2 p-3"
                     >
                       <label htmlFor={countId} className="text-deep block font-semibold">
                         {t.addons[addon.id]}{" "}
@@ -359,7 +360,7 @@ function CalculatorForm({
                                 count: Number(event.target.value),
                               })
                             }
-                            className="rounded-control border-control bg-card text-ink tabular focus-visible:border-deep h-12 w-24 [appearance:textfield] border-2 text-center text-lg font-bold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                            className="rounded-control border-control bg-card text-ink tabular focus-visible:border-deep h-12 w-24 [appearance:textfield] border-2 text-center text-lg font-bold max-sm:flex-1 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                           />
                         </Stepper>
                       </div>
@@ -369,7 +370,7 @@ function CalculatorForm({
                 return (
                   <label
                     key={addon.id}
-                    className="rounded-control border-line has-[:checked]:border-deep has-[:focus-visible]:outline-deep flex min-h-12 cursor-pointer items-center gap-3 border-2 px-3 py-2 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2"
+                    className="rounded-control border-line has-[:checked]:border-deep has-[:focus-visible]:outline-deep flex min-h-12 cursor-pointer items-center gap-2 border-2 px-2 py-2 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 sm:gap-3 sm:px-3"
                   >
                     <input
                       type="checkbox"
@@ -377,8 +378,14 @@ function CalculatorForm({
                       onChange={() => dispatch({ type: "toggleAddon", addon: addon.id })}
                       className="accent-deep size-5 shrink-0"
                     />
-                    <span className="text-deep flex-1 font-semibold">{t.addons[addon.id]}</span>
-                    <span className="text-muted text-sm">
+                    <span className="text-deep min-w-0 flex-1 font-semibold max-sm:text-[0.9rem] max-sm:leading-snug">
+                      {/* A soft hyphen, so narrow phones break it as "Mikroaalto-uuni". */}
+                      {t.addons[addon.id].replace("aaltouuni", "aalto\u00aduuni")}
+                      <span className="text-muted block text-sm font-normal sm:hidden">
+                        {fill(t.addonMinutes, { minutes: addon.minutes })}
+                      </span>
+                    </span>
+                    <span className="text-muted hidden text-sm sm:inline">
                       {fill(t.addonMinutes, { minutes: addon.minutes })}
                     </span>
                   </label>
@@ -388,8 +395,8 @@ function CalculatorForm({
           </fieldset>
         )}
 
-        {/* Phones: the running total stays in view while the options scroll past. */}
-        <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 md:hidden">
+        {/* Phones and tablets: the running total stays in view while the options scroll past. */}
+        <div className="total-bar sticky z-30 lg:hidden">
           <a
             href={`#${ids}-result`}
             className="rounded-card bg-night text-on-dark flex min-h-12 items-center justify-between gap-3 px-4 py-2 shadow-lg"

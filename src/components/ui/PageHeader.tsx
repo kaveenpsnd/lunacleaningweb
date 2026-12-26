@@ -18,7 +18,7 @@ export function PageHeader({
 }) {
   const { ratio, focus, panX, panTo } = pagePhotos[photo];
   return (
-    <div className="on-dark bg-night text-on-dark relative isolate flex flex-col justify-center overflow-hidden md:min-h-[clamp(24rem,calc(100vw/3.6+3rem),32rem)]">
+    <div className="on-dark bg-night text-on-dark relative isolate flex flex-col justify-center overflow-hidden md:min-h-[22rem] lg:min-h-[clamp(24rem,calc(100vw/3.6+3rem),32rem)]">
       <div
         className="absolute inset-0 -z-20"
         style={{ "--pan-x": panX, "--pan-to": panTo } as CSSProperties}
@@ -39,13 +39,15 @@ export function PageHeader({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-32 md:pb-14">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-28 pb-10 max-md:text-center sm:px-8 md:pt-32 md:pb-14">
         {/* Long titles wrap before they reach the person on the right side of the photo. */}
-        <h1 className="font-display text-[2.5rem] leading-[1.1] font-semibold md:max-w-[15ch] md:text-[3.5rem]">
+        <h1 className="font-display text-[2.25rem] leading-[1.1] font-semibold md:max-w-[15ch] md:text-[3.5rem]">
           {title}
         </h1>
         {lead && (
-          <p className="text-on-dark-muted mt-4 max-w-[56ch] text-lg md:max-w-[44ch]">{lead}</p>
+          <p className="text-on-dark-muted mt-3 max-w-[56ch] text-lg max-md:mx-auto max-md:text-base md:mt-4 md:max-w-[44ch]">
+            {lead}
+          </p>
         )}
       </div>
     </div>

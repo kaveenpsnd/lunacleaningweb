@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { heroSlides, tallSrcSet, wideSrcSet, type HeroPhoto } from "@/components/ui/hero-photos";
 
+// Faces lower in the tall crop: on short phones the spare height is cut from the top instead.
+const low: readonly HeroPhoto[] = ["hero-kitchen", "hero-relax"];
+
 /** How long each photo stays, and how long the fade to the next one takes. */
 const STAY_MS = 6000;
 
@@ -84,7 +87,7 @@ function Slide({ name, first, visible }: { name: HeroPhoto; first: boolean; visi
         loading={first ? "eager" : "lazy"}
         decoding={first ? "sync" : "async"}
         fetchPriority={first ? "high" : "low"}
-        className={`ease-calm absolute inset-0 size-full object-cover object-top transition-opacity duration-[1200ms] md:object-[75%_top] lg:object-[right_top] ${
+        className={`ease-calm absolute inset-0 size-full object-cover transition-opacity duration-[1200ms] md:object-[75%_top] lg:object-[right_top] ${low.includes(name) ? "object-bottom" : "object-top"} ${
           visible ? "opacity-100" : "opacity-0"
         }`}
       />

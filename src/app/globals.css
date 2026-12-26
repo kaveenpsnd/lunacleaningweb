@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Small phones, narrow or short: the hero tightens so its text stays below the faces. */
+@custom-variant small-phone (@media (width < 360px) or ((width < 768px) and (height < 720px)));
+
 /* Design tokens from docs/design-spec.md ("Quiet Moonlit Trust" + readability rules). */
 @theme {
   /* "Fresh meadow" (decided 2026-12-25): the client's green #367b00 and yellow #f8c200.
@@ -50,6 +53,14 @@
     -webkit-font-smoothing: antialiased;
     hyphens: auto;
     overflow-wrap: break-word;
+  }
+
+  /* Phones and tablets: English words are short enough to wrap whole ("business", not
+     "busi-ness"). Finnish keeps its hyphens. */
+  @media (width < 64rem) {
+    :lang(en) body {
+      hyphens: manual;
+    }
   }
 
   h1,
@@ -148,6 +159,31 @@
     height: 2px;
     background: repeating-linear-gradient(90deg, #d4d0c4 0 6px, transparent 6px 12px);
   }
+  /* Tablets: the steps are centred, so the line runs from bubble to bubble. */
+  @media (width >= 48rem) and (width < 64rem) {
+    .step-line {
+      left: calc(50% + 1.625rem + 0.75rem);
+      right: calc(-50% - 1.5rem + 1.625rem + 0.75rem);
+    }
+  }
+  /* Phones: the steps stack in the centre, joined by a short line down to the next bubble. */
+  @media (width < 48rem) {
+    .step-line {
+      top: auto;
+      bottom: -2rem;
+      left: calc(50% - 1px);
+      right: auto;
+      width: 2px;
+      height: 1.5rem;
+      background: repeating-linear-gradient(180deg, #d4d0c4 0 6px, transparent 6px 12px);
+    }
+    .step-line::after {
+      transform-origin: top;
+    }
+    .step.reveal:not(.revealed) .step-line::after {
+      scale: 1 0;
+    }
+  }
   .step-line::after {
     content: "";
     position: absolute;
@@ -173,6 +209,26 @@
   }
   .step.revealed .step-line::after {
     transition: scale 0.5s var(--ease-calm) calc(var(--step, 0) * 0.45s + 0.55s);
+  }
+
+  /* Phones and tablets: the contact bar steps aside while the calculator or the form is in use
+     (src/components/layout/QuietBar.tsx), and the calculator's total takes its place. */
+  .contact-bar {
+    transition:
+      translate 0.25s var(--ease-calm),
+      visibility 0.25s;
+  }
+  @media (width < 64rem) {
+    html[data-quiet-bar] .contact-bar {
+      translate: 0 130%;
+      visibility: hidden;
+    }
+  }
+  .total-bar {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+  html[data-quiet-bar] .total-bar {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
   }
 
   /* Arriving at the quote form from a button: a short yellow glow says "here it is". */

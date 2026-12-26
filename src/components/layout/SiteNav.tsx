@@ -6,6 +6,8 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { navPages, routes } from "@/i18n/routes";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
+import { MenuDisclosure } from "./MenuDisclosure";
+
 type Props = { locale: Locale; t: Dictionary["nav"] };
 
 function useCurrent() {
@@ -60,7 +62,7 @@ export function MobileNav({ locale, t }: Props) {
   const isCurrent = useCurrent();
   const pages = ["home", ...navPages] as const;
   return (
-    <details className="group lg:hidden">
+    <MenuDisclosure className="group lg:hidden">
       <summary className="rounded-card border-line text-deep hover:border-deep inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 border-2 px-3 font-semibold max-[419px]:px-2 [&::-webkit-details-marker]:hidden">
         <MenuIcon className="size-5 group-open:hidden" />
         <CloseIcon className="hidden size-5 group-open:block" />
@@ -69,7 +71,7 @@ export function MobileNav({ locale, t }: Props) {
       </summary>
       <nav
         aria-label={t.label}
-        className="bg-canvas absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 rounded-[18px] shadow-[0_12px_30px_rgba(10,16,12,0.2)]"
+        className="bg-canvas absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 rounded-[18px] shadow-[0_12px_30px_rgba(10,16,12,0.2)] sm:left-auto sm:w-72"
       >
         <ul className="px-5 py-2">
           {pages.map((page) => {
@@ -93,6 +95,6 @@ export function MobileNav({ locale, t }: Props) {
           })}
         </ul>
       </nav>
-    </details>
+    </MenuDisclosure>
   );
 }

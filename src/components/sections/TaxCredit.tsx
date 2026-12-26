@@ -32,7 +32,7 @@ export function TaxCredit({ locale, t }: { locale: Locale; t: Dictionary }) {
       id="tax-credit"
       eyebrow={t.tax.eyebrow.replace("{years}", pricing.taxCredit.years)}
       title={t.tax.title}
-      lead={t.tax.lead}
+      lead={<span className="block max-md:text-left">{t.tax.lead}</span>}
       tone="plain"
     >
       <div className="grid gap-8 md:grid-cols-2">

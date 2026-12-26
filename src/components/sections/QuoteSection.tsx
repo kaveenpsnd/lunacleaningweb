@@ -41,51 +41,22 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   return (
     <section id="quote" aria-labelledby="quote-title" className="bg-canvas quote-band">
-      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-        <div>
+      <div className="mx-auto grid max-w-[1120px] gap-x-14 gap-y-8 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:py-24">
+        <div className="max-lg:text-center">
           <SectionHeading
             id="quote"
             eyebrow={t.quote.eyebrow}
             title={t.quote.blockTitle}
             lead={t.quote.blockLead}
             centered={false}
+            leadCentered="belowLg"
           />
-          <ul className="mt-8 space-y-3">
-            {ways.map(({ icon: Icon, title, body, href }) => {
-              const inner = (
-                <>
-                  <span
-                    className={`bg-butter text-deep grid size-11 shrink-0 place-items-center rounded-full ${cardFill.icon}`}
-                  >
-                    <Icon className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className={`text-ink block font-bold ${cardFill.title}`}>{title}</span>
-                    <span className={`text-muted block text-base ${cardFill.body}`}>{body}</span>
-                  </span>
-                </>
-              );
-              const box = `rounded-card ring-line flex items-center gap-4 p-4 ring-1 hover:ring-deep ${cardFill.card}`;
-              return (
-                <li key={title}>
-                  {href ? (
-                    <a
-                      href={href}
-                      rel={href.startsWith("http") ? "noopener" : undefined}
-                      className={box}
-                    >
-                      {inner}
-                    </a>
-                  ) : (
-                    <div className={box}>{inner}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
         </div>
 
-        <div className="rounded-panel bg-card ring-line self-start p-6 shadow-[0_12px_36px_rgba(23,33,26,0.08)] ring-1 sm:p-8">
+        <div
+          className="rounded-panel bg-card ring-line self-start p-5 shadow-[0_12px_36px_rgba(23,33,26,0.08)] ring-1 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          data-quiet-bar-zone
+        >
           <h3 className="font-display text-ink text-[1.75rem] leading-tight font-semibold">
             {t.quote.title}
           </h3>
@@ -114,6 +85,42 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
             privacyHref={t.footer.privacyHref}
             response={t.terms.response}
           />
+        </div>
+
+        <div className="lg:col-start-1 lg:row-start-2">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {ways.map(({ icon: Icon, title, body, href }) => {
+              const inner = (
+                <>
+                  <span
+                    className={`bg-butter text-deep grid size-11 shrink-0 place-items-center rounded-full ${cardFill.icon}`}
+                  >
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`text-ink block font-bold ${cardFill.title}`}>{title}</span>
+                    <span className={`text-muted block text-base ${cardFill.body}`}>{body}</span>
+                  </span>
+                </>
+              );
+              const box = `rounded-card ring-line flex h-full items-center gap-4 p-4 ring-1 hover:ring-deep ${cardFill.card}`;
+              return (
+                <li key={title}>
+                  {href ? (
+                    <a
+                      href={href}
+                      rel={href.startsWith("http") ? "noopener" : undefined}
+                      className={box}
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className={box}>{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

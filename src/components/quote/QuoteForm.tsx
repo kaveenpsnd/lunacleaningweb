@@ -78,7 +78,7 @@ export function QuoteForm(props: Props) {
 const input =
   "block min-h-12 w-full rounded-control border-2 border-field bg-card px-3 py-2 text-base text-ink transition-colors duration-200 ease-calm hover:border-deep focus-visible:border-deep aria-[invalid=true]:border-[#a1260d]";
 const submitClass =
-  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-[background-color,color,translate,scale,box-shadow] duration-200 ease-calm hover:bg-deep hover:text-on-dark hover:shadow-[0_6px_16px_rgba(23,33,26,0.18)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon max-sm:w-full px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-[background-color,color,translate,scale,box-shadow] duration-200 ease-calm hover:bg-deep hover:text-on-dark hover:shadow-[0_6px_16px_rgba(23,33,26,0.18)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:opacity-60";
 const secondary =
   "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-soft";
 

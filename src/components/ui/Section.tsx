@@ -29,9 +29,9 @@ export function Section({
   const centered = align === "center";
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={tones[tone]}>
-      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-24">
+      <div className="mx-auto max-w-[1120px] px-5 py-12 sm:px-8 md:py-16 lg:py-24">
         <SectionHeading id={id} eyebrow={eyebrow} title={title} lead={lead} centered={centered} />
-        {children && <div className="mt-10 md:mt-12">{children}</div>}
+        {children && <div className="mt-8 lg:mt-12">{children}</div>}
       </div>
     </section>
   );
@@ -44,12 +44,14 @@ export function SectionHeading({
   title,
   lead,
   centered = true,
+  leadCentered,
 }: {
   id: string;
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   centered?: boolean;
+  leadCentered?: "belowLg";
 }) {
   return (
     <div className={centered ? "mx-auto max-w-[44rem] text-center" : ""}>
@@ -61,7 +63,11 @@ export function SectionHeading({
         {title}
       </h2>
       {lead && (
-        <p className={`text-muted mt-3 max-w-[52ch] ${centered ? "mx-auto" : ""}`}>{lead}</p>
+        <p
+          className={`text-muted mt-3 max-w-[52ch] ${centered ? "mx-auto" : leadCentered ? "max-lg:mx-auto" : ""}`}
+        >
+          {lead}
+        </p>
       )}
     </div>
   );
