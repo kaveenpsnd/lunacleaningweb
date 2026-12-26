@@ -21,12 +21,12 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-20 sm:px-8 md:pt-40 md:pb-24">
+      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-20 sm:px-8 md:pt-[7.5rem] md:pb-20">
         <h1 id="hero-title">
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
             {t.hero.tagline}
           </span>
-          <span className="font-display block max-w-[16ch] text-[2.5rem] leading-[1.08] font-semibold md:text-[3.75rem]">
+          <span className="font-display block max-w-[16ch] text-[2.5rem] leading-[1.08] font-semibold md:text-[3.25rem]">
             {t.hero.headline}
           </span>
         </h1>
