@@ -54,10 +54,11 @@ export function HeroSlides({ labels }: { labels: Labels }) {
         ))}
       </div>
       {ready && (
+        // Bottom left, under the text: the WhatsApp button holds the bottom right corner.
         <div
           role="group"
           aria-label={labels.group}
-          className="absolute right-2 bottom-2 flex items-center sm:right-4 sm:bottom-3"
+          className="absolute inset-x-0 bottom-2 mx-auto flex max-w-[1120px] items-center px-2 sm:bottom-3 sm:px-5"
         >
           {heroSlides.map((name, i) => (
             <button
@@ -97,7 +98,6 @@ function Slide({ name, first, visible }: { name: HeroPhoto; first: boolean; visi
     <picture>
       <source media="(min-width: 768px)" srcSet={wideSrcSet(name)} sizes="100vw" />
       {/* Static export: next/image would serve the originals unoptimised, so we ship our own sizes. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/images/${name}-tall-850.webp`}
         srcSet={tallSrcSet(name)}

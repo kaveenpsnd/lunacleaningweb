@@ -4,7 +4,7 @@
  * kept plain for text) and `<name>-tall-<width>.webp` (9:16, cropped round the person, for phones).
  */
 export const heroPhotos = {
-  "hero-vacuum": { focus: "object-[72%_8%]" },
+  "hero-vacuum": { focus: "object-[72%_0%]" },
   "hero-windows": { focus: "object-[78%_25%]" },
   "hero-kitchen": { focus: "object-[66%_42%]" },
   "hero-relax": { focus: "object-[72%_52%]" },
