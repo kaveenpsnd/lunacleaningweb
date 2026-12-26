@@ -53,7 +53,7 @@ export function ServiceDetails({ locale, t }: { locale: Locale; t: Dictionary })
                     </p>
                   )}
                   {/* Equal full-width buttons until they fit side by side. */}
-                  <div className="mt-6 grid gap-3 lg:flex lg:flex-wrap">
+                  <div className="mt-6 grid gap-3 xl:flex xl:flex-wrap">
                     <ButtonLink href={`${routes.calculator[locale]}?service=${service}#calculator`}>
                       {t.serviceDetail.calculate}
                     </ButtonLink>

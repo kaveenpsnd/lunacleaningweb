@@ -272,3 +272,33 @@ test("the 'What's included' boxes share the same edges", async ({ page }) => {
     }
   }
 });
+
+test("the price table keeps its words apart and fits a phone", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/en/services/");
+  const table = page.getByRole("table");
+  await expect(table.getByRole("link", { name: "Move-in and move-out cleaning" })).toBeVisible();
+  const scroller = table.locator("xpath=..");
+  const fits = await scroller.evaluate((el) => el.scrollWidth <= el.clientWidth);
+  expect(fits).toBe(true);
+  await context.close();
+});
+
+test("the two buttons under each service are the same width when stacked", async ({ browser }) => {
+  for (const [path, width] of [
+    ["/en/services/", 1024],
+    ["/en/services/", 390],
+    ["/fi/palvelut/", 768],
+  ] as const) {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(path);
+    for (const id of ["regular", "moving", "windows"]) {
+      const links = page.locator(`section#${id} h2 ~ div a`);
+      const [a, b] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
+      if (Math.abs(a.y - b.y) > 1) expect(Math.abs(a.width - b.width)).toBeLessThan(1);
+    }
+    await context.close();
+  }
+});
