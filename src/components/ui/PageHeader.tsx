@@ -37,10 +37,13 @@ export function PageHeader({
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
       <div className="mx-auto w-full max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-32 md:pb-14">
-        <h1 className="font-display text-[2.5rem] leading-[1.1] font-semibold md:text-[3.5rem]">
+        {/* Long titles wrap before they reach the person on the right side of the photo. */}
+        <h1 className="font-display text-[2.5rem] leading-[1.1] font-semibold md:max-w-[15ch] md:text-[3.5rem]">
           {title}
         </h1>
-        {lead && <p className="text-on-dark-muted mt-4 max-w-[56ch] text-lg">{lead}</p>}
+        {lead && (
+          <p className="text-on-dark-muted mt-4 max-w-[56ch] text-lg md:max-w-[44ch]">{lead}</p>
+        )}
       </div>
     </div>
   );

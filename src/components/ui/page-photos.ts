@@ -10,7 +10,7 @@ import { wideWidths } from "./hero-photos";
  */
 export const pagePhotos = {
   "page-services": { ratio: [2688, 1966], focus: "object-[72%_26%]" },
-  "page-calculator": { ratio: [2986, 1664], focus: "object-[78%_95%]" },
+  "page-calculator": { ratio: [2986, 1664], focus: "object-[78%_65%]" },
   "page-about": { ratio: [2986, 1664], focus: "object-[76%_24%]" },
   "page-faq": { ratio: [2986, 1664], focus: "object-[70%_100%]" },
   "page-contact": { ratio: [2986, 1664], focus: "object-[72%_40%]" },
