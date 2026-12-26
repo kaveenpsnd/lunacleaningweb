@@ -2,22 +2,24 @@
 
 /* Design tokens from docs/design-spec.md ("Quiet Moonlit Trust" + readability rules). */
 @theme {
-  /* "Fresh meadow" (decided 2026-12-25): the client's green #367b00 and yellow #f8c200. */
+  /* "Fresh meadow" (decided 2026-12-25): the client's green #367b00 and yellow #f8c200.
+     Redesign (2026-12-26): no green backgrounds. White and a warm off-white carry the page;
+     yellow is the main button colour and green the accent, hover and heading colour. */
   --color-canvas: #ffffff;
   --color-card: #ffffff;
+  --color-soft: #f7f5f0; /* alternate sections */
   --color-ink: #17211a;
-  --color-deep: #2b6300; /* buttons, headings, form band: 7.3:1 with white */
+  --color-deep: #2b6300; /* headings, hover and selected states: 7.3:1 with white */
   --color-trust: #367b00; /* client green: links, icons, eyebrows */
-  --color-moon: #f8c200; /* client yellow: always with ink text, never white */
-  --color-night: #1e3d0b; /* footer and phone bar */
-  --color-mist: #c9e3b0;
-  --color-sage: #eff6e8;
+  --color-moon: #f8c200; /* client yellow: main buttons, always with ink text, never white */
+  --color-night: #1b1f1c; /* footer, phone bar and the calculator result */
   --color-butter: #fff6d6;
   --color-muted: #4b5a47;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #c9e3b0;
-  --color-line: #dbe7d1;
+  --color-on-dark-muted: #c8cdc6;
+  --color-line: #e7e4dc;
   --color-control: #6b8a5e;
+  --color-field: #848b81; /* form field borders: 3.5:1 on white */
   --color-control-on-dark: #9ccc7a;
   --color-included: #367b00;
   --color-placeholder: #f3e1f0;
@@ -26,7 +28,8 @@
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
 
-  --radius-card: 10px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
   --radius-control: 6px;
 
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
@@ -103,6 +106,65 @@
   .reveal.revealed {
     opacity: 1;
     translate: none;
+  }
+
+  /* How it works: numbered bubbles joined by a line. Filled by default; when ScrollReveal
+     holds a step back (.reveal), its bubble and line start empty and fill in turn once it
+     comes into view (.revealed). */
+  .step-bubble {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    overflow: hidden;
+    border: 2px solid var(--color-deep);
+    border-radius: 9999px;
+    background: var(--color-card);
+    color: var(--color-on-dark);
+  }
+  .step-bubble::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-deep);
+  }
+  .step-line {
+    position: absolute;
+    top: calc(1.625rem - 1px);
+    left: calc(3.25rem + 0.75rem);
+    right: calc(-1.5rem + 0.75rem);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #d4d0c4 0 6px, transparent 6px 12px);
+  }
+  .step-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-deep);
+    transform-origin: left;
+  }
+  .step.reveal:not(.revealed) .step-bubble {
+    color: var(--color-deep);
+  }
+  .step.reveal:not(.revealed) .step-bubble::before {
+    scale: 0;
+  }
+  .step.reveal:not(.revealed) .step-line::after {
+    scale: 0 1;
+  }
+  /* The fill animates only on the way in, so the empty state applies at once. */
+  .step.revealed .step-bubble {
+    transition: color 0.3s var(--ease-calm) calc(var(--step, 0) * 0.45s + 0.3s);
+  }
+  .step.revealed .step-bubble::before {
+    transition: scale 0.55s var(--ease-calm) calc(var(--step, 0) * 0.45s + 0.15s);
+  }
+  .step.revealed .step-line::after {
+    transition: scale 0.5s var(--ease-calm) calc(var(--step, 0) * 0.45s + 0.55s);
   }
 
   /* Arriving at the quote form from a button: a short yellow glow says "here it is". */

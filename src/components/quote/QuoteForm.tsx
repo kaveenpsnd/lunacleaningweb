@@ -76,11 +76,11 @@ export function QuoteForm(props: Props) {
 }
 
 const input =
-  "block min-h-12 w-full rounded-control border-2 border-transparent bg-card px-3 py-2 text-base text-ink focus-visible:border-ink aria-[invalid=true]:border-[#a1260d]";
+  "block min-h-12 w-full rounded-control border-2 border-field bg-card px-3 py-2 text-base text-ink transition-colors duration-200 ease-calm hover:border-deep focus-visible:border-deep aria-[invalid=true]:border-[#a1260d]";
 const submitClass =
-  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-[background-color,translate,scale,box-shadow] duration-200 ease-calm hover:bg-[#ffd43b] hover:shadow-[0_6px_16px_rgba(0,0,0,0.25)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center rounded-card bg-moon px-8 py-2 text-center text-base leading-snug font-bold text-ink transition-[background-color,color,translate,scale,box-shadow] duration-200 ease-calm hover:bg-deep hover:text-on-dark hover:shadow-[0_6px_16px_rgba(23,33,26,0.18)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:opacity-60";
 const secondary =
-  "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-sage";
+  "inline-flex min-h-12 items-center justify-center rounded-card border-2 border-control px-6 py-2 text-center text-base leading-snug font-semibold text-deep transition-colors duration-200 ease-calm hover:bg-soft";
 
 type Status = "idle" | "sending" | "sent" | "failed" | "rate" | "notConfigured";
 type Context = Pick<Parameters<typeof buildPayload>[0], "selection" | "estimate" | "service">;
@@ -169,12 +169,7 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
 
   if (status === "sent") {
     return (
-      <div
-        ref={resultRef}
-        tabIndex={-1}
-        role="status"
-        className="rounded-card bg-card text-ink max-w-[680px] p-6"
-      >
+      <div ref={resultRef} tabIndex={-1} role="status" className="text-ink">
         <h3 className="font-display text-deep text-2xl font-semibold">{t.successTitle}</h3>
         <p className="mt-2">{fill(t.successBody, { response })}</p>
         <a href={whatsappLink(t.whatsappMessage)} rel="noopener" className={`${secondary} mt-6`}>
@@ -210,11 +205,7 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={(event) => void handleSubmit(onValid, showSummary)(event)}
-      className="max-w-[680px]"
-    >
+    <form noValidate onSubmit={(event) => void handleSubmit(onValid, showSummary)(event)}>
       {summaryErrors.length > 0 && (
         <div
           ref={summaryRef}
@@ -277,7 +268,7 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
             </Field>
           </div>
           {/* One hint for both fields: either way of answering is enough. */}
-          <p id={id("phone-hint")} className="text-on-dark-muted mt-2 text-sm">
+          <p id={id("phone-hint")} className="text-muted mt-2 text-sm">
             <span id={id("email-hint")}>{reachable ? t.contactOk : t.contactHint}</span>
           </p>
         </div>
@@ -291,10 +282,10 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
             {...register("message")}
             className={input}
           />
-          <p id={id("message-hint")} className="text-on-dark-muted mt-2 text-sm">
+          <p id={id("message-hint")} className="text-muted mt-2 text-sm">
             {t.messageHint}
             {charsLeft <= 300 && (
-              <span className="text-on-dark ml-2 font-bold whitespace-nowrap">
+              <span className="text-ink ml-2 font-bold whitespace-nowrap">
                 {fill(t.charsLeft, { count: Math.max(charsLeft, 0) })}
               </span>
             )}
@@ -354,10 +345,10 @@ function Form({ locale, t, labels, privacyHref, response, context }: Props & { c
               ? t.retry
               : t.submit}
         </button>
-        <p className="text-on-dark-muted text-sm">
+        <p className="text-muted text-sm">
           {fill(t.privacy, {
             link: (
-              <a href={privacyHref} className="text-on-dark underline underline-offset-4">
+              <a href={privacyHref} className="text-deep underline underline-offset-4">
                 {t.privacyLink}
               </a>
             ),
@@ -381,7 +372,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="text-on-dark mb-2 block font-bold">
+      <label htmlFor={htmlFor} className="text-ink mb-2 block font-bold">
         {label}
       </label>
       <div className="relative">{children}</div>

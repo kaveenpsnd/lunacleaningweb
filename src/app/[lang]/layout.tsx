@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { MobileBar } from "@/components/layout/MobileBar";
+import { MobileBar, WhatsAppButton } from "@/components/layout/MobileBar";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { site } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
@@ -40,6 +40,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </main>
         <Footer locale={lang} t={t} />
         <MobileBar locale={lang} t={t} />
+        <WhatsAppButton t={t} />
         <ScrollReveal />
       </body>
     </html>

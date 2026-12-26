@@ -8,8 +8,9 @@ import { DesktopNav, MobileNav } from "./SiteNav";
 
 export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <header className="bg-canvas text-ink border-line relative border-b">
-      <div className="mx-auto flex max-w-[1120px] items-center gap-2 px-5 py-3 sm:gap-3 sm:px-8">
+    // Floats over the photo at the top of every page as a white bar.
+    <header className="text-ink absolute inset-x-0 top-0 z-30 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="bg-canvas relative mx-auto flex max-w-[1120px] items-center gap-2 rounded-[18px] py-2 pr-2 pl-4 shadow-[0_8px_30px_rgba(10,16,12,0.18)] sm:gap-3 sm:pl-5">
         <a
           href={routes.home[locale]}
           className="rounded-control mr-auto flex min-h-11 items-center"
@@ -35,7 +36,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         {/* Phones have the call button in the sticky bar at the bottom. */}
         <a
           href={`tel:${business.phoneE164}`}
-          className="rounded-card bg-moon text-ink ease-calm hidden min-h-11 items-center gap-2 px-4 text-base font-bold whitespace-nowrap transition-colors duration-200 hover:bg-[#ffd43b] md:inline-flex"
+          className="rounded-card bg-moon text-ink ease-calm hover:bg-deep hover:text-on-dark hidden min-h-11 items-center gap-2 px-4 text-base font-bold whitespace-nowrap transition-colors duration-200 md:inline-flex"
         >
           <PhoneIcon className="size-5 shrink-0" />
           <span className="xl:hidden">{t.contact.call}</span>

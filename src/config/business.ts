@@ -34,6 +34,16 @@ export const business = {
     privacyTransfers: false,
     privacyRetention: false,
   },
+  /**
+   * Social media pages, shown as icons in the footer. Chamika sends the addresses later: an
+   * empty one shows its icon without a link.
+   */
+  social: {
+    facebook: "",
+    instagram: "",
+    tiktok: "",
+    linkedin: "",
+  },
   /** Finnish business register search, where anyone can check the Y-tunnus. */
   ytjUrl: "https://tietopalvelu.ytj.fi/",
 } as const;

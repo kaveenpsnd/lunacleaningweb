@@ -4,11 +4,11 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 
 export function OurPromise({ t }: { t: Dictionary }) {
   return (
-    <Section id="promise" eyebrow={t.promise.eyebrow} title={t.promise.title} tone="card">
+    <Section id="promise" eyebrow={t.promise.eyebrow} title={t.promise.title} tone="soft">
       <ul data-stagger className="grid gap-6 md:grid-cols-3">
         {t.promise.items.map((item) => (
-          <li key={item.title} className="border-trust border-l-2 pl-4">
-            <h3 className="text-deep font-bold">{item.title}</h3>
+          <li key={item.title} className="rounded-card bg-card p-6">
+            <h3 className="text-ink text-lg font-bold">{item.title}</h3>
             <p className="text-muted mt-1 text-base">
               {fill(item.body, { response: t.terms.response })}
             </p>

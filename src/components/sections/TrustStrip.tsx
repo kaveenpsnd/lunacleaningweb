@@ -1,17 +1,19 @@
 import { fill } from "@/components/ui/fill";
+import { SectionHeading } from "@/components/ui/Section";
 import {
-  CheckIcon,
   ClockIcon,
   PinIcon,
   ReceiptIcon,
   ShieldIcon,
+  SmileIcon,
+  TagIcon,
   UnlockIcon,
 } from "@/components/ui/icons";
 import { business } from "@/config/business";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
- * Up to four reasons to choose Luna. Claims the client hasn't confirmed yet (prepayment
+ * Up to four reasons to choose Luna, as cards. Claims the client hasn't confirmed yet (prepayment
  * register, insurance, no lock-in terms) stay hidden until `business` says they're confirmed.
  */
 export function TrustStrip({ t }: { t: Dictionary }) {
@@ -31,7 +33,7 @@ export function TrustStrip({ t }: { t: Dictionary }) {
           body: fill(items.insured.body, { insurer: t.placeholders.insurer }),
         }
       : null,
-    { icon: CheckIcon, title: items.guarantee.title, body: items.guarantee.body },
+    { icon: SmileIcon, title: items.guarantee.title, body: items.guarantee.body },
     { icon: ClockIcon, title: items.reply.title, body: items.reply.body },
     { icon: PinIcon, title: items.local.title, body: items.local.body },
     business.confirmed.noLockInTerms
@@ -41,24 +43,21 @@ export function TrustStrip({ t }: { t: Dictionary }) {
           body: fill(items.noLockIn.body, { terms: t.placeholders.terms }),
         }
       : null,
+    { icon: TagIcon, title: items.prices.title, body: items.prices.body },
   ];
   const list = all.filter((item) => item !== null).slice(0, 4);
   return (
-    <section id="trust" aria-labelledby="trust-title" className="border-line bg-card border-b">
-      <div className="mx-auto max-w-[1120px] px-5 py-10 sm:px-8">
-        <h2 id="trust-title" className="sr-only">
-          {t.trust.title}
-        </h2>
-        <ul
-          className={`grid gap-6 sm:grid-cols-2 ${list.length === 3 ? "md:grid-cols-3" : "lg:grid-cols-4"}`}
-        >
+    <section id="trust" aria-labelledby="trust-title" className="bg-canvas">
+      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-24">
+        <SectionHeading id="trust" eyebrow={t.trust.eyebrow} title={t.trust.title} />
+        <ul data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {list.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="flex gap-3">
-              <Icon className="text-trust mt-0.5 size-7 shrink-0" />
-              <div>
-                <h3 className="text-deep font-bold">{title}</h3>
-                <p className="text-muted mt-1 text-base">{body}</p>
-              </div>
+            <li key={title} className="rounded-card bg-soft p-6">
+              <span className="bg-card text-trust grid size-11 place-items-center rounded-[10px] shadow-[0_2px_8px_rgba(23,33,26,0.06)]">
+                <Icon className="size-6" />
+              </span>
+              <h3 className="text-ink mt-5 text-lg font-bold">{title}</h3>
+              <p className="text-muted mt-1 text-base">{body}</p>
             </li>
           ))}
         </ul>

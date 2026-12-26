@@ -38,7 +38,7 @@ export const fi = {
       "Puhdas koti, kevyempi arki.",
       "Siivousapua, johon voit luottaa.",
     ],
-    lead: "Anna meidän huolehtia kodistasi, jotta sinulle jää enemmän aikaa tärkeille asioille.",
+    points: ["Vastaus 24 tunnissa", "Tyytyväisyystakuu", "Paikallinen tiimi Porissa"],
     fromPrice: "alk.",
     perHour: "/h",
     vatNote: "sis. ALV 25,5 %",
@@ -54,7 +54,8 @@ export const fi = {
     alt: "Kuvan paikka",
   },
   trust: {
-    title: "Miksi Luna?",
+    eyebrow: "Miksi Luna",
+    title: "Siivous, josta sinun ei tarvitse huolehtia",
     items: {
       register: {
         title: "Ennakkoperintärekisterissä",
@@ -63,25 +64,26 @@ export const fi = {
       insured: { title: "Vastuuvakuutettu", body: "Vakuutusyhtiö {insurer}." },
       guarantee: {
         title: "Tyytyväisyystakuu",
-        body: "Etkö ole tyytyväinen? Ota yhteyttä 24 tunnin kuluessa, niin etsimme yhdessä ratkaisun.",
+        body: "Etkö ole tyytyväinen? Kerro 24 tunnin sisällä, niin etsimme yhdessä ratkaisun.",
       },
       reply: {
-        title: "Vastaus 24 tunnissa",
-        body: "Vastaamme tarjouspyyntöihin arkipäivisin 24 tunnin sisällä.",
+        title: "Nopea vastaus",
+        body: "Vastaamme arkipäivisin 24 tunnin sisällä.",
       },
       local: {
         title: "Paikallinen Porissa",
-        body: "Pieni porilainen tiimi. Yli 20 km:n matkoista sovitaan etukäteen.",
+        body: "Pieni tiimi, joka tuntee alueen.",
       },
       noLockIn: {
         title: "Ei sitoutumista",
         body: "Voit tauottaa tai lopettaa milloin vain. {terms}",
       },
+      prices: { title: "Selkeät hinnat", body: "Tuntihinnat näet heti, ALV sisältyy." },
     },
   },
   services: {
     eyebrow: "Palvelut",
-    title: "Mitä teemme?",
+    title: "Mitä teemme",
     lead: "Tarjoamme säännöllistä kotisiivousta, muuttosiivousta sekä ikkunanpesua.",
     perHourVat: "/h sis. ALV",
     typical: "Tyypillisesti {hours}",
@@ -92,18 +94,33 @@ export const fi = {
         title: "Säännöllinen kotisiivous",
         body: "Helpota arkeasi säännöllisillä siivouspalveluillamme. Siivoamme toiveidesi mukaisesti ja autamme pitämään kotisi raikkaana, siistinä ja viihtyisänä.",
         image: "Siivooja imuroi olohuoneen puulattiaa",
+        points: [
+          "Viikoittain, joka toinen viikko tai kerran kuussa",
+          "Keittiö, kylpyhuone ja kaikki huoneet",
+          "Lisäksi uuni, jääkaappi ja sauna",
+        ],
         typical: "2–4 h",
       },
       moving: {
         title: "Muuttosiivous",
         body: "Muutto voi olla stressaavaa. Anna meidän huolehtia siivouksesta! Valmistelemme uuden kotisi ennen muuttoasi tai siivoamme entisen kotisi muuton jälkeen.",
         image: "Siivooja pyyhkii tyhjän asunnon kaappeja muuttolaatikoiden vieressä",
+        points: [
+          "Ennen muuttoa tai muuton jälkeen",
+          "Jääkaapin puhdistus sisältyy",
+          "Lisäksi ikkunat, uuni ja sauna",
+        ],
         typical: "4–9 h",
       },
       windows: {
         title: "Ikkunanpesu",
         body: "Nauti valoisammista huoneista ja kirkkaista näkymistä. Huolehdimme ikkunoiden huolellisesta pesusta, jotta ne saadaan loistamaan.",
         image: "Siivooja pesee ikkunaa lastalla",
+        points: [
+          "Lasit sisä- ja ulkopuolelta, missä mahdollista",
+          "Karmit, ikkunalaudat ja reunat",
+          "Valoisammat huoneet ja kirkkaat näkymät",
+        ],
         typical: "2–3 h",
       },
     },
@@ -140,24 +157,12 @@ export const fi = {
   },
   steps: {
     eyebrow: "Näin se toimii",
-    title: "Neljä selkeää vaihetta",
+    title: "Neljä helppoa vaihetta",
     items: [
-      {
-        title: "Laske hinta tai lähetä tarjouspyyntö",
-        body: "Näet hinta-arvion heti, ennen kuin annat yhteystietojasi.",
-      },
-      {
-        title: "Vahvistamme sisällön ja hinnan",
-        body: "Vastaamme {response} ja sovimme ajan. Ei sitoutumista.",
-      },
-      {
-        title: "Siivouspäivä",
-        body: "Siivoojamme tulee sovittuna aikana ja siivoaa tehtävälistan mukaan.",
-      },
-      {
-        title: "Erittelevä lasku",
-        body: "Laskulla on työn osuus erikseen, joten kotitalousvähennyksen hakeminen OmaVerossa on helppoa.",
-      },
+      { title: "Laske hinta", body: "Käytä laskuria tai kysy meiltä." },
+      { title: "Vahvistamme", body: "Sisältö, hinta ja aika {response}." },
+      { title: "Siivoamme", body: "Sovittuna aikana, tehtävälistan mukaan." },
+      { title: "Selkeä lasku", body: "Työn osuus erikseen kotitalousvähennystä varten." },
     ],
   },
   tax: {
@@ -188,7 +193,6 @@ export const fi = {
     title: "Kuka siivoaa kotisi?",
     body: "Olemme pieni ja omistautunut siivoustiimi, joka tarjoaa luotettavaa ja henkilökohtaista palvelua. Uskomme, että jokainen koti ansaitsee huolenpitoa ja huomiota. Tavoitteemme on helpottaa arkeasi tarjoamalla siivouspalveluita, joihin voit luottaa.",
     image: "Viisi siivoojaa Luna-työasuissa valoisassa olohuoneessa",
-    imageCaption: "Havainnollistava kuva",
     why: [
       {
         title: "Kokeneet siivoojat",
@@ -341,8 +345,11 @@ export const fi = {
     invalid: "Tarkista koko, niin näet hinnan.",
   },
   quote: {
+    eyebrow: "Yhteystiedot",
+    blockTitle: "Laitetaan kotisi loistamaan",
+    blockLead: "Kerro, mitä tarvitset. Vahvistamme hinnan ennen kuin mitään varataan.",
     title: "Pyydä ilmainen tarjous",
-    lead: "Jätä puhelinnumero tai sähköposti, niin otamme yhteyttä {response}. Tarjous on maksuton eikä sido mihinkään.",
+    lead: "Maksuton eikä sido mihinkään. Vastaamme {response}.",
     nameLabel: "Nimi",
     phoneLabel: "Puhelin",
     emailLabel: "Sähköposti",
@@ -426,10 +433,15 @@ export const fi = {
   },
   home: {
     readMore: "Lue lisää",
-    allServices: "Kaikki palvelut ja tehtävälistat",
     aboutTitle: "Pieni tiimi, joka välittää kodistasi",
     aboutBody:
-      "Olemme pieni ja omistautunut siivoustiimi, joka tarjoaa luotettavaa ja henkilökohtaista palvelua.",
+      "Pieni paikallinen tiimi Porissa. Reilut hinnat, huolellinen työ ja nopeat vastaukset.",
+    aboutPoints: [
+      "Tyytyväisyystakuu",
+      "Vastaus 24 tunnissa",
+      "Paikallinen Porissa",
+      "Selkeät tuntihinnat",
+    ],
     aboutLink: "Tutustu meihin",
     quoteTitle: "Valmis siistiin kotiin?",
     quoteBody: "Lähetä tarjouspyyntö, niin vastaamme {response}.",
@@ -442,16 +454,15 @@ export const fi = {
     included: "Mitä hintaan sisältyy",
   },
   contactPage: {
-    eyebrow: "Muut yhteystavat",
-    title: "Soita, viestitä tai lähetä sähköpostia",
-    phone: "Puhelin",
+    title: "Hyvä tietää",
+    phone: "Soita meille",
     whatsapp: "WhatsApp",
-    whatsappAction: "Lähetä viesti WhatsAppissa",
+    whatsappHint: "Lähetä viesti tai kuvia",
     email: "Sähköposti",
     responseTitle: "Vastausaika",
-    response: "Vastaamme tarjouspyyntöihin {response}.",
     cancellationTitle: "Peruutukset",
     areaTitle: "Palvelualue",
+    travelShort: "Yli 20 km:n matkoista sovitaan etukäteen.",
   },
   terms: {
     response: "24 tunnin kuluessa arkipäivinä",
@@ -485,7 +496,8 @@ export const fi = {
     businessId: "Y-tunnus",
     checkBusinessId: "Tarkista Y-tunnus YTJ:stä",
     serviceArea: "Palvelualue",
-    illustrative: "Sivuston kuvat ovat havainnollistavia.",
+    tagline: "Kotisiivous, muuttosiivous ja ikkunanpesu Porissa.",
+    socialLabel: "Luna sosiaalisessa mediassa",
     privacy: "Tietosuojaseloste",
     privacyHref: "/fi/tietosuojaseloste/",
     accessibility: "Saavutettavuuspalaute",

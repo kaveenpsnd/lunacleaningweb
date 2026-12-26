@@ -27,7 +27,7 @@ export function ServiceDetails({ locale, t }: { locale: Locale; t: Dictionary })
             key={service}
             id={service}
             aria-labelledby={`${service}-title`}
-            className={index % 2 === 0 ? "bg-card" : "bg-sage"}
+            className={index % 2 === 0 ? "bg-card" : "bg-soft"}
           >
             <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-20">
               <div className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">

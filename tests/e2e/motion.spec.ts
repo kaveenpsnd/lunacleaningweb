@@ -61,6 +61,25 @@ test.describe("scroll fade-ins", () => {
     await expect(card).toHaveCSS("opacity", "1");
   });
 
+  test("the step bubbles start empty and fill in turn when reached", async ({ page }) => {
+    await page.goto("/en/");
+    const steps = page.locator("#how .step");
+    await expect(steps).toHaveCount(4);
+    const fillScale = (i: number) =>
+      steps
+        .nth(i)
+        .locator(".step-bubble")
+        .evaluate((el) => getComputedStyle(el, "::before").scale);
+    await expect(steps.first()).toHaveClass(/reveal/);
+    expect(await fillScale(0)).toBe("0");
+    for (const i of [0, 1, 2, 3]) {
+      // On phones the steps stack, so each one is reached on its own.
+      await steps.nth(i).scrollIntoViewIfNeeded();
+      await expect(steps.nth(i)).toHaveClass(/revealed/);
+      await expect.poll(() => fillScale(i), { timeout: 4000 }).toBe("none");
+    }
+  });
+
   test("the page passes axe once everything has faded in", async ({ page }) => {
     await page.goto("/en/");
     for (let y = 0; y < 12; y++) {
