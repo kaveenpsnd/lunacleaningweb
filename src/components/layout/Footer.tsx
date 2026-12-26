@@ -23,8 +23,8 @@ const linkClass =
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <footer className="on-dark bg-night text-on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-base md:pb-0">
-      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-x-4 gap-y-8 px-5 py-10 sm:px-8 md:gap-10 md:py-16 md:max-lg:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-full flex flex-col items-center text-center lg:col-span-1 lg:block lg:text-left">
           {/* Static export serves images as they are, so a plain img is right here. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -82,7 +82,10 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           </ul>
         </nav>
 
-        <section aria-labelledby="footer-contact">
+        <section
+          aria-labelledby="footer-contact"
+          className="max-md:col-span-2 max-md:row-start-2 max-md:text-center"
+        >
           <h2 id="footer-contact" className="mb-3 text-lg font-bold">
             {t.footer.contactTitle}
           </h2>
@@ -97,7 +100,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <FieldText field={business.email} />
               </a>
             </li>
-            <li className="text-on-dark-muted flex min-h-11 items-center">
+            <li className="text-on-dark-muted flex min-h-11 items-center max-md:justify-center">
               <span>
                 {t.footer.serviceArea}: <FieldText field={business.city} />
               </span>
@@ -138,7 +141,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           </ul>
         </section>
 
-        <p className="text-on-dark-muted border-t border-white/15 pt-6 text-sm sm:col-span-2 lg:col-span-4">
+        <p className="text-on-dark-muted col-span-full border-t border-white/15 pt-6 text-sm max-lg:text-center">
           © {new Date().getFullYear()} {business.legalName.value}. {t.footer.rights}
           <span className="mt-1 block">* {t.footer.vatNote}</span>
         </p>

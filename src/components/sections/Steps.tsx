@@ -11,21 +11,19 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function Steps({ t }: { t: Dictionary }) {
   return (
     <Section id="how" eyebrow={t.steps.eyebrow} title={t.steps.title}>
-      <ol data-stagger className="grid gap-8 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
+      <ol data-stagger className="grid gap-10 md:grid-cols-4 md:gap-6">
         {t.steps.items.map((step, index) => (
           <li
             key={step.title}
-            className="step relative"
+            className="step relative flex flex-col items-center text-center lg:block lg:text-left"
             style={{ "--step": index } as CSSProperties}
           >
             <span aria-hidden="true" className="step-bubble font-display text-xl font-semibold">
               {index + 1}
             </span>
-            {index < t.steps.items.length - 1 && (
-              <span aria-hidden="true" className="step-line hidden md:block" />
-            )}
-            <h3 className="text-ink mt-5 text-lg font-bold">{step.title}</h3>
-            <p className="text-muted mt-1 text-base">
+            {index < t.steps.items.length - 1 && <span aria-hidden="true" className="step-line" />}
+            <h3 className="text-ink mt-4 text-lg font-bold lg:mt-5">{step.title}</h3>
+            <p className="text-muted mt-1 max-w-[30ch] text-base lg:max-w-none">
               {fill(step.body, { response: t.terms.response })}
             </p>
           </li>

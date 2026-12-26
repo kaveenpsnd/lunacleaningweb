@@ -49,18 +49,26 @@ export function TrustStrip({ t }: { t: Dictionary }) {
   const list = all.filter((item) => item !== null).slice(0, 4);
   return (
     <section id="trust" aria-labelledby="trust-title" className="bg-canvas">
-      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-24">
+      <div className="mx-auto max-w-[1120px] px-5 py-12 sm:px-8 md:py-16 lg:py-24">
         <SectionHeading id="trust" eyebrow={t.trust.eyebrow} title={t.trust.title} />
-        <ul data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+        <ul
+          data-stagger
+          className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-4"
+        >
           {list.map(({ icon: Icon, title, body }) => (
-            <li key={title} className={`rounded-card bg-soft p-6 ${cardFill.card}`}>
+            <li
+              key={title}
+              className={`rounded-card bg-soft flex gap-4 p-5 lg:block lg:p-6 ${cardFill.card}`}
+            >
               <span
-                className={`bg-card text-trust grid size-11 place-items-center rounded-[10px] shadow-[0_2px_8px_rgba(23,33,26,0.06)] ${cardFill.icon}`}
+                className={`bg-card text-trust grid size-11 shrink-0 place-items-center rounded-[10px] shadow-[0_2px_8px_rgba(23,33,26,0.06)] ${cardFill.icon}`}
               >
                 <Icon className="size-6" />
               </span>
-              <h3 className={`text-ink mt-5 text-lg font-bold ${cardFill.title}`}>{title}</h3>
-              <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
+              <div>
+                <h3 className={`text-ink text-lg font-bold lg:mt-5 ${cardFill.title}`}>{title}</h3>
+                <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
+              </div>
             </li>
           ))}
         </ul>

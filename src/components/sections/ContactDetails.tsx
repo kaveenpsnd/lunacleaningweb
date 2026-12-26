@@ -13,16 +13,21 @@ export function ContactDetails({ t }: { t: Dictionary }) {
   ];
   return (
     <Section id="contact" title={c.title} tone="soft">
-      <ul data-stagger className="grid gap-4 md:grid-cols-3">
+      <ul data-stagger className="grid gap-3 lg:grid-cols-3 lg:gap-4">
         {cards.map(({ icon: Icon, title, body }) => (
-          <li key={title} className={`rounded-card bg-card p-6 ${cardFill.card}`}>
+          <li
+            key={title}
+            className={`rounded-card bg-card flex gap-4 p-5 lg:block lg:p-6 ${cardFill.card}`}
+          >
             <span
-              className={`bg-soft text-trust grid size-11 place-items-center rounded-[10px] ${cardFill.icon}`}
+              className={`bg-soft text-trust grid size-11 shrink-0 place-items-center rounded-[10px] ${cardFill.icon}`}
             >
               <Icon className="size-6" />
             </span>
-            <h3 className={`text-ink mt-5 text-lg font-bold ${cardFill.title}`}>{title}</h3>
-            <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
+            <div>
+              <h3 className={`text-ink text-lg font-bold lg:mt-5 ${cardFill.title}`}>{title}</h3>
+              <p className={`text-muted mt-1 text-base ${cardFill.body}`}>{body}</p>
+            </div>
           </li>
         ))}
       </ul>

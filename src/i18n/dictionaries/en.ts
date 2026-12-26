@@ -219,7 +219,6 @@ export const en: Dictionary = {
       },
       { title: "Quick replies", body: "We reply to quote requests {response}." },
     ],
-    reviewsNote: "Customer reviews will appear here once we have them.",
   },
   faq: {
     eyebrow: "FAQ",
