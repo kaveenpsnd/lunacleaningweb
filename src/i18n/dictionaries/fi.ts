@@ -38,6 +38,13 @@ export const fi = {
     vatNote: "sis. ALV 25,5 %",
     calculate: "Laske hinta",
     requestQuote: "Pyydä ilmainen tarjous",
+    /** The hero photo controls (the photos themselves are decorative). */
+    slides: {
+      group: "Kuvat",
+      photo: "Kuva {n}/{total}",
+      pause: "Pysäytä kuvien vaihtuminen",
+      play: "Jatka kuvien vaihtumista",
+    },
     image: "Siivooja pyyhkii työtasoa valoisassa keittiössä",
   },
   image: {

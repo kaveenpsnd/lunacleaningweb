@@ -38,6 +38,13 @@ export const en: Dictionary = {
     vatNote: "incl. 25.5% VAT",
     calculate: "Calculate your price",
     requestQuote: "Request a free quote",
+    /** The hero photo controls (the photos themselves are decorative). */
+    slides: {
+      group: "Photos",
+      photo: "Photo {n} of {total}",
+      pause: "Pause the photos",
+      play: "Play the photos",
+    },
     image: "A cleaner wiping the counter in a bright kitchen",
   },
   image: {

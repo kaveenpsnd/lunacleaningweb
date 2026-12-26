@@ -18,6 +18,28 @@ test.describe("Home headline", () => {
   });
 });
 
+test.describe("hero photos", () => {
+  test("change by themselves and stop when paused", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/en/");
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    const photos = page.getByRole("group", { name: "Photos" });
+    const dot = (n: number) => photos.getByRole("button", { name: `Photo ${n} of 4` });
+    await expect(photos.getByRole("button")).toHaveCount(5);
+    await expect(hero.locator("picture img")).toHaveCount(4);
+    await expect(dot(1)).toHaveAttribute("aria-current", "true");
+    await page.clock.runFor(6500);
+    await expect(dot(2)).toHaveAttribute("aria-current", "true");
+    await photos.getByRole("button", { name: "Pause the photos" }).click();
+    await page.clock.runFor(13000);
+    await expect(dot(2)).toHaveAttribute("aria-current", "true");
+    await expect(photos.getByRole("button", { name: "Play the photos" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+});
+
 test.describe("menu bar", () => {
   test("hides while scrolling down and comes back when scrolling up", async ({ page }) => {
     await page.goto("/en/");

@@ -1,13 +1,13 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Photo } from "@/components/ui/Photo";
 import { CheckIcon } from "@/components/ui/icons";
 import { pricing } from "@/config/pricing";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatPrice } from "@/lib/format";
 import { fromPrices } from "@/lib/pricing/from-prices";
+import { HeroSlides } from "./HeroSlides";
 
-/** Home: a full-width photo with the headline, the from-price and the two main actions. */
+/** Home: full-width photos that change with a soft fade, with the headline, the from-price and the two main actions. */
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
   const regular = fromPrices(pricing).find((p) => p.service === "regular")!;
   return (
@@ -15,22 +15,13 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
       className="on-dark bg-night text-on-dark relative isolate overflow-hidden"
       aria-labelledby="hero-title"
     >
-      <Photo
-        name="service-regular"
-        widths={[640, 1280]}
-        ratio={[16, 10]}
-        alt=""
-        sizes="(min-width: 640px) 100vw, 50vw"
-        priority
-        cover
-        className="-z-20 object-[62%_top] md:object-[right_top]"
-      />
+      <HeroSlides labels={t.hero.slides} />
       {/* Darkens the photo so the white text keeps its contrast. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.84)_0%,rgb(12_18_14/0.62)_42%,rgb(12_18_14/0.14)_100%)]"
+        className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-40 md:pb-20">
+      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-20 sm:px-8 md:pt-40 md:pb-24">
         <h1 id="hero-title">
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
             {t.hero.tagline}

@@ -41,7 +41,7 @@ export function PrivacyPage({ locale, t }: { locale: Locale; t: Dictionary }) {
       <PageHeader
         title={t.privacy.title}
         lead={fill(t.privacy.lead, { date })}
-        photo="service-moving"
+        photo="hero-kitchen"
       />
       <article className="mx-auto max-w-[760px] px-5 py-14 sm:px-8 md:py-20">
         <nav aria-labelledby="privacy-contents" className="rounded-card bg-soft p-5">

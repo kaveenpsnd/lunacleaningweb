@@ -107,6 +107,23 @@ test.describe("page contents", () => {
   });
 });
 
+test("hero photos stay still for reduced motion, and the dots still switch them", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/en/");
+  const photos = page.getByRole("group", { name: "Photos" });
+  const dot = (n: number) => photos.getByRole("button", { name: `Photo ${n} of 4` });
+  await expect(dot(1)).toHaveAttribute("aria-current", "true");
+  await page.clock.runFor(13000);
+  await expect(dot(1)).toHaveAttribute("aria-current", "true");
+  await dot(3).click();
+  await expect(dot(3)).toHaveAttribute("aria-current", "true");
+  const img = page.locator("section[aria-labelledby=hero-title] picture img").nth(2);
+  await expect(img).toHaveCSS("opacity", "1");
+  await expect(img).toHaveAttribute("alt", "");
+});
+
 test("cards fill green on hover where the device can hover", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no hover, so their cards stay plain");
   await page.goto("/en/");
