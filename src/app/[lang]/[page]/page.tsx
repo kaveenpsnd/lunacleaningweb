@@ -49,11 +49,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[page]">):
 
 // The photo behind each page's heading band.
 const headerPhoto: Record<ContentPage, PagePhoto> = {
-  services: "hero-vacuum",
-  calculator: "header-calculator",
-  about: "header-about",
-  faq: "header-faq",
-  contact: "header-contact",
+  services: "page-services",
+  calculator: "page-calculator",
+  about: "page-about",
+  faq: "page-faq",
+  contact: "page-contact",
 };
 
 function body(page: ContentPage, locale: Locale, t: Dictionary): ReactNode {
