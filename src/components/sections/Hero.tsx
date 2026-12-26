@@ -20,7 +20,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[rgb(12_18_14/0.7)] md:bg-transparent md:bg-[linear-gradient(90deg,rgb(12_18_14/0.86)_0%,rgb(12_18_14/0.72)_45%,rgb(12_18_14/0.3)_100%)]"
       />
-      <div className="mx-auto max-w-[1120px] px-5 pt-32 pb-14 sm:px-8 md:pt-[7.5rem] md:pb-16">
+      <div className="mx-auto max-w-[1120px] px-5 pt-36 pb-20 sm:px-8 md:pt-40 md:pb-28">
         <h1 id="hero-title">
           <span className="mb-5 inline-block rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
             {t.hero.tagline}
