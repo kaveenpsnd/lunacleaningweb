@@ -200,3 +200,22 @@
     }
   }
 }
+
+/* Page heading photos pan down while the band scrolls away, so the whole photo is seen
+   (Chamika, 2026-12-26). Wide screens only, never for reduced motion, and only where the
+   browser has scroll-driven animations; elsewhere the photo stays as it is. */
+@keyframes header-pan {
+  to {
+    object-position: var(--pan-x) var(--pan-to);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  @supports (animation-timeline: scroll()) {
+    .header-pan {
+      animation: header-pan linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 360px;
+    }
+  }
+}

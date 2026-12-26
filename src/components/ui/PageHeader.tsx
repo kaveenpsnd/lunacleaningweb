@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { pagePhotos, pagePhotoWidths, type PagePhoto } from "./page-photos";
 import { Photo } from "./Photo";
 
@@ -16,10 +16,13 @@ export function PageHeader({
   lead?: ReactNode;
   photo?: PagePhoto;
 }) {
-  const { ratio, focus } = pagePhotos[photo];
+  const { ratio, focus, panX, panTo } = pagePhotos[photo];
   return (
     <div className="on-dark bg-night text-on-dark relative isolate flex flex-col justify-center overflow-hidden md:min-h-[clamp(24rem,calc(100vw/3.6+3rem),32rem)]">
-      <div className="absolute inset-0 -z-20">
+      <div
+        className="absolute inset-0 -z-20"
+        style={{ "--pan-x": panX, "--pan-to": panTo } as CSSProperties}
+      >
         <Photo
           name={photo}
           widths={pagePhotoWidths}
@@ -28,7 +31,7 @@ export function PageHeader({
           sizes="(min-width: 640px) 100vw, 50vw"
           priority
           cover
-          className={focus}
+          className={`header-pan ${focus}`}
         />
       </div>
       {/* Darkens the photo so the white text keeps its contrast, most on the text side. */}
