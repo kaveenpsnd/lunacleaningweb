@@ -98,6 +98,7 @@ Phases:
 - Add-ons are time × the service's hourly rate: oven 60 min, fridge 60, microwave 15, sauna 60. All of it is labour, so it all counts toward the tax credit.
 - Frequency (weekly, every 2 weeks, monthly, one-off) is an input; discounts are 0% for now.
 - The output shows the total incl. VAT and an indicative price after the tax credit.
+- Under the price breakdown, a note for every service says the price and hours may change depending on how dirty the home is (client request, 2026-12-29; `dirtNote`).
 - The tax credit is worked out per year (visits per year × price × 40% − €150, max €2,100) and spread over the visits, so a one-off job under 375 € shows no credit.
 - Frequency applies to regular cleaning only; moving and window cleaning are one-off.
 

@@ -315,6 +315,7 @@ export const fi = {
     addonPerWindow: "{minutes} min / ikkuna",
     windowCount: "Pestävien ikkunoiden määrä",
     resultTitle: "Hinta-arviosi",
+    dirtNote: "Huom. Hinta ja siivoustunnit voivat muuttua kodin likaisuuden mukaan.",
     estimateLabel: "Arvio – vahvistamme lopullisen hinnan",
     perVisit: "/ käynti",
     vatIncluded: "sis. ALV 25,5 %",

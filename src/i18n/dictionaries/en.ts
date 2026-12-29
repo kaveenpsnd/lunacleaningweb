@@ -312,6 +312,7 @@ export const en: Dictionary = {
     addonPerWindow: "{minutes} min per window",
     windowCount: "Number of windows to clean",
     resultTitle: "Your estimate",
+    dirtNote: "Note: the price and hours may change depending on how dirty the home is.",
     estimateLabel: "Estimate – we confirm the final price",
     perVisit: "per visit",
     vatIncluded: "incl. 25.5% VAT",

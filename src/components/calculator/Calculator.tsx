@@ -458,6 +458,8 @@ function CalculatorForm({
               ))}
             </dl>
 
+            <p className="mt-2 text-base">{t.dirtNote}</p>
+
             <div className="rounded-card mt-4 bg-white/8 p-4 text-base">
               {estimate.taxCredit.noCreditFromThisAlone ? (
                 <p>{t.noCredit}</p>
