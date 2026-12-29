@@ -119,9 +119,9 @@ Phases:
 
 - **Site address:** `src/config/site.ts` uses a placeholder domain until the client's is known (or set `NEXT_PUBLIC_SITE_URL` at build). Canonicals, hreflang, sitemap and JSON-LD use it.
 - **Privacy notice placeholders** (`src/content/privacy.ts`, dictionaries): email provider, transfer safeguards, retention period. The client must review the notice before launch.
-- **Pricing placeholders** in `src/config/pricing.ts`: hours per m² band (regular and moving), minutes per window, add-on minutes. Bump `version` whenever they change.
+- **Pricing placeholders** in `src/config/pricing.ts`: moving hours above 70 m² (up to 70 m² came from the client on 2026-12-29: 20 m² 2 h, 30 m² 2.5 h, 40 m² 3 h, 50 m² 4 h, 60 m² 5 h, 70 m² 6 h; sizes in between use the next size up), minutes per window, add-on minutes. Bump `version` whenever they change.
 - **Received 2026-12-25:** phone/WhatsApp, email, city (Pori), team bio, guarantee (contact within 24 h, we find a fix together; never promise a free re-clean), cancellation (24 h notice), response time (24 h on business days), travel fee beyond 20 km (agreed first), regular-cleaning hours per home type (calculator uses home types for regular cleaning).
-- **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), moving hours, window and add-on minutes, minimum visit length, domain.
+- **Critical, still missing:** Y-tunnus and prepayment register status (`business.prepaymentRegisterConfirmed`), moving hours above 70 m², window and add-on minutes, minimum visit length, domain.
 - **Important, still missing:** insurer, no-lock-in terms, whether supplies and vacuum are included, key and pet policies, staff photos. Full list: `docs/launch-checklist.md`.
 - **Photos (decided 2026-12-25):** Chamika generates illustrative photos with Nano Banana Pro (prompts: https://claude.ai/artifact/PBow1d74gvcEhXn8W5E8Zt), overriding the earlier "no AI staff photos" rule. They live in `public/images/` as WebP sizes and render through `src/components/ui/Photo.tsx`. The About team portrait is AI-made by Chamika's choice. Chamika removed every "illustrative image" caption and the footer note on 2026-12-26, knowing visitors may take the portrait for the real team. Swap in real photos of the client's team when they exist.
 
