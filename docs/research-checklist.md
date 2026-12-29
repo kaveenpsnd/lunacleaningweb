@@ -13,7 +13,7 @@ Design Trends, **ARCH** = Marketing website architecture.
 - [x] `/fi/` and `/en/` as separate static pages with `lang="fi"` / `lang="en"` (COMP, ARCH)
 - [x] FI | EN text switcher in the header, visible on mobile, current language marked, no flags (COMP, UX, CONV)
 - [x] Switching language keeps the current section anchor where practical (ARCH)
-- [x] `/` sends a saved choice first, then browser language, then `/en/`; no IP-based redirect; deep links never redirect (COMP)
+- [x] `/` sends a saved choice first, then visitors in Finland to `/fi/` (client request 2026-12-29, overrides the "no IP-based redirect" advice), then browser language, then `/en/`; deep links never redirect (COMP)
 - [x] Phone button in the header (DES direction C, CONV)
 - [x] Sticky mobile bar: Soita · WhatsApp (pre-filled text) · Tarjouspyyntö (CONV)
 - [x] Sticky elements never cover keyboard focus (COMP)

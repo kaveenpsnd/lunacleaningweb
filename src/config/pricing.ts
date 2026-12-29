@@ -1,14 +1,14 @@
 // PARTLY PLACEHOLDER PRICE LIST. Hourly rates and the regular-cleaning hours per home type come
 // from the client (2026-12-25: studio 1–3 h, two-room 2–4 h, three-room 3–5 h, more 4–6 h; we
-// suggest the middle of each range, never below minHours). The moving m² bands, minutes per
-// window and add-on minutes are estimates until the client confirms them (CLAUDE.md, "Missing
-// client content"). Change the version whenever anything here changes: quote requests carry it.
+// suggest the middle of each range, never below minHours), and so do the moving hours up to 70 m²
+// (2026-12-29). The moving hours above 70 m², minutes per window and add-on minutes are estimates
+// until the client confirms them (CLAUDE.md, "Missing client content"). Change the version whenever anything here changes: quote requests carry it.
 // All money is in integer cents incl. 25.5% VAT. A broken list throws and fails the build.
 import { assertValidPricingConfig } from "@/lib/pricing/validate";
 import type { PricingConfig } from "@/lib/pricing/types";
 
 export const pricing: PricingConfig = assertValidPricingConfig({
-  version: "2026-12-25-rooms",
+  version: "2026-12-29-moving",
   placeholder: true,
   vatRateBp: 2550,
   minHours: 2,
@@ -56,9 +56,14 @@ export const pricing: PricingConfig = assertValidPricingConfig({
         minM2: 15,
         maxM2: 200,
         bands: [
-          { maxM2: 30, hours: 4 },
-          { maxM2: 45, hours: 5 },
-          { maxM2: 60, hours: 6 },
+          // From the client, 2026-12-29:
+          { maxM2: 20, hours: 2 },
+          { maxM2: 30, hours: 2.5 },
+          { maxM2: 40, hours: 3 },
+          { maxM2: 50, hours: 4 },
+          { maxM2: 60, hours: 5 },
+          { maxM2: 70, hours: 6 },
+          // Our estimates until the client gives hours for larger homes:
           { maxM2: 80, hours: 7.5 },
           { maxM2: 100, hours: 9 },
           { maxM2: 130, hours: 11 },

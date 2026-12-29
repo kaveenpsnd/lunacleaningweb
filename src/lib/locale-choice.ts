@@ -1,7 +1,8 @@
 // Decides which language a visitor to the bare domain `/` is sent to.
 // Shared by the Cloudflare Pages Function in functions/index.ts and the unit tests.
-// Order: the visitor's saved choice, then their browser language, then English.
-// There is deliberately no IP/country step (see docs/research-checklist.md, phase 1).
+// Order: the visitor's saved choice, then Finland as the country they visit from, then their
+// browser language, then English. The country step is the client's request (2026-12-29): many
+// phones in Finland are set to English, and those visitors should still get the Finnish site.
 
 export type ChosenLocale = "fi" | "en";
 
@@ -35,9 +36,13 @@ export function parseAcceptLanguage(header: string | null): string[] {
 export function pickLocale(input: {
   cookie: string | null;
   acceptLanguage: string | null;
+  /** Two-letter country code from Cloudflare, if known. */
+  country?: string | null;
 }): ChosenLocale {
   const saved = readCookie(input.cookie, COOKIE_NAME);
   if (saved === "fi" || saved === "en") return saved;
+
+  if (input.country?.toUpperCase() === "FI") return "fi";
 
   for (const lang of parseAcceptLanguage(input.acceptLanguage)) {
     if (lang === "fi") return "fi";

@@ -282,7 +282,7 @@ export const fi = {
   },
   calculator: {
     eyebrow: "Hintalaskuri",
-    title: "Näe hinta minuutissa",
+    title: "Näet hintasi minuutissa",
     lead: "Valitse palvelu ja kotisi koko. Yhteystietoja ei tarvita.",
     serviceLegend: "Palvelu",
     sizeLabel: { m2: "Kodin koko", windows: "Ikkunoiden määrä", rooms: "Asunnon koko" },
@@ -315,6 +315,7 @@ export const fi = {
     addonPerWindow: "{minutes} min / ikkuna",
     windowCount: "Pestävien ikkunoiden määrä",
     resultTitle: "Hinta-arviosi",
+    dirtNote: "Huom. Hinta ja siivoustunnit voivat muuttua kodin likaisuuden mukaan.",
     estimateLabel: "Arvio – vahvistamme lopullisen hinnan",
     perVisit: "/ käynti",
     vatIncluded: "sis. ALV 25,5 %",

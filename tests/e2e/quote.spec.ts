@@ -49,7 +49,7 @@ test.describe("quote form", () => {
     // On Home the form is further down the same page.
     await expect(page).toHaveURL(/\/en\/\?service=moving&size=60&freq=oneoff#quote$/);
     await expect(form(page).getByLabel("Message")).toHaveValue(
-      /^From the price calculator: Move-in and move-out cleaning, 60 m², 6 h\. Estimate €261\.00 per visit/,
+      /^From the price calculator: Move-in and move-out cleaning, 60 m², 5 h\. Estimate €217\.50 per visit/,
     );
 
     await fillContact(page);
@@ -68,7 +68,7 @@ test.describe("quote form", () => {
       Koko: "60 m²",
       Kieli: "englanti",
     });
-    expect(sent[0]["Arvio (laskuri)"]).toContain("261,00");
+    expect(sent[0]["Arvio (laskuri)"]).toContain("217,50");
     expect(sent[0].Viesti).toContain("From the price calculator");
   });
 

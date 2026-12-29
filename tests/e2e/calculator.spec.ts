@@ -10,6 +10,7 @@ test.describe("price calculator", () => {
     await expect(result(page)).toContainText("100,50"); // kaksio: 3 h × 33,50 €
     await expect(result(page)).toContainText("Arvio – vahvistamme lopullisen hinnan");
     await expect(result(page)).not.toContainText(/kustannusarvio/i);
+    await expect(result(page)).toContainText("voivat muuttua kodin likaisuuden mukaan");
   });
 
   test("updates with home type, hours and add-ons", async ({ page }) => {
@@ -44,7 +45,7 @@ test.describe("price calculator", () => {
     await expect(size).toHaveAttribute("aria-invalid", "true");
     await size.blur();
     await expect(size).toHaveValue("15");
-    await expect(calc(page).locator("output")).toHaveText("4 h"); // the smallest moving band
+    await expect(calc(page).locator("output")).toHaveText("2 h"); // the smallest moving band
   });
 
   test("one-off small jobs say they may give no tax credit", async ({ page }) => {
@@ -63,7 +64,8 @@ test.describe("price calculator", () => {
     await calc(page).getByRole("button", { name: "More: Number of windows to clean" }).click();
     await calc(page).getByRole("button", { name: "More: Number of windows to clean" }).click();
     await expect(result(page)).toContainText("Window cleaning");
-    await expect(result(page)).toContainText("€282.75"); // (6 h + 30 min) × €43.50
+    await expect(result(page)).toContainText("€239.25"); // (5 h + 30 min) × €43.50
+    await expect(result(page)).toContainText("may change depending on how dirty the home is");
   });
 
   test("a Services page button opens the calculator page with that service", async ({ page }) => {

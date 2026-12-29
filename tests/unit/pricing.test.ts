@@ -47,6 +47,14 @@ describe("suggested hours", () => {
     expect(suggestHours(regular, 200, pricing)).toBe(6);
   });
 
+  it("uses the client's moving hours, with sizes in between going to the next size up", () => {
+    const { moving } = livePricing.services;
+    const hours = [15, 20, 25, 30, 40, 50, 60, 70].map((m2) =>
+      suggestHours(moving, m2, livePricing),
+    );
+    expect(hours).toEqual([2, 2, 2.5, 2.5, 3, 4, 5, 6]);
+  });
+
   it("rounds window time up to the half hour, with a 2 h minimum", () => {
     const windows = pricing.services.windows;
     expect(suggestHours(windows, 3, pricing)).toBe(2); // 45 min
@@ -106,10 +114,10 @@ describe("calculateEstimate: price", () => {
   it("prices per-unit add-ons by count and skips zero quantities", () => {
     const e = estimate({ service: "moving", size: 50, addons: { windows: 8, oven: 0 } });
     expect(e.lines).toEqual([
-      { kind: "base", minutes: 360, cents: 26100 },
+      { kind: "base", minutes: 240, cents: 17400 },
       { kind: "addon", id: "windows", quantity: 8, minutes: 120, cents: 8700 },
     ]);
-    expect(e.totalCents).toBe(34800);
+    expect(e.totalCents).toBe(26100);
   });
 
   it("prices window cleaning by the number of windows", () => {
