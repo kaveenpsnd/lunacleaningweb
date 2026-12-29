@@ -21,6 +21,22 @@ describe("pickLocale", () => {
     expect(pickLocale({ cookie: null, acceptLanguage: "en-US,fi;q=0.9" })).toBe("en");
   });
 
+  it("sends visitors in Finland to Finnish, whatever their browser language", () => {
+    expect(pickLocale({ cookie: null, acceptLanguage: "en-GB,en;q=0.9", country: "FI" })).toBe(
+      "fi",
+    );
+    expect(pickLocale({ cookie: null, acceptLanguage: null, country: "FI" })).toBe("fi");
+  });
+
+  it("keeps a saved English choice in Finland", () => {
+    expect(pickLocale({ cookie: "lang=en", acceptLanguage: "fi", country: "FI" })).toBe("en");
+  });
+
+  it("uses the browser language outside Finland", () => {
+    expect(pickLocale({ cookie: null, acceptLanguage: "fi-FI", country: "SE" })).toBe("fi");
+    expect(pickLocale({ cookie: null, acceptLanguage: "sv-SE", country: "SE" })).toBe("en");
+  });
+
   it("falls back to English", () => {
     expect(pickLocale({ cookie: null, acceptLanguage: null })).toBe("en");
     expect(pickLocale({ cookie: "", acceptLanguage: "de-DE,sv" })).toBe("en");

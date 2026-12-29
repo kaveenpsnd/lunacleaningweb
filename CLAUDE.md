@@ -39,9 +39,10 @@ A small Finnish home-cleaning company, Luna-siivouspalvelu (Luna cleaning servic
   - `/fi/` and `/en/`, with a FI | EN text switcher in the header (no flags).
   - The bare domain `/` is redirected by a Cloudflare Pages Function (`functions/index.ts`):
     - a saved language choice (cookie) wins first
+    - otherwise a visitor in Finland goes to `/fi/`, whatever their browser language (Cloudflare's `request.cf.country`)
     - otherwise a Finnish browser language goes to `/fi/`
     - otherwise `/en/`
-    - **No IP/country step** (decided 2026-12-19): the compliance report advises against IP-based language redirects.
+    - The country step was added on 2026-12-29 at the client's request, because phones in Finland set to English got the English site. It overrides the earlier "no IP/country step" decision; the saved choice still wins, so English speakers in Finland switch once.
   - Only `/` redirects; deep links are never redirected.
   - The deploy job must ship `functions/` too, which needs a workflow change when this is built.
 - **Mobile-first** Tailwind styling. Lighthouse checks mobile first.

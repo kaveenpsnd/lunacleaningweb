@@ -282,7 +282,7 @@ export const fi = {
   },
   calculator: {
     eyebrow: "Hintalaskuri",
-    title: "Näe hinta minuutissa",
+    title: "Näet hintasi minuutissa",
     lead: "Valitse palvelu ja kotisi koko. Yhteystietoja ei tarvita.",
     serviceLegend: "Palvelu",
     sizeLabel: { m2: "Kodin koko", windows: "Ikkunoiden määrä", rooms: "Asunnon koko" },
