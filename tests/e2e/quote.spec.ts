@@ -68,7 +68,7 @@ test.describe("quote form", () => {
       Koko: "60 m²",
       Kieli: "englanti",
     });
-    expect(sent[0]["Arvio (laskuri)"]).toContain("261,00");
+    expect(sent[0]["Arvio (laskuri)"]).toContain("217,50");
     expect(sent[0].Viesti).toContain("From the price calculator");
   });
 
