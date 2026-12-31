@@ -24,7 +24,6 @@ regular-cleaning hours per home type, and the light green, light yellow and whit
 | Moving-cleaning hours above 70 m², minutes per window, add-on minutes                           | `src/config/pricing.ts` → moving bands, `minutesPerWindow`, add-ons. **Bump `version`.**                       |
 | Do the home-type hours (1–3 h studio … 4–6 h) apply to regular cleaning only, and one cleaner?  | `pricing.ts` → regular `options`; tell us if moving should use home types too                                  |
 | Minimum visit length (the calculator uses 2 h for now)                                          | `pricing.ts` → `minHours`; remove the `minimum` placeholder in the pricing table                               |
-| Domain name                                                                                     | `src/config/site.ts`, or set `NEXT_PUBLIC_SITE_URL` in the build                                               |
 
 ### Important
 
@@ -58,8 +57,8 @@ and sizes, and remove the "Illustrative image" caption once the About photo show
 
 - [ ] **Cloudflare:** add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, so every PR gets a preview link and `main` deploys to production.
 - [ ] **Web3Forms:** add the `WEB3FORMS_ACCESS_KEY` repository variable (GitHub → Settings → Secrets and variables → Actions → Variables). Then send one test request from the live site and check that it arrives.
-- [ ] **Domain:** connect it in Cloudflare Pages and set it in `src/config/site.ts`.
-- [ ] After launch: submit `https://<domain>/sitemap.xml` in Google Search Console.
+- [ ] **Domain:** connect `lunasiivouspalvelu.fi` and `www` in Cloudflare Pages, and redirect `www` to the plain name. (Already set in `src/config/site.ts`.)
+- [ ] After launch: submit `https://lunasiivouspalvelu.fi/sitemap.xml` in Google Search Console.
 - [ ] Optional: turn on Cloudflare Web Analytics (cookieless, so still no cookie banner).
 
 ## 3. Already checked (phase 7)
